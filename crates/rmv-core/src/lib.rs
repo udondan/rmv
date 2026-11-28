@@ -15,6 +15,7 @@ mod service;
 pub mod status;
 pub mod time;
 mod trip;
+pub mod version;
 
 pub use config::{Config, Settings};
 pub use error::Error;

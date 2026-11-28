@@ -8,7 +8,7 @@ export PATH := $(TOOLCHAIN):$(PATH)
 endif
 CARGO ?= cargo
 
-.PHONY: build test lint coverage hooks
+.PHONY: build test lint coverage hooks live live-latest
 
 build:
 	@$(CARGO) build --workspace
@@ -20,6 +20,17 @@ lint:
 	@$(CARGO) fmt --all -- --check
 	@$(CARGO) clippy --workspace --all-targets -- -D warnings
 	@$(CARGO) clippy --workspace --all-targets --all-features -- -D warnings
+
+# A few requests against the real RMV API, with the access key in
+# RMV_ACCESS_ID: production, and the newest version of the API. Each run
+# counts against the quota of the key.
+live:
+	@$(CARGO) build -p rmv
+	@scripts/live-smoke.sh target/debug/rmv
+
+live-latest:
+	@$(CARGO) build -p rmv
+	@scripts/live-smoke.sh target/debug/rmv https://www.rmv.de/hapi/latest/
 
 # Checks that the tests cover every line changed against origin/main, like
 # the patch status of Codecov.
