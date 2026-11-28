@@ -1,0 +1,115 @@
+{
+ "stopLocationOrCoordLocation": [
+  {
+   "StopLocation": {
+    "LocationNotes": {
+     "LocationNote": [
+      {
+       "value": "de:06412:10",
+       "key": "IF",
+       "type": "I",
+       "txtN": "de:06412:10"
+      },
+      {
+       "value": "06412000",
+       "key": "GK",
+       "type": "I",
+       "txtN": "06412000"
+      }
+     ]
+    },
+    "altId": [
+     "de:06412:10"
+    ],
+    "timezoneOffset": 60,
+    "id": "A=1@O=Frankfurt (Main) Hauptbahnhof@X=8663767@Y=50107158@U=80@L=3000010@",
+    "extId": "3000010",
+    "name": "Frankfurt (Main) Hauptbahnhof",
+    "lon": 8.663767,
+    "lat": 50.107158,
+    "weight": 22702,
+    "dist": 0,
+    "products": 127
+   }
+  },
+  {
+   "StopLocation": {
+    "LocationNotes": {
+     "LocationNote": [
+      {
+       "value": "de:06412:7010",
+       "key": "IF",
+       "type": "I",
+       "txtN": "de:06412:7010"
+      },
+      {
+       "value": "06412000",
+       "key": "GK",
+       "type": "I",
+       "txtN": "06412000"
+      }
+     ]
+    },
+    "altId": [
+     "de:06412:7010"
+    ],
+    "timezoneOffset": 60,
+    "id": "A=1@O=Frankfurt (Main) Hauptbahnhof tief@X=8662509@Y=50107167@U=80@L=3007010@",
+    "extId": "3007010",
+    "name": "Frankfurt (Main) Hauptbahnhof tief",
+    "lon": 8.662383,
+    "lat": 50.107275,
+    "weight": 6834,
+    "dist": 99,
+    "products": 8
+   }
+  },
+  {
+   "StopLocation": {
+    "LocationNotes": {
+     "LocationNote": [
+      {
+       "value": "de:06412:7011",
+       "key": "IF",
+       "type": "I",
+       "txtN": "de:06412:7011"
+      },
+      {
+       "value": "06412000",
+       "key": "GK",
+       "type": "I",
+       "txtN": "06412000"
+      }
+     ]
+    },
+    "altId": [
+     "de:06412:7011"
+    ],
+    "timezoneOffset": 60,
+    "id": "A=1@O=Frankfurt (Main) Hauptbahnhof Südseite@X=8664055@Y=50105720@U=80@L=3007011@",
+    "extId": "3007011",
+    "name": "Frankfurt (Main) Hauptbahnhof Südseite",
+    "lon": 8.664055,
+    "lat": 50.10572,
+    "weight": 1559,
+    "dist": 161,
+    "products": 96
+   }
+  }
+ ],
+ "TechnicalMessages": {
+  "TechnicalMessage": [
+   {
+    "value": "2026-11-28 08:44:26",
+    "key": "requestTime"
+   },
+   {
+    "value": "ttp=17044#17421 pplanid0=1795783910 plancode0=zf50o pplanid1=1716290195 pplanid2=1795789432 pplanid3=1794462841 planid=1795783910 planid0=1795783910 planid_adr=1716290195 plancode_adr=n4b9x planid_poi=1795789432 plancode_poi=zf992 planid_lmk=1794462841 plancode_lmk=ynuob srvv=5.45.RMV.X.I.JPL.7.2.1.00 (customer/hcurmv/release/26.3.0.0) [2026-08-13] tlibv=TRFVER: rel/hessen/4.00.2 2026-08-13 11:01:35 +0200 RMV/NVV_TARIF | RMV-TRK: 4.5.1 + NVV_TARIF v2 + Relay_EnrichmentProxy v1 tdatv=45|46 tdatsv=4502-20260424_1556|4601-20261111_1707 tarttp0=16785#17148 tarttp1=17149#17512 jno=1",
+    "key": "backendInfo"
+   }
+  ]
+ },
+ "serverVersion": "2.39.1",
+ "dialectVersion": "2.39",
+ "requestId": "wy6a5qwa4wwy964k"
+}

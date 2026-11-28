@@ -1,0 +1,1925 @@
+{
+ "Trip": [
+  {
+   "Origin": {
+    "Notes": {
+     "Note": [
+      {
+       "key": "WS",
+       "type": "A"
+      },
+      {
+       "key": "IS",
+       "type": "A"
+      },
+      {
+       "value": "Geringe Belegung",
+       "key": "text.occup.loc.max.11",
+       "type": "A",
+       "txtN": "Geringe Belegung"
+      }
+     ]
+    },
+    "altId": [
+     "de:06412:7010"
+    ],
+    "Occupancy": [
+     {
+      "name": "SECOND",
+      "raw": 11
+     }
+    ],
+    "platform": {
+     "type": "PL",
+     "text": "102"
+    },
+    "rtPlatform": {
+     "type": "PL",
+     "text": "102"
+    },
+    "name": "Frankfurt (Main) Hauptbahnhof tief",
+    "type": "ST",
+    "id": "A=1@O=Frankfurt (Main) Hauptbahnhof tief@X=8662509@Y=50107167@U=80@L=3007010@",
+    "extId": "3007010",
+    "lon": 8.662383,
+    "lat": 50.107275,
+    "routeIdx": 15,
+    "prognosisType": "PROGNOSED",
+    "time": "08:44:00",
+    "date": "2026-11-28",
+    "track": "102",
+    "rtTime": "08:46:00",
+    "rtDate": "2026-11-28",
+    "rtTrack": "102"
+   },
+   "Destination": {
+    "Notes": {
+     "Note": [
+      {
+       "key": "WS",
+       "type": "A"
+      },
+      {
+       "key": "V0",
+       "type": "A"
+      },
+      {
+       "value": "06412000",
+       "key": "GK",
+       "type": "I",
+       "txtN": "06412000"
+      }
+     ]
+    },
+    "altId": [
+     "de:06412:1"
+    ],
+    "platform": {
+     "type": "PL",
+     "text": "2"
+    },
+    "rtPlatform": {
+     "type": "PL",
+     "text": "2"
+    },
+    "name": "Frankfurt (Main) Hauptwache",
+    "type": "ST",
+    "id": "A=1@O=Frankfurt (Main) Hauptwache@X=8679292@Y=50113963@U=80@L=3000001@",
+    "extId": "3000001",
+    "lon": 8.679292,
+    "lat": 50.113963,
+    "routeIdx": 17,
+    "prognosisType": "PROGNOSED",
+    "time": "08:47:00",
+    "date": "2026-11-28",
+    "track": "2",
+    "rtTime": "08:48:00",
+    "rtDate": "2026-11-28",
+    "rtTrack": "2"
+   },
+   "ServiceDays": [
+    {
+     "planningPeriodBegin": "2026-08-30",
+     "planningPeriodEnd": "2027-09-11",
+     "sDaysR": "nicht täglich",
+     "sDaysI": "28. Nov bis 12. Dez 2026",
+     "sDaysB": "FFFFFFFFFFFFFFFFFFFFFFFFFF8000000000000000000000000000000000000000000000000000000000000000000000"
+    }
+   ],
+   "Freq": {
+    "waitMinimum": 2
+   },
+   "LegList": {
+    "Leg": [
+     {
+      "Origin": {
+       "Notes": {
+        "Note": [
+         {
+          "key": "WS",
+          "type": "A"
+         },
+         {
+          "key": "IS",
+          "type": "A"
+         },
+         {
+          "value": "Geringe Belegung",
+          "key": "text.occup.loc.max.11",
+          "type": "A",
+          "txtN": "Geringe Belegung"
+         }
+        ]
+       },
+       "altId": [
+        "de:06412:7010"
+       ],
+       "Occupancy": [
+        {
+         "name": "SECOND",
+         "raw": 11
+        }
+       ],
+       "platform": {
+        "type": "PL",
+        "text": "102"
+       },
+       "rtPlatform": {
+        "type": "PL",
+        "text": "102"
+       },
+       "name": "Frankfurt (Main) Hauptbahnhof tief",
+       "type": "ST",
+       "id": "A=1@O=Frankfurt (Main) Hauptbahnhof tief@X=8662509@Y=50107167@U=80@L=3007010@",
+       "extId": "3007010",
+       "lon": 8.662383,
+       "lat": 50.107275,
+       "routeIdx": 15,
+       "prognosisType": "PROGNOSED",
+       "time": "08:44:00",
+       "date": "2026-11-28",
+       "track": "102",
+       "rtTime": "08:46:00",
+       "rtDate": "2026-11-28",
+       "rtTrack": "102"
+      },
+      "Destination": {
+       "Notes": {
+        "Note": [
+         {
+          "key": "WS",
+          "type": "A"
+         },
+         {
+          "key": "V0",
+          "type": "A"
+         },
+         {
+          "value": "06412000",
+          "key": "GK",
+          "type": "I",
+          "txtN": "06412000"
+         }
+        ]
+       },
+       "altId": [
+        "de:06412:1"
+       ],
+       "platform": {
+        "type": "PL",
+        "text": "2"
+       },
+       "rtPlatform": {
+        "type": "PL",
+        "text": "2"
+       },
+       "name": "Frankfurt (Main) Hauptwache",
+       "type": "ST",
+       "id": "A=1@O=Frankfurt (Main) Hauptwache@X=8679292@Y=50113963@U=80@L=3000001@",
+       "extId": "3000001",
+       "lon": 8.679292,
+       "lat": 50.113963,
+       "routeIdx": 17,
+       "prognosisType": "PROGNOSED",
+       "time": "08:47:00",
+       "date": "2026-11-28",
+       "track": "2",
+       "rtTime": "08:48:00",
+       "rtDate": "2026-11-28",
+       "rtTrack": "2"
+      },
+      "Notes": {
+       "Note": [
+        {
+         "value": "Fahrzeuggebundene Einstiegshilfe vorhanden",
+         "key": "EH",
+         "type": "A",
+         "priority": 560,
+         "routeIdxFrom": 15,
+         "routeIdxTo": 17,
+         "txtN": "Fahrzeuggebundene Einstiegshilfe vorhanden"
+        },
+        {
+         "value": "Klimaanlage",
+         "key": "KL",
+         "type": "A",
+         "priority": 610,
+         "routeIdxFrom": 15,
+         "routeIdxTo": 17,
+         "txtN": "Klimaanlage"
+        },
+        {
+         "value": "Geringe Belegung",
+         "key": "text.occup.jny.max.11",
+         "type": "A",
+         "txtN": "Geringe Belegung"
+        }
+       ]
+      },
+      "JourneyDetailRef": {
+       "ref": "2|#VN#1#ST#1795783910#PI#0#ZI#182399#TA#4#DA#281126#1S#3006907#1T#748#LS#3002601#LT#902#PU#80#RT#1#CA#S30#ZE#S8#ZB#      S8#PC#3#FR#3006907#FT#748#TO#3002601#TT#902#"
+      },
+      "Freq": {
+       "journey": [
+        {
+         "Stops": {
+          "Stop": [
+           {
+            "Notes": {
+             "Note": [
+              {
+               "key": "WS",
+               "type": "A"
+              },
+              {
+               "key": "IS",
+               "type": "A"
+              },
+              {
+               "value": "Geringe Belegung",
+               "key": "text.occup.loc.max.11",
+               "type": "A",
+               "txtN": "Geringe Belegung"
+              }
+             ]
+            },
+            "altId": [
+             "de:06412:7010"
+            ],
+            "Occupancy": [
+             {
+              "name": "SECOND",
+              "raw": 11
+             }
+            ],
+            "depPlatform": {
+             "type": "PL",
+             "text": "101"
+            },
+            "rtDepPlatform": {
+             "type": "PL",
+             "text": "101"
+            },
+            "name": "Frankfurt (Main) Hauptbahnhof tief",
+            "id": "A=1@O=Frankfurt (Main) Hauptbahnhof tief@X=8662509@Y=50107167@U=80@L=3007010@",
+            "extId": "3007010",
+            "routeIdx": 9,
+            "lon": 8.662383,
+            "lat": 50.107275,
+            "depPrognosisType": "PROGNOSED",
+            "depTime": "08:47:00",
+            "depDate": "2026-11-28",
+            "depTrack": "101",
+            "rtDepTime": "08:47:00",
+            "rtDepDate": "2026-11-28",
+            "rtDepTz": 0,
+            "rtDepTrack": "101",
+            "depDir": "Darmstadt Hauptbahnhof"
+           },
+           {
+            "Notes": {
+             "Note": [
+              {
+               "key": "WS",
+               "type": "A"
+              },
+              {
+               "key": "V0",
+               "type": "A"
+              },
+              {
+               "value": "06412000",
+               "key": "GK",
+               "type": "I",
+               "txtN": "06412000"
+              }
+             ]
+            },
+            "altId": [
+             "de:06412:1"
+            ],
+            "arrPlatform": {
+             "type": "PL",
+             "text": "2"
+            },
+            "rtArrPlatform": {
+             "type": "PL",
+             "text": "2"
+            },
+            "name": "Frankfurt (Main) Hauptwache",
+            "id": "A=1@O=Frankfurt (Main) Hauptwache@X=8679292@Y=50113963@U=80@L=3000001@",
+            "extId": "3000001",
+            "routeIdx": 11,
+            "lon": 8.679292,
+            "lat": 50.113963,
+            "arrPrognosisType": "PROGNOSED",
+            "arrTime": "08:50:00",
+            "arrDate": "2026-11-28",
+            "arrTrack": "2",
+            "rtArrTime": "08:50:00",
+            "rtArrDate": "2026-11-28",
+            "rtArrTz": 0,
+            "rtArrTrack": "2"
+           }
+          ]
+         },
+         "JourneyDetailRef": {
+          "ref": "2|#VN#1#ST#1795783910#PI#0#ZI#181664#TA#2#DA#281126#1S#3002402#1T#825#LS#3004734#LT#926#PU#80#RT#1#CA#S42#ZE#S6#ZB#      S6#PC#3#FR#3002402#FT#825#TO#3004734#TT#926#"
+         },
+         "Product": {
+          "icon": {
+           "foregroundColor": {
+            "r": 255,
+            "g": 255,
+            "b": 255,
+            "hex": "#FFFFFF"
+           },
+           "backgroundColor": {
+            "r": 0,
+            "g": 151,
+            "b": 87,
+            "hex": "#009757"
+           },
+           "res": "prod_comm_t"
+          },
+          "operatorInfo": {
+           "name": "DB Regio AG S-Bahn Rhein-Main",
+           "nameS": "DBR",
+           "nameN": "DBRSBRM",
+           "nameL": "DB Regio AG S-Bahn Rhein-Main",
+           "id": "2251"
+          },
+          "name": "S6",
+          "internalName": "      S6",
+          "displayNumber": "S6",
+          "num": "3654",
+          "line": "S6",
+          "lineId": "de:rmv:00001321:",
+          "catOut": "S",
+          "catIn": "S42",
+          "catCode": "3",
+          "cls": "8",
+          "catOutS": "S42",
+          "catOutL": "S-Bahn",
+          "operatorCode": "DBR",
+          "operator": "DB Regio AG S-Bahn Rhein-Main",
+          "admin": "800528",
+          "matchId": "36619"
+         },
+         "name": "S6",
+         "direction": "Darmstadt Hauptbahnhof",
+         "directionFlag": "1",
+         "lon": 8.648342,
+         "lat": 50.102035,
+         "trainNumber": "S6",
+         "trainCategory": "S42"
+        },
+        {
+         "Stops": {
+          "Stop": [
+           {
+            "Notes": {
+             "Note": [
+              {
+               "key": "WS",
+               "type": "A"
+              },
+              {
+               "key": "IS",
+               "type": "A"
+              },
+              {
+               "value": "Geringe Belegung",
+               "key": "text.occup.loc.max.11",
+               "type": "A",
+               "txtN": "Geringe Belegung"
+              }
+             ]
+            },
+            "altId": [
+             "de:06412:7010"
+            ],
+            "Occupancy": [
+             {
+              "name": "SECOND",
+              "raw": 11
+             }
+            ],
+            "depPlatform": {
+             "type": "PL",
+             "text": "102"
+            },
+            "rtDepPlatform": {
+             "type": "PL",
+             "text": "102"
+            },
+            "name": "Frankfurt (Main) Hauptbahnhof tief",
+            "id": "A=1@O=Frankfurt (Main) Hauptbahnhof tief@X=8662509@Y=50107167@U=80@L=3007010@",
+            "extId": "3007010",
+            "routeIdx": 11,
+            "lon": 8.662383,
+            "lat": 50.107275,
+            "depPrognosisType": "PROGNOSED",
+            "depTime": "08:49:00",
+            "depDate": "2026-11-28",
+            "depTrack": "102",
+            "rtDepTime": "08:50:00",
+            "rtDepDate": "2026-11-28",
+            "rtDepTz": 0,
+            "rtDepTrack": "102",
+            "depDir": "Rödermark-Ober-Roden Bahnhof"
+           },
+           {
+            "Notes": {
+             "Note": [
+              {
+               "key": "WS",
+               "type": "A"
+              },
+              {
+               "key": "V0",
+               "type": "A"
+              },
+              {
+               "value": "06412000",
+               "key": "GK",
+               "type": "I",
+               "txtN": "06412000"
+              }
+             ]
+            },
+            "altId": [
+             "de:06412:1"
+            ],
+            "arrPlatform": {
+             "type": "PL",
+             "text": "2"
+            },
+            "rtArrPlatform": {
+             "type": "PL",
+             "text": "2"
+            },
+            "name": "Frankfurt (Main) Hauptwache",
+            "id": "A=1@O=Frankfurt (Main) Hauptwache@X=8679292@Y=50113963@U=80@L=3000001@",
+            "extId": "3000001",
+            "routeIdx": 13,
+            "lon": 8.679292,
+            "lat": 50.113963,
+            "arrPrognosisType": "PROGNOSED",
+            "arrTime": "08:52:00",
+            "arrDate": "2026-11-28",
+            "arrTrack": "2",
+            "rtArrTime": "08:53:00",
+            "rtArrDate": "2026-11-28",
+            "rtArrTz": 0,
+            "rtArrTrack": "2"
+           }
+          ]
+         },
+         "JourneyDetailRef": {
+          "ref": "2|#VN#1#ST#1795783910#PI#0#ZI#180383#TA#2#DA#281126#1S#3006907#1T#805#LS#3004646#LT#933#PU#80#RT#1#CA#S30#ZE#S1#ZB#      S1#PC#3#FR#3006907#FT#805#TO#3004646#TT#933#"
+         },
+         "Product": {
+          "icon": {
+           "foregroundColor": {
+            "r": 255,
+            "g": 255,
+            "b": 255,
+            "hex": "#FFFFFF"
+           },
+           "backgroundColor": {
+            "r": 0,
+            "g": 151,
+            "b": 87,
+            "hex": "#009757"
+           },
+           "res": "prod_comm_t"
+          },
+          "operatorInfo": {
+           "name": "DB Regio AG S-Bahn Rhein-Main",
+           "nameS": "DBR",
+           "nameN": "DBRSBRM",
+           "nameL": "DB Regio AG S-Bahn Rhein-Main",
+           "id": "2251"
+          },
+          "name": "S1",
+          "internalName": "      S1",
+          "displayNumber": "S1",
+          "num": "4966",
+          "line": "S1",
+          "lineId": "de:rmv:00001314:",
+          "catOut": "S",
+          "catIn": "S30",
+          "catCode": "3",
+          "cls": "8",
+          "catOutS": "S30",
+          "catOutL": "S-Bahn",
+          "operatorCode": "DBR",
+          "operator": "DB Regio AG S-Bahn Rhein-Main",
+          "admin": "800528",
+          "matchId": "35121"
+         },
+         "name": "S1",
+         "direction": "Rödermark-Ober-Roden Bahnhof",
+         "directionFlag": "1",
+         "lon": 8.612736,
+         "lat": 50.094295,
+         "trainNumber": "S1",
+         "trainCategory": "S30"
+        },
+        {
+         "Stops": {
+          "Stop": [
+           {
+            "Notes": {
+             "Note": [
+              {
+               "key": "WS",
+               "type": "A"
+              },
+              {
+               "key": "IS",
+               "type": "A"
+              },
+              {
+               "value": "Geringe Belegung",
+               "key": "text.occup.loc.max.11",
+               "type": "A",
+               "txtN": "Geringe Belegung"
+              }
+             ]
+            },
+            "altId": [
+             "de:06412:7010"
+            ],
+            "Occupancy": [
+             {
+              "name": "SECOND",
+              "raw": 11
+             }
+            ],
+            "depPlatform": {
+             "type": "PL",
+             "text": "102"
+            },
+            "rtDepPlatform": {
+             "type": "PL",
+             "text": "102"
+            },
+            "name": "Frankfurt (Main) Hauptbahnhof tief",
+            "id": "A=1@O=Frankfurt (Main) Hauptbahnhof tief@X=8662509@Y=50107167@U=80@L=3007010@",
+            "extId": "3007010",
+            "routeIdx": 12,
+            "lon": 8.662383,
+            "lat": 50.107275,
+            "depPrognosisType": "PROGNOSED",
+            "depTime": "08:59:00",
+            "depDate": "2026-11-28",
+            "depTrack": "102",
+            "rtDepTime": "08:59:00",
+            "rtDepDate": "2026-11-28",
+            "rtDepTz": 0,
+            "rtDepTrack": "102",
+            "depDir": "Hanau Hauptbahnhof"
+           },
+           {
+            "Notes": {
+             "Note": [
+              {
+               "key": "WS",
+               "type": "A"
+              },
+              {
+               "key": "V0",
+               "type": "A"
+              },
+              {
+               "value": "06412000",
+               "key": "GK",
+               "type": "I",
+               "txtN": "06412000"
+              }
+             ]
+            },
+            "altId": [
+             "de:06412:1"
+            ],
+            "arrPlatform": {
+             "type": "PL",
+             "text": "2"
+            },
+            "rtArrPlatform": {
+             "type": "PL",
+             "text": "2"
+            },
+            "name": "Frankfurt (Main) Hauptwache",
+            "id": "A=1@O=Frankfurt (Main) Hauptwache@X=8679292@Y=50113963@U=80@L=3000001@",
+            "extId": "3000001",
+            "routeIdx": 14,
+            "lon": 8.679292,
+            "lat": 50.113963,
+            "arrPrognosisType": "PROGNOSED",
+            "arrTime": "09:02:00",
+            "arrDate": "2026-11-28",
+            "arrTrack": "2",
+            "rtArrTime": "09:02:00",
+            "rtArrDate": "2026-11-28",
+            "rtArrTz": 0,
+            "rtArrTrack": "2"
+           }
+          ]
+         },
+         "JourneyDetailRef": {
+          "ref": "2|#VN#1#ST#1795783910#PI#0#ZI#180011#TA#4#DA#281126#1S#3006907#1T#809#LS#3004503#LT#929#PU#80#RT#1#CA#S30#ZE#S9#ZB#      S9#PC#3#FR#3006907#FT#809#TO#3004503#TT#929#"
+         },
+         "Product": {
+          "icon": {
+           "foregroundColor": {
+            "r": 255,
+            "g": 255,
+            "b": 255,
+            "hex": "#FFFFFF"
+           },
+           "backgroundColor": {
+            "r": 0,
+            "g": 151,
+            "b": 87,
+            "hex": "#009757"
+           },
+           "res": "prod_comm_t"
+          },
+          "operatorInfo": {
+           "name": "DB Regio AG S-Bahn Rhein-Main",
+           "nameS": "DBR",
+           "nameN": "DBRSBRM",
+           "nameL": "DB Regio AG S-Bahn Rhein-Main",
+           "id": "2251"
+          },
+          "name": "S9",
+          "internalName": "      S9",
+          "displayNumber": "S9",
+          "num": "3049",
+          "line": "S9",
+          "lineId": "de:rmv:00001324:",
+          "catOut": "S",
+          "catIn": "S30",
+          "catCode": "3",
+          "cls": "8",
+          "catOutS": "S30",
+          "catOutL": "S-Bahn",
+          "operatorCode": "DBR",
+          "operator": "DB Regio AG S-Bahn Rhein-Main",
+          "admin": "800528",
+          "matchId": "35921"
+         },
+         "name": "S9",
+         "direction": "Hanau Hauptbahnhof",
+         "directionFlag": "1",
+         "lon": 8.565237,
+         "lat": 50.04996,
+         "trainNumber": "S9",
+         "trainCategory": "S30"
+        }
+       ],
+       "waitMinimum": 2,
+       "waitMaximum": 5,
+       "alternativeCount": 39
+      },
+      "Messages": {
+       "Message": [
+        {
+         "affectedStops": {
+          "StopLocation": [
+           {
+            "LocationNotes": {
+             "LocationNote": [
+              {
+               "value": "",
+               "key": "WS",
+               "type": "A",
+               "txtN": ""
+              },
+              {
+               "value": "",
+               "key": "IS",
+               "type": "A",
+               "txtN": ""
+              },
+              {
+               "value": "06414000",
+               "key": "GK",
+               "type": "I",
+               "txtN": "06414000"
+              }
+             ]
+            },
+            "altId": [
+             "de:06414:6907"
+            ],
+            "id": "A=1@O=Wiesbaden Hauptbahnhof@X=8244636@Y=50069485@U=80@L=3006907@",
+            "extId": "3006907",
+            "name": "Wiesbaden Hauptbahnhof",
+            "lon": 8.244636,
+            "lat": 50.069485,
+            "products": 207
+           },
+           {
+            "LocationNotes": {
+             "LocationNote": [
+              {
+               "value": "",
+               "key": "WS",
+               "type": "A",
+               "txtN": ""
+              },
+              {
+               "value": "",
+               "key": "IS",
+               "type": "A",
+               "txtN": ""
+              },
+              {
+               "value": "06413000",
+               "key": "GK",
+               "type": "I",
+               "txtN": "06413000"
+              }
+             ]
+            },
+            "altId": [
+             "de:06413:2601"
+            ],
+            "id": "A=1@O=Offenbach (Main)-Offenbach Ost Ostbahnhof@X=8784385@Y=50102448@U=80@L=3002601@",
+            "extId": "3002601",
+            "name": "Offenbach (Main)-Offenbach Ost Ostbahnhof",
+            "lon": 8.784385,
+            "lat": 50.102448,
+            "products": 72
+           }
+          ]
+         },
+         "validFromStop": {
+          "altId": [
+           "de:06414:6907"
+          ],
+          "name": "Wiesbaden Hauptbahnhof",
+          "id": "A=1@O=Wiesbaden Hauptbahnhof@X=8244636@Y=50069485@U=80@L=3006907@",
+          "extId": "3006907",
+          "routeIdx": 0,
+          "lon": 8.244636,
+          "lat": 50.069485
+         },
+         "validToStop": {
+          "altId": [
+           "de:06413:2601"
+          ],
+          "name": "Offenbach (Main)-Offenbach Ost Ostbahnhof",
+          "id": "A=1@O=Offenbach (Main)-Offenbach Ost Ostbahnhof@X=8784385@Y=50102448@U=80@L=3002601@",
+          "extId": "3002601",
+          "routeIdx": 24,
+          "lon": 8.784385,
+          "lat": 50.102448
+         },
+         "channel": [
+          {
+           "name": "TIMETABLE",
+           "url": [
+            {
+             "name": "- Weitere Informationen (Link)",
+             "url": "https://www.rmv.de/c/de/ueber-uns/der-rmv/rmv-aktuell/bauarbeiten-knoten-mainz"
+            }
+           ],
+           "validFromTime": "20:56:00",
+           "validFromDate": "2026-11-09",
+           "validToTime": "23:59:00",
+           "validToDate": "2026-12-13"
+          },
+          {
+           "name": "MAP_CUSTOMER",
+           "validFromTime": "20:56:00",
+           "validFromDate": "2026-11-09",
+           "validToTime": "23:59:00",
+           "validToDate": "2026-12-13"
+          }
+         ],
+         "messageCategory": [
+          {
+           "id": 1,
+           "name": "Baumaßnahme"
+          }
+         ],
+         "id": "2160063",
+         "act": true,
+         "head": "S8, S9 / Regionalbahnen: Fahrplanänderungen anlässlich der Bauarbeiten am Knoten Mainz",
+         "lead": "Es kommt 2026 in mehreren Phasen zeitweise zu umfangreichen Fahrplanänderungen rund um Mainz wegen Erneuerungsarbeiten am Bahnknoten Mainz.",
+         "text": "Es kommt 2026 in mehreren Phasen zeitweise zu umfangreichen Fahrplanänderungen rund um Mainz wegen Erneuerungsarbeiten am Bahnknoten Mainz und wegen Bauarbeiten für die Regionaltangente West in Frankfurt.<br>Die Änderungen sind jeweils einige Wochen oder Monate zuvor in die RMV-Fahrplanauskunft eingepflegt.<br>Weitere aktuelle Informationen in der verlinkten Fahrgastinfo und in den beigefügten Dokumenten.<br>",
+         "company": "RMVU",
+         "category": "1",
+         "priority": 70,
+         "products": 12,
+         "icon": "him_gen_constr",
+         "routeIdxFrom": 0,
+         "routeIdxTo": 24,
+         "sTime": "04:00:00",
+         "sDate": "2026-01-05",
+         "eTime": "23:59:00",
+         "eDate": "2026-12-13",
+         "altEnd": "- bis auf Weiteres",
+         "modTime": "20:57:42",
+         "modDate": "2026-11-09",
+         "dailyStartingAt": "00:00:00",
+         "dailyDuration": "PT23H59M0S"
+        },
+        {
+         "affectedStops": {
+          "StopLocation": [
+           {
+            "LocationNotes": {
+             "LocationNote": [
+              {
+               "value": "",
+               "key": "WS",
+               "type": "A",
+               "txtN": ""
+              },
+              {
+               "value": "",
+               "key": "IS",
+               "type": "A",
+               "txtN": ""
+              },
+              {
+               "value": "06414000",
+               "key": "GK",
+               "type": "I",
+               "txtN": "06414000"
+              }
+             ]
+            },
+            "altId": [
+             "de:06414:6907"
+            ],
+            "id": "A=1@O=Wiesbaden Hauptbahnhof@X=8244636@Y=50069485@U=80@L=3006907@",
+            "extId": "3006907",
+            "name": "Wiesbaden Hauptbahnhof",
+            "lon": 8.244636,
+            "lat": 50.069485,
+            "products": 207
+           },
+           {
+            "LocationNotes": {
+             "LocationNote": [
+              {
+               "value": "",
+               "key": "WS",
+               "type": "A",
+               "txtN": ""
+              },
+              {
+               "value": "",
+               "key": "IS",
+               "type": "A",
+               "txtN": ""
+              },
+              {
+               "value": "06413000",
+               "key": "GK",
+               "type": "I",
+               "txtN": "06413000"
+              }
+             ]
+            },
+            "altId": [
+             "de:06413:2601"
+            ],
+            "id": "A=1@O=Offenbach (Main)-Offenbach Ost Ostbahnhof@X=8784385@Y=50102448@U=80@L=3002601@",
+            "extId": "3002601",
+            "name": "Offenbach (Main)-Offenbach Ost Ostbahnhof",
+            "lon": 8.784385,
+            "lat": 50.102448,
+            "products": 72
+           }
+          ]
+         },
+         "validFromStop": {
+          "altId": [
+           "de:06414:6907"
+          ],
+          "name": "Wiesbaden Hauptbahnhof",
+          "id": "A=1@O=Wiesbaden Hauptbahnhof@X=8244636@Y=50069485@U=80@L=3006907@",
+          "extId": "3006907",
+          "routeIdx": 0,
+          "lon": 8.244636,
+          "lat": 50.069485
+         },
+         "validToStop": {
+          "altId": [
+           "de:06413:2601"
+          ],
+          "name": "Offenbach (Main)-Offenbach Ost Ostbahnhof",
+          "id": "A=1@O=Offenbach (Main)-Offenbach Ost Ostbahnhof@X=8784385@Y=50102448@U=80@L=3002601@",
+          "extId": "3002601",
+          "routeIdx": 24,
+          "lon": 8.784385,
+          "lat": 50.102448
+         },
+         "channel": [
+          {
+           "name": "TIMETABLE",
+           "url": [
+            {
+             "name": "S8, S9: Teilausfälle/SEV 9.11.-11.12.",
+             "url": "https://www.rmv.de/c/de/ueber-uns/der-rmv/rmv-aktuell/baustellen-im-bahnverkehr/s8-s9-teilausfaelle/sev-1"
+            }
+           ],
+           "validFromTime": "11:44:00",
+           "validFromDate": "2026-11-04",
+           "validToTime": "06:45:00",
+           "validToDate": "2026-12-11"
+          },
+          {
+           "name": "RSS",
+           "validFromTime": "11:44:00",
+           "validFromDate": "2026-11-04",
+           "validToTime": "06:45:00",
+           "validToDate": "2026-12-11"
+          },
+          {
+           "name": "MAP_CUSTOMER",
+           "validFromTime": "11:44:00",
+           "validFromDate": "2026-11-04",
+           "validToTime": "06:45:00",
+           "validToDate": "2026-12-11"
+          }
+         ],
+         "messageCategory": [
+          {
+           "id": 1,
+           "name": "Baumaßnahme"
+          }
+         ],
+         "id": "2165351",
+         "act": true,
+         "head": "S8, S9: nächtliche Teilausfälle, Umleitungen und Ersatzverkehr",
+         "lead": "S8, S9: nächtliche Teilausfälle, Umleitungen und Ersatzverkehr",
+         "text": "<b>Streckenabschnitt:</b><br><ul><li>S9 (09./10. bis 13./14.11., 16./17. bis 17./18.11., 19./20.11., 23./24.11., 25./26.11., 01./02.12., 04./05.12. und 09./10. bis 10./11.12., jeweils 19:30 bis 04:30 Uhr) - Ausfälle zwischen \"Wiesbaden Hauptbahnhof\" und \"Frankfurt Stadion\"</li><li>S8 (09./10. bis 11./12.11., jeweils 19:30 bis 04:30 Uhr) - \"Kelsterbach Bahnhof\", \"Frankfurt Flughafen Regionalbahnhof\" und \"Frankfurt Gateway Gardens\" entfallen</li><li>S8  (09./10. und 11./12.11., jeweils 22:00 bis 04:30 Uhr) - \"Mainz Nordbahnhof\", \"Mainz Hauptbahnhof\", \"Mainz Bahnhof Römisches Theater\" und \"Mainz-Gustavsburg Bahnhof\" entfallen</li><li>S8, S9 (12./13.11., 13./14.11., 23./24.11. und 10./11.12., jeweils 19:30 bis 04:30 Uhr) - Ausfälle zwischen \"Wiesbaden Hauptbahnhof\" und \"Frankfurt Flughafen Regionalbahnhof\"</li><li>S8 (16./17. bis 19./20.11. und 30.11./01.12. bis 02./03.12., jeweils 23:45 bis 01:30 Uhr) - Ausfälle zwischen \"Frankfurt Hauptbahnhof\" und \"Offenbach Ostbahnhof\"<br></li></ul><b>Ersatzverkehr:</b><br><ul><li>09./10. bis 11./12.11. - Ersatzbusse für die entfallenden Halte der S8 im Bereich Flughafen</li><li>12./13.11., 13./14.11., 23./24.11. und 10./11.12. - zwischen \"Wiesbaden Hauptbahnhof\" und \"Frankfurt Flughafen Regionalbahnhof\"</li><li>keine Fahrradmitnahme in den Ersatzbussen</li><li>Positionen der Bushaltestellen unter bahnhof.de oder im beigefügten Baustellenfahrplan</li></ul><b>Grund:</b><br><ul><li>Bauarbeiten</li></ul>",
+         "company": "RMVU",
+         "category": "1",
+         "priority": 31,
+         "products": 8,
+         "icon": "him_gen_constr",
+         "routeIdxFrom": 0,
+         "routeIdxTo": 24,
+         "sTime": "19:30:00",
+         "sDate": "2026-11-09",
+         "eTime": "06:45:00",
+         "eDate": "2026-12-11",
+         "modTime": "12:49:58",
+         "modDate": "2026-11-04",
+         "dailyStartingAt": "00:00:00",
+         "dailyDuration": "PT23H59M0S"
+        }
+       ]
+      },
+      "JourneyStatus": "P",
+      "Product": [
+       {
+        "icon": {
+         "foregroundColor": {
+          "r": 255,
+          "g": 255,
+          "b": 255,
+          "hex": "#FFFFFF"
+         },
+         "backgroundColor": {
+          "r": 0,
+          "g": 151,
+          "b": 87,
+          "hex": "#009757"
+         },
+         "res": "prod_comm_t"
+        },
+        "operatorInfo": {
+         "name": "DB Regio AG S-Bahn Rhein-Main",
+         "nameS": "DBR",
+         "nameN": "DBRSBRM",
+         "nameL": "DB Regio AG S-Bahn Rhein-Main",
+         "id": "2251"
+        },
+        "name": "S8",
+        "internalName": "      S8",
+        "displayNumber": "S8",
+        "num": "2669",
+        "line": "S8",
+        "lineId": "de:rmv:00001323:",
+        "catOut": "S",
+        "catIn": "S30",
+        "catCode": "3",
+        "cls": "8",
+        "catOutS": "S30",
+        "catOutL": "S-Bahn",
+        "operatorCode": "DBR",
+        "operator": "DB Regio AG S-Bahn Rhein-Main",
+        "admin": "800528",
+        "matchId": "35819"
+       }
+      ],
+      "JourneyDetail": {
+       "dayOfOperation": "2026-11-28",
+       "ref": "2|#VN#1#ST#1795783910#PI#0#ZI#182399#TA#4#DA#281126#1S#3006907#1T#748#LS#3002601#LT#902#PU#80#RT#1#CA#S30#ZE#S8#ZB#      S8#PC#3#FR#3006907#FT#748#TO#3002601#TT#902#"
+      },
+      "Occupancy": [
+       {
+        "name": "SECOND",
+        "raw": 11
+       }
+      ],
+      "idx": 0,
+      "name": "S8",
+      "number": "S8",
+      "category": "S30",
+      "type": "JNY",
+      "reachable": true,
+      "direction": "Offenbach (Main)-Offenbach Ost Ostbahnhof",
+      "directionFlag": "1",
+      "duration": "PT3M"
+     }
+    ]
+   },
+   "calculation": "INITIAL",
+   "Occupancy": [
+    {
+     "name": "SECOND",
+     "raw": 11
+    }
+   ],
+   "TripStatus": {
+    "hintCode": 390
+   },
+   "idx": 0,
+   "tripId": "C-0",
+   "ctxRecon": "¶HKI¶T$A=1@O=Frankfurt (Main) Hauptbahnhof tief@L=3007010@a=128@$A=1@O=Frankfurt (Main) Hauptwache@L=3000001@a=128@$202611280844$202611280847$      S8$$1$$$$$$¶KC¶#VE#2#CF#100#CA#0#CM#0#SICT#0#AM#33#AM2#0#RT#15#¶KRCC¶#VE#1#",
+   "duration": "PT3M",
+   "rtDuration": "PT2M",
+   "checksum": "f2e19e70_3"
+  },
+  {
+   "Origin": {
+    "Notes": {
+     "Note": [
+      {
+       "key": "WS",
+       "type": "A"
+      },
+      {
+       "key": "IS",
+       "type": "A"
+      },
+      {
+       "value": "Geringe Belegung",
+       "key": "text.occup.loc.max.11",
+       "type": "A",
+       "txtN": "Geringe Belegung"
+      }
+     ]
+    },
+    "altId": [
+     "de:06412:7010"
+    ],
+    "Occupancy": [
+     {
+      "name": "SECOND",
+      "raw": 11
+     }
+    ],
+    "platform": {
+     "type": "PL",
+     "text": "101"
+    },
+    "rtPlatform": {
+     "type": "PL",
+     "text": "101"
+    },
+    "name": "Frankfurt (Main) Hauptbahnhof tief",
+    "type": "ST",
+    "id": "A=1@O=Frankfurt (Main) Hauptbahnhof tief@X=8662509@Y=50107167@U=80@L=3007010@",
+    "extId": "3007010",
+    "lon": 8.662383,
+    "lat": 50.107275,
+    "routeIdx": 9,
+    "prognosisType": "PROGNOSED",
+    "time": "08:47:00",
+    "date": "2026-11-28",
+    "track": "101",
+    "rtTime": "08:47:00",
+    "rtDate": "2026-11-28",
+    "rtTrack": "101"
+   },
+   "Destination": {
+    "Notes": {
+     "Note": [
+      {
+       "key": "WS",
+       "type": "A"
+      },
+      {
+       "key": "V0",
+       "type": "A"
+      },
+      {
+       "value": "06412000",
+       "key": "GK",
+       "type": "I",
+       "txtN": "06412000"
+      }
+     ]
+    },
+    "altId": [
+     "de:06412:1"
+    ],
+    "platform": {
+     "type": "PL",
+     "text": "2"
+    },
+    "rtPlatform": {
+     "type": "PL",
+     "text": "2"
+    },
+    "name": "Frankfurt (Main) Hauptwache",
+    "type": "ST",
+    "id": "A=1@O=Frankfurt (Main) Hauptwache@X=8679292@Y=50113963@U=80@L=3000001@",
+    "extId": "3000001",
+    "lon": 8.679292,
+    "lat": 50.113963,
+    "routeIdx": 11,
+    "prognosisType": "PROGNOSED",
+    "time": "08:50:00",
+    "date": "2026-11-28",
+    "track": "2",
+    "rtTime": "08:50:00",
+    "rtDate": "2026-11-28",
+    "rtTrack": "2"
+   },
+   "ServiceDays": [
+    {
+     "planningPeriodBegin": "2026-08-30",
+     "planningPeriodEnd": "2027-09-11",
+     "sDaysR": "nicht täglich",
+     "sDaysI": "28. Nov bis 12. Dez 2026",
+     "sDaysB": "FFFFFFFFFFFFFFFFFFFFFFFFFF8000000000000000000000000000000000000000000000000000000000000000000000"
+    }
+   ],
+   "Freq": {
+    "waitMinimum": 2
+   },
+   "LegList": {
+    "Leg": [
+     {
+      "Origin": {
+       "Notes": {
+        "Note": [
+         {
+          "key": "WS",
+          "type": "A"
+         },
+         {
+          "key": "IS",
+          "type": "A"
+         },
+         {
+          "value": "Geringe Belegung",
+          "key": "text.occup.loc.max.11",
+          "type": "A",
+          "txtN": "Geringe Belegung"
+         }
+        ]
+       },
+       "altId": [
+        "de:06412:7010"
+       ],
+       "Occupancy": [
+        {
+         "name": "SECOND",
+         "raw": 11
+        }
+       ],
+       "platform": {
+        "type": "PL",
+        "text": "101"
+       },
+       "rtPlatform": {
+        "type": "PL",
+        "text": "101"
+       },
+       "name": "Frankfurt (Main) Hauptbahnhof tief",
+       "type": "ST",
+       "id": "A=1@O=Frankfurt (Main) Hauptbahnhof tief@X=8662509@Y=50107167@U=80@L=3007010@",
+       "extId": "3007010",
+       "lon": 8.662383,
+       "lat": 50.107275,
+       "routeIdx": 9,
+       "prognosisType": "PROGNOSED",
+       "time": "08:47:00",
+       "date": "2026-11-28",
+       "track": "101",
+       "rtTime": "08:47:00",
+       "rtDate": "2026-11-28",
+       "rtTrack": "101"
+      },
+      "Destination": {
+       "Notes": {
+        "Note": [
+         {
+          "key": "WS",
+          "type": "A"
+         },
+         {
+          "key": "V0",
+          "type": "A"
+         },
+         {
+          "value": "06412000",
+          "key": "GK",
+          "type": "I",
+          "txtN": "06412000"
+         }
+        ]
+       },
+       "altId": [
+        "de:06412:1"
+       ],
+       "platform": {
+        "type": "PL",
+        "text": "2"
+       },
+       "rtPlatform": {
+        "type": "PL",
+        "text": "2"
+       },
+       "name": "Frankfurt (Main) Hauptwache",
+       "type": "ST",
+       "id": "A=1@O=Frankfurt (Main) Hauptwache@X=8679292@Y=50113963@U=80@L=3000001@",
+       "extId": "3000001",
+       "lon": 8.679292,
+       "lat": 50.113963,
+       "routeIdx": 11,
+       "prognosisType": "PROGNOSED",
+       "time": "08:50:00",
+       "date": "2026-11-28",
+       "track": "2",
+       "rtTime": "08:50:00",
+       "rtDate": "2026-11-28",
+       "rtTrack": "2"
+      },
+      "Notes": {
+       "Note": [
+        {
+         "value": "Fahrzeuggebundene Einstiegshilfe vorhanden",
+         "key": "EH",
+         "type": "A",
+         "priority": 560,
+         "routeIdxFrom": 9,
+         "routeIdxTo": 11,
+         "txtN": "Fahrzeuggebundene Einstiegshilfe vorhanden"
+        },
+        {
+         "value": "Klimaanlage",
+         "key": "KL",
+         "type": "A",
+         "priority": 610,
+         "routeIdxFrom": 9,
+         "routeIdxTo": 11,
+         "txtN": "Klimaanlage"
+        },
+        {
+         "value": "Geringe Belegung",
+         "key": "text.occup.jny.max.11",
+         "type": "A",
+         "txtN": "Geringe Belegung"
+        }
+       ]
+      },
+      "JourneyDetailRef": {
+       "ref": "2|#VN#1#ST#1795783910#PI#0#ZI#181664#TA#2#DA#281126#1S#3002402#1T#825#LS#3004734#LT#926#PU#80#RT#1#CA#S42#ZE#S6#ZB#      S6#PC#3#FR#3002402#FT#825#TO#3004734#TT#926#"
+      },
+      "Freq": {
+       "journey": [
+        {
+         "Stops": {
+          "Stop": [
+           {
+            "Notes": {
+             "Note": [
+              {
+               "key": "WS",
+               "type": "A"
+              },
+              {
+               "key": "IS",
+               "type": "A"
+              },
+              {
+               "value": "Geringe Belegung",
+               "key": "text.occup.loc.max.11",
+               "type": "A",
+               "txtN": "Geringe Belegung"
+              }
+             ]
+            },
+            "altId": [
+             "de:06412:7010"
+            ],
+            "Occupancy": [
+             {
+              "name": "SECOND",
+              "raw": 11
+             }
+            ],
+            "depPlatform": {
+             "type": "PL",
+             "text": "102"
+            },
+            "rtDepPlatform": {
+             "type": "PL",
+             "text": "102"
+            },
+            "name": "Frankfurt (Main) Hauptbahnhof tief",
+            "id": "A=1@O=Frankfurt (Main) Hauptbahnhof tief@X=8662509@Y=50107167@U=80@L=3007010@",
+            "extId": "3007010",
+            "routeIdx": 11,
+            "lon": 8.662383,
+            "lat": 50.107275,
+            "depPrognosisType": "PROGNOSED",
+            "depTime": "08:49:00",
+            "depDate": "2026-11-28",
+            "depTrack": "102",
+            "rtDepTime": "08:50:00",
+            "rtDepDate": "2026-11-28",
+            "rtDepTz": 0,
+            "rtDepTrack": "102",
+            "depDir": "Rödermark-Ober-Roden Bahnhof"
+           },
+           {
+            "Notes": {
+             "Note": [
+              {
+               "key": "WS",
+               "type": "A"
+              },
+              {
+               "key": "V0",
+               "type": "A"
+              },
+              {
+               "value": "06412000",
+               "key": "GK",
+               "type": "I",
+               "txtN": "06412000"
+              }
+             ]
+            },
+            "altId": [
+             "de:06412:1"
+            ],
+            "arrPlatform": {
+             "type": "PL",
+             "text": "2"
+            },
+            "rtArrPlatform": {
+             "type": "PL",
+             "text": "2"
+            },
+            "name": "Frankfurt (Main) Hauptwache",
+            "id": "A=1@O=Frankfurt (Main) Hauptwache@X=8679292@Y=50113963@U=80@L=3000001@",
+            "extId": "3000001",
+            "routeIdx": 13,
+            "lon": 8.679292,
+            "lat": 50.113963,
+            "arrPrognosisType": "PROGNOSED",
+            "arrTime": "08:52:00",
+            "arrDate": "2026-11-28",
+            "arrTrack": "2",
+            "rtArrTime": "08:53:00",
+            "rtArrDate": "2026-11-28",
+            "rtArrTz": 0,
+            "rtArrTrack": "2"
+           }
+          ]
+         },
+         "JourneyDetailRef": {
+          "ref": "2|#VN#1#ST#1795783910#PI#0#ZI#180383#TA#2#DA#281126#1S#3006907#1T#805#LS#3004646#LT#933#PU#80#RT#1#CA#S30#ZE#S1#ZB#      S1#PC#3#FR#3006907#FT#805#TO#3004646#TT#933#"
+         },
+         "Product": {
+          "icon": {
+           "foregroundColor": {
+            "r": 255,
+            "g": 255,
+            "b": 255,
+            "hex": "#FFFFFF"
+           },
+           "backgroundColor": {
+            "r": 0,
+            "g": 151,
+            "b": 87,
+            "hex": "#009757"
+           },
+           "res": "prod_comm_t"
+          },
+          "operatorInfo": {
+           "name": "DB Regio AG S-Bahn Rhein-Main",
+           "nameS": "DBR",
+           "nameN": "DBRSBRM",
+           "nameL": "DB Regio AG S-Bahn Rhein-Main",
+           "id": "2251"
+          },
+          "name": "S1",
+          "internalName": "      S1",
+          "displayNumber": "S1",
+          "num": "4966",
+          "line": "S1",
+          "lineId": "de:rmv:00001314:",
+          "catOut": "S",
+          "catIn": "S30",
+          "catCode": "3",
+          "cls": "8",
+          "catOutS": "S30",
+          "catOutL": "S-Bahn",
+          "operatorCode": "DBR",
+          "operator": "DB Regio AG S-Bahn Rhein-Main",
+          "admin": "800528",
+          "matchId": "35121"
+         },
+         "name": "S1",
+         "direction": "Rödermark-Ober-Roden Bahnhof",
+         "directionFlag": "1",
+         "lon": 8.612736,
+         "lat": 50.094295,
+         "trainNumber": "S1",
+         "trainCategory": "S30"
+        },
+        {
+         "Stops": {
+          "Stop": [
+           {
+            "Notes": {
+             "Note": [
+              {
+               "key": "WS",
+               "type": "A"
+              },
+              {
+               "key": "IS",
+               "type": "A"
+              },
+              {
+               "value": "Geringe Belegung",
+               "key": "text.occup.loc.max.11",
+               "type": "A",
+               "txtN": "Geringe Belegung"
+              }
+             ]
+            },
+            "altId": [
+             "de:06412:7010"
+            ],
+            "Occupancy": [
+             {
+              "name": "SECOND",
+              "raw": 11
+             }
+            ],
+            "depPlatform": {
+             "type": "PL",
+             "text": "101"
+            },
+            "rtDepPlatform": {
+             "type": "PL",
+             "text": "101"
+            },
+            "name": "Frankfurt (Main) Hauptbahnhof tief",
+            "id": "A=1@O=Frankfurt (Main) Hauptbahnhof tief@X=8662509@Y=50107167@U=80@L=3007010@",
+            "extId": "3007010",
+            "routeIdx": 9,
+            "lon": 8.662383,
+            "lat": 50.107275,
+            "depPrognosisType": "PROGNOSED",
+            "depTime": "08:52:00",
+            "depDate": "2026-11-28",
+            "depTrack": "101",
+            "rtDepTime": "08:54:00",
+            "rtDepDate": "2026-11-28",
+            "rtDepTz": 0,
+            "rtDepTrack": "101",
+            "depDir": "Frankfurt (Main) Südbahnhof"
+           },
+           {
+            "Notes": {
+             "Note": [
+              {
+               "key": "WS",
+               "type": "A"
+              },
+              {
+               "key": "V0",
+               "type": "A"
+              },
+              {
+               "value": "06412000",
+               "key": "GK",
+               "type": "I",
+               "txtN": "06412000"
+              }
+             ]
+            },
+            "altId": [
+             "de:06412:1"
+            ],
+            "arrPlatform": {
+             "type": "PL",
+             "text": "2"
+            },
+            "rtArrPlatform": {
+             "type": "PL",
+             "text": "2"
+            },
+            "name": "Frankfurt (Main) Hauptwache",
+            "id": "A=1@O=Frankfurt (Main) Hauptwache@X=8679292@Y=50113963@U=80@L=3000001@",
+            "extId": "3000001",
+            "routeIdx": 11,
+            "lon": 8.679292,
+            "lat": 50.113963,
+            "arrPrognosisType": "PROGNOSED",
+            "arrTime": "08:55:00",
+            "arrDate": "2026-11-28",
+            "arrTrack": "2",
+            "rtArrTime": "08:56:00",
+            "rtArrDate": "2026-11-28",
+            "rtArrTz": 0,
+            "rtArrTrack": "2"
+           }
+          ]
+         },
+         "JourneyDetailRef": {
+          "ref": "2|#VN#1#ST#1795783910#PI#0#ZI#180987#TA#4#DA#281126#1S#3002252#1T#829#LS#3000912#LT#902#PU#80#RT#1#CA#S30#ZE#S4#ZB#      S4#PC#3#FR#3002252#FT#829#TO#3000912#TT#902#"
+         },
+         "Product": {
+          "icon": {
+           "foregroundColor": {
+            "r": 255,
+            "g": 255,
+            "b": 255,
+            "hex": "#FFFFFF"
+           },
+           "backgroundColor": {
+            "r": 0,
+            "g": 151,
+            "b": 87,
+            "hex": "#009757"
+           },
+           "res": "prod_comm_t"
+          },
+          "operatorInfo": {
+           "name": "DB Regio AG S-Bahn Rhein-Main",
+           "nameS": "DBR",
+           "nameN": "DBRSBRM",
+           "nameL": "DB Regio AG S-Bahn Rhein-Main",
+           "id": "2251"
+          },
+          "name": "S4",
+          "internalName": "      S4",
+          "displayNumber": "S4",
+          "num": "5458",
+          "line": "S4",
+          "lineId": "de:rmv:00001317:",
+          "catOut": "S",
+          "catIn": "S30",
+          "catCode": "3",
+          "cls": "8",
+          "catOutS": "S30",
+          "catOutL": "S-Bahn",
+          "operatorCode": "DBR",
+          "operator": "DB Regio AG S-Bahn Rhein-Main",
+          "admin": "800528",
+          "matchId": "35419"
+         },
+         "name": "S4",
+         "direction": "Frankfurt (Main) Südbahnhof",
+         "directionFlag": "1",
+         "lon": 8.619774,
+         "lat": 50.115455,
+         "trainNumber": "S4",
+         "trainCategory": "S30"
+        },
+        {
+         "Stops": {
+          "Stop": [
+           {
+            "Notes": {
+             "Note": [
+              {
+               "key": "WS",
+               "type": "A"
+              },
+              {
+               "key": "IS",
+               "type": "A"
+              },
+              {
+               "value": "Geringe Belegung",
+               "key": "text.occup.loc.max.11",
+               "type": "A",
+               "txtN": "Geringe Belegung"
+              }
+             ]
+            },
+            "altId": [
+             "de:06412:7010"
+            ],
+            "Occupancy": [
+             {
+              "name": "SECOND",
+              "raw": 11
+             }
+            ],
+            "depPlatform": {
+             "type": "PL",
+             "text": "101"
+            },
+            "rtDepPlatform": {
+             "type": "PL",
+             "text": "101"
+            },
+            "name": "Frankfurt (Main) Hauptbahnhof tief",
+            "id": "A=1@O=Frankfurt (Main) Hauptbahnhof tief@X=8662509@Y=50107167@U=80@L=3007010@",
+            "extId": "3007010",
+            "routeIdx": 15,
+            "lon": 8.662383,
+            "lat": 50.107275,
+            "depPrognosisType": "PROGNOSED",
+            "depTime": "09:02:00",
+            "depDate": "2026-11-28",
+            "depTrack": "101",
+            "rtDepTime": "09:02:00",
+            "rtDepDate": "2026-11-28",
+            "rtDepTz": 0,
+            "rtDepTrack": "101",
+            "depDir": "Langen (Hessen) Bahnhof"
+           },
+           {
+            "Notes": {
+             "Note": [
+              {
+               "key": "WS",
+               "type": "A"
+              },
+              {
+               "key": "V0",
+               "type": "A"
+              },
+              {
+               "value": "06412000",
+               "key": "GK",
+               "type": "I",
+               "txtN": "06412000"
+              }
+             ]
+            },
+            "altId": [
+             "de:06412:1"
+            ],
+            "arrPlatform": {
+             "type": "PL",
+             "text": "2"
+            },
+            "rtArrPlatform": {
+             "type": "PL",
+             "text": "2"
+            },
+            "name": "Frankfurt (Main) Hauptwache",
+            "id": "A=1@O=Frankfurt (Main) Hauptwache@X=8679292@Y=50113963@U=80@L=3000001@",
+            "extId": "3000001",
+            "routeIdx": 17,
+            "lon": 8.679292,
+            "lat": 50.113963,
+            "arrPrognosisType": "PROGNOSED",
+            "arrTime": "09:05:00",
+            "arrDate": "2026-11-28",
+            "arrTrack": "2",
+            "rtArrTime": "09:05:00",
+            "rtArrDate": "2026-11-28",
+            "rtArrTz": 0,
+            "rtArrTrack": "2"
+           }
+          ]
+         },
+         "JourneyDetailRef": {
+          "ref": "2|#VN#1#ST#1795783910#PI#0#ZI#181544#TA#3#DA#281126#1S#3006401#1T#820#LS#3002705#LT#927#PU#80#RT#1#CA#S42#ZE#S6#ZB#      S6#PC#3#FR#3006401#FT#820#TO#3002705#TT#927#"
+         },
+         "Product": {
+          "icon": {
+           "foregroundColor": {
+            "r": 255,
+            "g": 255,
+            "b": 255,
+            "hex": "#FFFFFF"
+           },
+           "backgroundColor": {
+            "r": 0,
+            "g": 151,
+            "b": 87,
+            "hex": "#009757"
+           },
+           "res": "prod_comm_t"
+          },
+          "operatorInfo": {
+           "name": "DB Regio AG S-Bahn Rhein-Main",
+           "nameS": "DBR",
+           "nameN": "DBRSBRM",
+           "nameL": "DB Regio AG S-Bahn Rhein-Main",
+           "id": "2251"
+          },
+          "name": "S6",
+          "internalName": "      S6",
+          "displayNumber": "S6",
+          "num": "3897",
+          "line": "S6",
+          "lineId": "de:rmv:00001321:",
+          "catOut": "S",
+          "catIn": "S42",
+          "catCode": "3",
+          "cls": "8",
+          "catOutS": "S42",
+          "catOutL": "S-Bahn",
+          "operatorCode": "DBR",
+          "operator": "DB Regio AG S-Bahn Rhein-Main",
+          "admin": "800528",
+          "matchId": "35619"
+         },
+         "name": "S6",
+         "direction": "Langen (Hessen) Bahnhof",
+         "directionFlag": "1",
+         "lon": 8.697495,
+         "lat": 50.176223,
+         "trainNumber": "S6",
+         "trainCategory": "S42"
+        }
+       ],
+       "waitMinimum": 2,
+       "waitMaximum": 5,
+       "alternativeCount": 39
+      },
+      "JourneyStatus": "P",
+      "Product": [
+       {
+        "icon": {
+         "foregroundColor": {
+          "r": 255,
+          "g": 255,
+          "b": 255,
+          "hex": "#FFFFFF"
+         },
+         "backgroundColor": {
+          "r": 0,
+          "g": 151,
+          "b": 87,
+          "hex": "#009757"
+         },
+         "res": "prod_comm_t"
+        },
+        "operatorInfo": {
+         "name": "DB Regio AG S-Bahn Rhein-Main",
+         "nameS": "DBR",
+         "nameN": "DBRSBRM",
+         "nameL": "DB Regio AG S-Bahn Rhein-Main",
+         "id": "2251"
+        },
+        "name": "S6",
+        "internalName": "      S6",
+        "displayNumber": "S6",
+        "num": "3654",
+        "line": "S6",
+        "lineId": "de:rmv:00001321:",
+        "catOut": "S",
+        "catIn": "S42",
+        "catCode": "3",
+        "cls": "8",
+        "catOutS": "S42",
+        "catOutL": "S-Bahn",
+        "operatorCode": "DBR",
+        "operator": "DB Regio AG S-Bahn Rhein-Main",
+        "admin": "800528",
+        "matchId": "36619"
+       }
+      ],
+      "JourneyDetail": {
+       "dayOfOperation": "2026-11-28",
+       "ref": "2|#VN#1#ST#1795783910#PI#0#ZI#181664#TA#2#DA#281126#1S#3002402#1T#825#LS#3004734#LT#926#PU#80#RT#1#CA#S42#ZE#S6#ZB#      S6#PC#3#FR#3002402#FT#825#TO#3004734#TT#926#"
+      },
+      "Occupancy": [
+       {
+        "name": "SECOND",
+        "raw": 11
+       }
+      ],
+      "idx": 0,
+      "name": "S6",
+      "number": "S6",
+      "category": "S42",
+      "type": "JNY",
+      "reachable": true,
+      "direction": "Darmstadt Hauptbahnhof",
+      "directionFlag": "1",
+      "duration": "PT3M"
+     }
+    ]
+   },
+   "calculation": "INITIAL",
+   "Occupancy": [
+    {
+     "name": "SECOND",
+     "raw": 11
+    }
+   ],
+   "TripStatus": {
+    "hintCode": 390
+   },
+   "idx": 1,
+   "tripId": "C-1",
+   "ctxRecon": "¶HKI¶T$A=1@O=Frankfurt (Main) Hauptbahnhof tief@L=3007010@a=128@$A=1@O=Frankfurt (Main) Hauptwache@L=3000001@a=128@$202611280847$202611280850$      S6$$1$$$$$$¶KC¶#VE#2#CF#100#CA#0#CM#0#SICT#0#AM#33#AM2#0#RT#15#¶KRCC¶#VE#1#",
+   "duration": "PT3M",
+   "rtDuration": "PT3M",
+   "checksum": "d0f82541_3"
+  }
+ ],
+ "ResultStatus": {
+  "timeDiffCritical": false
+ },
+ "Sorting": {
+  "SortingGroup": [
+   {
+    "tripId": [
+     "C-0",
+     "C-1"
+    ],
+    "type": "DT",
+    "name": "Abfahrt"
+   },
+   {
+    "tripId": [
+     "C-0",
+     "C-1"
+    ],
+    "type": "AT",
+    "name": "Ankunft"
+   },
+   {
+    "tripId": [
+     "C-0",
+     "C-1"
+    ],
+    "type": "TI",
+    "name": "Dauer"
+   }
+  ],
+  "initialSortingType": "DT",
+  "scrollable": true
+ },
+ "TechnicalMessages": {
+  "TechnicalMessage": [
+   {
+    "value": "2026-11-28 08:44:27",
+    "key": "requestTime"
+   },
+   {
+    "value": "ttp=17044#17421 pplanid0=1795783910 plancode0=zf50o pplanid1=1716290195 pplanid2=1795789432 pplanid3=1794462841 planid=1795783910 planid0=1795783910 planid_adr=1716290195 plancode_adr=n4b9x planid_poi=1795789432 plancode_poi=zf992 planid_lmk=1794462841 plancode_lmk=ynuob srvv=5.45.RMV.X.I.JPL.7.2.1.00 (customer/hcurmv/release/26.3.0.0) [2026-08-13] tlibv=TRFVER: rel/hessen/4.00.2 2026-08-13 11:01:35 +0200 RMV/NVV_TARIF | RMV-TRK: 4.5.1 + NVV_TARIF v2 + Relay_EnrichmentProxy v1 tdatv=45|46 tdatsv=4502-20260424_1556|4601-20261111_1707 tarttp0=16785#17148 tarttp1=17149#17512 jno=1",
+    "key": "backendInfo"
+   }
+  ]
+ },
+ "serverVersion": "2.39.1",
+ "dialectVersion": "2.39",
+ "planRtTs": "2026-11-28T08:44:05.000+01:00",
+ "requestId": "p3matq4i6ww9p44k",
+ "scrB": "3|OB|MTµ14µ133004µ133004µ133007µ133007µ0µ0µ245µ133004µ1µ0µ4218µ0µ0µ-2147483648µ1µ2|PDHµ3015bfc582ae8f06318f36d306abbe96|RDµ28112026|RTµ84427|USµ0|RSµINIT",
+ "scrF": "3|OF|MTµ14µ133007µ133007µ133010µ133010µ0µ0µ245µ133005µ2µ0µ4218µ0µ0µ-2147483648µ1µ2|PDHµ3015bfc582ae8f06318f36d306abbe96|RDµ28112026|RTµ84427|USµ0|RSµINIT"
+}

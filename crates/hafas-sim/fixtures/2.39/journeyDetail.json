@@ -1,0 +1,291 @@
+{
+ "Stops": {
+  "Stop": [
+   {
+    "Notes": {
+     "Note": [
+      {
+       "key": "WS",
+       "type": "A"
+      },
+      {
+       "key": "V0",
+       "type": "A"
+      },
+      {
+       "value": "Geringe Belegung",
+       "key": "text.occup.loc.max.11",
+       "type": "A",
+       "txtN": "Geringe Belegung"
+      }
+     ]
+    },
+    "altId": [
+     "de:06412:1806"
+    ],
+    "Occupancy": [
+     {
+      "name": "SECOND",
+      "raw": 11
+     }
+    ],
+    "name": "Frankfurt (Main) Stadion Straßenbahn",
+    "id": "A=1@O=Frankfurt (Main) Stadion Straßenbahn@X=8653241@Y=50075409@U=80@L=3001806@",
+    "extId": "3001806",
+    "routeIdx": 0,
+    "lon": 8.653241,
+    "lat": 50.075409,
+    "depPrognosisType": "PROGNOSED",
+    "depTime": "08:40:00",
+    "depDate": "2026-11-28",
+    "rtDepTime": "08:48:00",
+    "rtDepDate": "2026-11-28",
+    "rtDepTz": 0,
+    "depDir": "Frankfurt (Main) Nied Kirche"
+   },
+   {
+    "Notes": {
+     "Note": [
+      {
+       "key": "WS",
+       "type": "A"
+      },
+      {
+       "key": "V0",
+       "type": "A"
+      },
+      {
+       "value": "Geringe Belegung",
+       "key": "text.occup.loc.max.11",
+       "type": "A",
+       "txtN": "Geringe Belegung"
+      }
+     ]
+    },
+    "altId": [
+     "de:06412:1805"
+    ],
+    "Occupancy": [
+     {
+      "name": "SECOND",
+      "raw": 11
+     }
+    ],
+    "name": "Frankfurt (Main) Oberforsthaus",
+    "id": "A=1@O=Frankfurt (Main) Oberforsthaus@X=8654158@Y=50078681@U=80@L=3001805@",
+    "extId": "3001805",
+    "routeIdx": 1,
+    "lon": 8.654158,
+    "lat": 50.078681,
+    "arrPrognosisType": "PROGNOSED",
+    "depPrognosisType": "PROGNOSED",
+    "depTime": "08:41:00",
+    "depDate": "2026-11-28",
+    "arrTime": "08:41:00",
+    "arrDate": "2026-11-28",
+    "rtDepTime": "08:49:00",
+    "rtDepDate": "2026-11-28",
+    "rtDepTz": 0,
+    "rtArrTime": "08:49:00",
+    "rtArrDate": "2026-11-28",
+    "rtArrTz": 0
+   },
+   {
+    "Notes": {
+     "Note": [
+      {
+       "key": "WS",
+       "type": "A"
+      },
+      {
+       "key": "V0",
+       "type": "A"
+      },
+      {
+       "value": "06412000",
+       "key": "GK",
+       "type": "I",
+       "txtN": "06412000"
+      }
+     ]
+    },
+    "altId": [
+     "de:06412:116"
+    ],
+    "name": "Frankfurt (Main) Nied Kirche",
+    "id": "A=1@O=Frankfurt (Main) Nied Kirche@X=8567178@Y=50098286@U=80@L=3000116@",
+    "extId": "3000116",
+    "routeIdx": 24,
+    "lon": 8.567178,
+    "lat": 50.098286,
+    "arrPrognosisType": "PROGNOSED",
+    "arrTime": "09:20:00",
+    "arrDate": "2026-11-28",
+    "rtArrTime": "09:28:00",
+    "rtArrDate": "2026-11-28",
+    "rtArrTz": 0
+   }
+  ]
+ },
+ "Names": {
+  "Name": [
+   {
+    "Product": {
+     "icon": {
+      "foregroundColor": {
+       "r": 255,
+       "g": 255,
+       "b": 255,
+       "hex": "#FFFFFF"
+      },
+      "backgroundColor": {
+       "r": 224,
+       "g": 116,
+       "b": 0,
+       "hex": "#E07400"
+      },
+      "res": "prod_tram"
+     },
+     "operatorInfo": {
+      "name": "Stadtwerke Verkehrsgesellschaft Frankfurt",
+      "nameS": "VGF",
+      "nameN": "VGF",
+      "nameL": "Stadtwerke Verkehrsgesellschaft Frankfurt",
+      "id": "112"
+     },
+     "name": "Tram 21",
+     "internalName": "Tram 21 ",
+     "displayNumber": "21",
+     "num": "3238",
+     "line": "21",
+     "lineId": "de:rmv:00000824:",
+     "catOut": "Tram",
+     "catIn": "BTS",
+     "catCode": "5",
+     "cls": "32",
+     "catOutS": "BTS",
+     "catOutL": "Niederflurstraßenbahn",
+     "operatorCode": "VGF",
+     "operator": "Stadtwerke Verkehrsgesellschaft Frankfurt",
+     "admin": "TRAFBT",
+     "matchId": "210008"
+    },
+    "name": "Tram 21",
+    "number": "21",
+    "category": "BTS",
+    "routeIdxFrom": 0,
+    "routeIdxTo": 24
+   }
+  ]
+ },
+ "Product": [
+  {
+   "icon": {
+    "foregroundColor": {
+     "r": 255,
+     "g": 255,
+     "b": 255,
+     "hex": "#FFFFFF"
+    },
+    "backgroundColor": {
+     "r": 224,
+     "g": 116,
+     "b": 0,
+     "hex": "#E07400"
+    },
+    "res": "prod_tram"
+   },
+   "operatorInfo": {
+    "name": "Stadtwerke Verkehrsgesellschaft Frankfurt",
+    "nameS": "VGF",
+    "nameN": "VGF",
+    "nameL": "Stadtwerke Verkehrsgesellschaft Frankfurt",
+    "id": "112"
+   },
+   "name": "Tram 21",
+   "internalName": "Tram 21 ",
+   "displayNumber": "21",
+   "num": "3238",
+   "line": "21",
+   "lineId": "de:rmv:00000824:",
+   "catOut": "Tram",
+   "catIn": "BTS",
+   "catCode": "5",
+   "cls": "32",
+   "catOutS": "BTS",
+   "catOutL": "Niederflurstraßenbahn",
+   "operatorCode": "VGF",
+   "operator": "Stadtwerke Verkehrsgesellschaft Frankfurt",
+   "admin": "TRAFBT",
+   "routeIdxFrom": 0,
+   "routeIdxTo": 24,
+   "matchId": "210008"
+  }
+ ],
+ "Directions": {
+  "Direction": [
+   {
+    "value": "Frankfurt (Main) Nied Kirche",
+    "flag": "2",
+    "routeIdxFrom": 0,
+    "routeIdxTo": 24
+   }
+  ]
+ },
+ "Notes": {
+  "Note": [
+   {
+    "value": "Türen mit Mehrzweckfläche sind mit gelbem Balken über der Tür gekennzeichnet",
+    "key": "ql",
+    "type": "A",
+    "priority": 350,
+    "routeIdxFrom": 0,
+    "routeIdxTo": 24,
+    "txtN": "Türen mit Mehrzweckfläche sind mit gelbem Balken über der Tür gekennzeichnet"
+   },
+   {
+    "value": "210008",
+    "key": "FD",
+    "type": "I",
+    "routeIdxFrom": 0,
+    "routeIdxTo": 24,
+    "txtN": "210008"
+   }
+  ]
+ },
+ "JourneyStatus": "P",
+ "ServiceDays": [
+  {
+   "planningPeriodBegin": "2026-08-30",
+   "planningPeriodEnd": "2027-09-11",
+   "sDaysR": "nicht täglich",
+   "sDaysI": "28. Nov bis 12. Dez 2026 Sa",
+   "sDaysB": "020000000000810200000020408000000000000000000000000000000000000000000000000000000000000000000000",
+   "routeIdxFrom": 0,
+   "routeIdxTo": 24
+  }
+ ],
+ "lastPos": {
+  "lon": 8.653241,
+  "lat": 50.075409
+ },
+ "TechnicalMessages": {
+  "TechnicalMessage": [
+   {
+    "value": "2026-11-28 08:47:53",
+    "key": "requestTime"
+   },
+   {
+    "value": "ttp=17044#17421 pplanid0=1795783910 plancode0=zf50o pplanid1=1716290195 pplanid2=1795789432 pplanid3=1794462841 planid=1795783910 planid0=1795783910 planid_adr=1716290195 plancode_adr=n4b9x planid_poi=1795789432 plancode_poi=zf992 planid_lmk=1794462841 plancode_lmk=ynuob srvv=5.45.RMV.X.I.JPL.7.2.1.00 (customer/hcurmv/release/26.3.0.0) [2026-08-13] tlibv=TRFVER: rel/hessen/4.00.2 2026-08-13 11:01:35 +0200 RMV/NVV_TARIF | RMV-TRK: 4.5.1 + NVV_TARIF v2 + Relay_EnrichmentProxy v1 tdatv=45|46 tdatsv=4502-20260424_1556|4601-20261111_1707 tarttp0=16785#17148 tarttp1=17149#17512 jno=1",
+    "key": "backendInfo"
+   }
+  ]
+ },
+ "serverVersion": "2.39.1",
+ "dialectVersion": "2.39",
+ "planRtTs": "2026-11-28T08:47:35.000+01:00",
+ "requestId": "qek2dqm24wg8h64s",
+ "reachable": true,
+ "dayOfOperation": "2026-11-28",
+ "ref": "2|#VN#1#ST#1795783910#PI#0#ZI#37687#TA#2#DA#281126#1S#3001806#1T#840#LS#3000116#LT#920#PU#80#RT#1#CA#BTS#ZE#21#ZB#Tram 21 #PC#5#FR#3001806#FT#840#TO#3000116#TT#920#"
+}

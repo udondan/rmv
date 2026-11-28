@@ -1,0 +1,1568 @@
+{
+ "Trip": [
+  {
+   "Origin": {
+    "Notes": {
+     "Note": [
+      {
+       "key": "WS",
+       "type": "A"
+      },
+      {
+       "key": "IS",
+       "type": "A"
+      },
+      {
+       "value": "Hohe Belegung",
+       "key": "text.occup.loc.max.12",
+       "type": "A",
+       "txtN": "Hohe Belegung"
+      }
+     ]
+    },
+    "altId": [
+     "A×de:06412:7010"
+    ],
+    "Occupancy": [
+     {
+      "name": "SECOND",
+      "vRt": 0,
+      "raw": 12,
+      "s": "M"
+     }
+    ],
+    "platform": {
+     "type": "PL",
+     "text": "101"
+    },
+    "name": "Frankfurt (Main) Hauptbahnhof tief",
+    "type": "ST",
+    "id": "A=1@O=Frankfurt (Main) Hauptbahnhof tief@X=8662509@Y=50107167@U=80@L=3007010@",
+    "extId": "3007010",
+    "lon": 8.662383,
+    "lat": 50.107275,
+    "routeIdx": 9,
+    "prognosisType": "PROGNOSED",
+    "time": "12:47:00",
+    "date": "2026-11-28",
+    "track": "101",
+    "rtTime": "12:47:00",
+    "rtDate": "2026-11-28",
+    "minimumChangeDuration": "PT7M"
+   },
+   "Destination": {
+    "Notes": {
+     "Note": [
+      {
+       "key": "WS",
+       "type": "A"
+      },
+      {
+       "key": "IS",
+       "type": "A"
+      },
+      {
+       "value": "06411000",
+       "key": "GK",
+       "type": "I",
+       "txtN": "06411000"
+      }
+     ]
+    },
+    "altId": [
+     "A×de:06411:4734"
+    ],
+    "platform": {
+     "type": "PL",
+     "text": "3"
+    },
+    "name": "Darmstadt Hauptbahnhof",
+    "type": "ST",
+    "id": "A=1@O=Darmstadt Hauptbahnhof@X=8631146@Y=49871938@U=80@L=3004734@",
+    "extId": "3004734",
+    "lon": 8.631146,
+    "lat": 49.871938,
+    "routeIdx": 26,
+    "prognosisType": "PROGNOSED",
+    "time": "13:26:00",
+    "date": "2026-11-28",
+    "track": "3",
+    "rtTime": "13:26:00",
+    "rtDate": "2026-11-28",
+    "minimumChangeDuration": "PT5M"
+   },
+   "ServiceDays": [
+    {
+     "planningPeriodBegin": "2026-08-30",
+     "planningPeriodEnd": "2027-09-11",
+     "sDaysR": "nicht täglich",
+     "sDaysI": "28. Nov bis 12. Dez 2026",
+     "sDaysB": "FFFFFFFFFFFFFFFFFFFFFFFFFF8000000000000000000000000000000000000000000000000000000000000000000000"
+    }
+   ],
+   "Freq": {
+    "waitMinimum": 30
+   },
+   "LegList": {
+    "Leg": [
+     {
+      "Origin": {
+       "Notes": {
+        "Note": [
+         {
+          "key": "WS",
+          "type": "A"
+         },
+         {
+          "key": "IS",
+          "type": "A"
+         },
+         {
+          "value": "Hohe Belegung",
+          "key": "text.occup.loc.max.12",
+          "type": "A",
+          "txtN": "Hohe Belegung"
+         }
+        ]
+       },
+       "altId": [
+        "A×de:06412:7010"
+       ],
+       "Occupancy": [
+        {
+         "name": "SECOND",
+         "vRt": 0,
+         "raw": 12,
+         "s": "M"
+        }
+       ],
+       "platform": {
+        "type": "PL",
+        "text": "101"
+       },
+       "name": "Frankfurt (Main) Hauptbahnhof tief",
+       "type": "ST",
+       "id": "A=1@O=Frankfurt (Main) Hauptbahnhof tief@X=8662509@Y=50107167@U=80@L=3007010@",
+       "extId": "3007010",
+       "lon": 8.662383,
+       "lat": 50.107275,
+       "routeIdx": 9,
+       "prognosisType": "PROGNOSED",
+       "time": "12:47:00",
+       "date": "2026-11-28",
+       "track": "101",
+       "rtTime": "12:47:00",
+       "rtDate": "2026-11-28",
+       "minimumChangeDuration": "PT7M"
+      },
+      "Destination": {
+       "Notes": {
+        "Note": [
+         {
+          "key": "WS",
+          "type": "A"
+         },
+         {
+          "key": "IS",
+          "type": "A"
+         },
+         {
+          "value": "06411000",
+          "key": "GK",
+          "type": "I",
+          "txtN": "06411000"
+         }
+        ]
+       },
+       "altId": [
+        "A×de:06411:4734"
+       ],
+       "platform": {
+        "type": "PL",
+        "text": "3"
+       },
+       "name": "Darmstadt Hauptbahnhof",
+       "type": "ST",
+       "id": "A=1@O=Darmstadt Hauptbahnhof@X=8631146@Y=49871938@U=80@L=3004734@",
+       "extId": "3004734",
+       "lon": 8.631146,
+       "lat": 49.871938,
+       "routeIdx": 26,
+       "prognosisType": "PROGNOSED",
+       "time": "13:26:00",
+       "date": "2026-11-28",
+       "track": "3",
+       "rtTime": "13:26:00",
+       "rtDate": "2026-11-28",
+       "minimumChangeDuration": "PT5M"
+      },
+      "Notes": {
+       "Note": [
+        {
+         "value": "Fahrzeuggebundene Einstiegshilfe vorhanden",
+         "key": "EH",
+         "type": "A",
+         "priority": 560,
+         "routeIdxFrom": 9,
+         "routeIdxTo": 26,
+         "txtN": "Fahrzeuggebundene Einstiegshilfe vorhanden"
+        },
+        {
+         "value": "Klimaanlage",
+         "key": "KL",
+         "type": "A",
+         "priority": 610,
+         "routeIdxFrom": 9,
+         "routeIdxTo": 26,
+         "txtN": "Klimaanlage"
+        },
+        {
+         "value": "Hohe Belegung",
+         "key": "text.occup.jny.max.12",
+         "type": "A",
+         "txtN": "Hohe Belegung"
+        }
+       ]
+      },
+      "JourneyDetailRef": {
+       "ref": "2|#VN#1#ST#1795783910#PI#0#ZI#181664#TA#10#DA#281126#1S#3002402#1T#1225#LS#3004734#LT#1326#PU#80#RT#1#CA#S42#ZE#S6#ZB#      S6#PC#3#FR#3002402#FT#1225#TO#3004734#TT#1326#"
+      },
+      "Freq": {
+       "journey": [
+        {
+         "Stops": {
+          "Stop": [
+           {
+            "Notes": {
+             "Note": [
+              {
+               "key": "WS",
+               "type": "A"
+              },
+              {
+               "key": "IS",
+               "type": "A"
+              },
+              {
+               "value": "Hohe Belegung",
+               "key": "text.occup.loc.max.12",
+               "type": "A",
+               "txtN": "Hohe Belegung"
+              }
+             ]
+            },
+            "altId": [
+             "A×de:06412:7010"
+            ],
+            "Occupancy": [
+             {
+              "name": "SECOND",
+              "vRt": 0,
+              "raw": 12,
+              "s": "M"
+             }
+            ],
+            "depPlatform": {
+             "type": "PL",
+             "text": "101"
+            },
+            "name": "Frankfurt (Main) Hauptbahnhof tief",
+            "id": "A=1@O=Frankfurt (Main) Hauptbahnhof tief@X=8662509@Y=50107167@U=80@L=3007010@",
+            "extId": "3007010",
+            "routeIdx": 9,
+            "lon": 8.662383,
+            "lat": 50.107275,
+            "depPrognosisType": "PROGNOSED",
+            "depTime": "13:17:00",
+            "depDate": "2026-11-28",
+            "depTrack": "101",
+            "rtDepTime": "13:17:00",
+            "rtDepDate": "2026-11-28",
+            "depDir": "Darmstadt Hauptbahnhof",
+            "minimumChangeDuration": "PT7M"
+           },
+           {
+            "Notes": {
+             "Note": [
+              {
+               "key": "WS",
+               "type": "A"
+              },
+              {
+               "key": "IS",
+               "type": "A"
+              },
+              {
+               "value": "06411000",
+               "key": "GK",
+               "type": "I",
+               "txtN": "06411000"
+              }
+             ]
+            },
+            "altId": [
+             "A×de:06411:4734"
+            ],
+            "arrPlatform": {
+             "type": "PL",
+             "text": "3"
+            },
+            "rtArrPlatform": {
+             "type": "PL",
+             "text": "3"
+            },
+            "name": "Darmstadt Hauptbahnhof",
+            "id": "A=1@O=Darmstadt Hauptbahnhof@X=8631146@Y=49871938@U=80@L=3004734@",
+            "extId": "3004734",
+            "routeIdx": 26,
+            "lon": 8.631146,
+            "lat": 49.871938,
+            "arrPrognosisType": "PROGNOSED",
+            "arrTime": "13:56:00",
+            "arrDate": "2026-11-28",
+            "arrTrack": "3",
+            "rtArrTime": "13:56:00",
+            "rtArrDate": "2026-11-28",
+            "rtArrTrack": "3",
+            "minimumChangeDuration": "PT5M"
+           }
+          ]
+         },
+         "JourneyDetailRef": {
+          "ref": "2|#VN#1#ST#1795783910#PI#0#ZI#181664#TA#11#DA#281126#1S#3002402#1T#1255#LS#3004734#LT#1356#PU#80#RT#1#CA#S42#ZE#S6#ZB#      S6#PC#3#FR#3002402#FT#1255#TO#3004734#TT#1356#"
+         },
+         "Product": {
+          "icon": {
+           "foregroundColor": {
+            "r": 255,
+            "g": 255,
+            "b": 255,
+            "hex": "#FFFFFF"
+           },
+           "backgroundColor": {
+            "r": 0,
+            "g": 151,
+            "b": 87,
+            "hex": "#009757"
+           },
+           "res": "prod_comm_t"
+          },
+          "operatorInfo": {
+           "name": "DB Regio AG S-Bahn Rhein-Main",
+           "nameS": "DBR",
+           "nameN": "DBRSBRM",
+           "nameL": "DB Regio AG S-Bahn Rhein-Main",
+           "id": "2251"
+          },
+          "name": "S6",
+          "internalName": "      S6",
+          "displayNumber": "S6",
+          "num": "3645",
+          "line": "S6",
+          "lineId": "de:rmv:00001321:",
+          "catOut": "S",
+          "catIn": "S42",
+          "catCode": "3",
+          "cls": "8",
+          "catOutS": "S42",
+          "catOutL": "S-Bahn",
+          "operatorCode": "DBR",
+          "operator": "DB Regio AG S-Bahn Rhein-Main",
+          "admin": "800528",
+          "matchId": "36637"
+         },
+         "name": "S6",
+         "direction": "Darmstadt Hauptbahnhof",
+         "directionFlag": "1",
+         "trainNumber": "S6",
+         "trainCategory": "S42"
+        },
+        {
+         "Stops": {
+          "Stop": [
+           {
+            "Notes": {
+             "Note": [
+              {
+               "key": "WS",
+               "type": "A"
+              },
+              {
+               "key": "IS",
+               "type": "A"
+              },
+              {
+               "value": "Hohe Belegung",
+               "key": "text.occup.loc.max.12",
+               "type": "A",
+               "txtN": "Hohe Belegung"
+              }
+             ]
+            },
+            "altId": [
+             "A×de:06412:7010"
+            ],
+            "Occupancy": [
+             {
+              "name": "SECOND",
+              "vRt": 0,
+              "raw": 12,
+              "s": "M"
+             }
+            ],
+            "depPlatform": {
+             "type": "PL",
+             "text": "101"
+            },
+            "name": "Frankfurt (Main) Hauptbahnhof tief",
+            "id": "A=1@O=Frankfurt (Main) Hauptbahnhof tief@X=8662509@Y=50107167@U=80@L=3007010@",
+            "extId": "3007010",
+            "routeIdx": 9,
+            "lon": 8.662383,
+            "lat": 50.107275,
+            "depTime": "13:47:00",
+            "depDate": "2026-11-28",
+            "depTrack": "101",
+            "depDir": "Darmstadt Hauptbahnhof",
+            "minimumChangeDuration": "PT7M"
+           },
+           {
+            "Notes": {
+             "Note": [
+              {
+               "key": "WS",
+               "type": "A"
+              },
+              {
+               "key": "IS",
+               "type": "A"
+              },
+              {
+               "value": "06411000",
+               "key": "GK",
+               "type": "I",
+               "txtN": "06411000"
+              }
+             ]
+            },
+            "altId": [
+             "A×de:06411:4734"
+            ],
+            "arrPlatform": {
+             "type": "PL",
+             "text": "3"
+            },
+            "name": "Darmstadt Hauptbahnhof",
+            "id": "A=1@O=Darmstadt Hauptbahnhof@X=8631146@Y=49871938@U=80@L=3004734@",
+            "extId": "3004734",
+            "routeIdx": 26,
+            "lon": 8.631146,
+            "lat": 49.871938,
+            "arrPrognosisType": "PROGNOSED",
+            "arrTime": "14:26:00",
+            "arrDate": "2026-11-28",
+            "arrTrack": "3",
+            "minimumChangeDuration": "PT5M"
+           }
+          ]
+         },
+         "JourneyDetailRef": {
+          "ref": "2|#VN#1#ST#1795783910#PI#0#ZI#181664#TA#12#DA#281126#1S#3002402#1T#1325#LS#3004734#LT#1426#PU#80#RT#1#CA#S42#ZE#S6#ZB#      S6#PC#3#FR#3002402#FT#1325#TO#3004734#TT#1426#"
+         },
+         "Product": {
+          "icon": {
+           "foregroundColor": {
+            "r": 255,
+            "g": 255,
+            "b": 255,
+            "hex": "#FFFFFF"
+           },
+           "backgroundColor": {
+            "r": 0,
+            "g": 151,
+            "b": 87,
+            "hex": "#009757"
+           },
+           "res": "prod_comm_t"
+          },
+          "operatorInfo": {
+           "name": "DB Regio AG S-Bahn Rhein-Main",
+           "nameS": "DBR",
+           "nameN": "DBRSBRM",
+           "nameL": "DB Regio AG S-Bahn Rhein-Main",
+           "id": "2251"
+          },
+          "name": "S6",
+          "internalName": "      S6",
+          "displayNumber": "S6",
+          "num": "3644",
+          "line": "S6",
+          "lineId": "de:rmv:00001321:",
+          "catOut": "S",
+          "catIn": "S42",
+          "catCode": "3",
+          "cls": "8",
+          "catOutS": "S42",
+          "catOutL": "S-Bahn",
+          "operatorCode": "DBR",
+          "operator": "DB Regio AG S-Bahn Rhein-Main",
+          "admin": "800528",
+          "matchId": "36639"
+         },
+         "name": "S6",
+         "direction": "Darmstadt Hauptbahnhof",
+         "directionFlag": "1",
+         "trainNumber": "S6",
+         "trainCategory": "S42"
+        },
+        {
+         "Stops": {
+          "Stop": [
+           {
+            "Notes": {
+             "Note": [
+              {
+               "key": "WS",
+               "type": "A"
+              },
+              {
+               "key": "IS",
+               "type": "A"
+              },
+              {
+               "value": "Hohe Belegung",
+               "key": "text.occup.loc.max.12",
+               "type": "A",
+               "txtN": "Hohe Belegung"
+              }
+             ]
+            },
+            "altId": [
+             "A×de:06412:7010"
+            ],
+            "Occupancy": [
+             {
+              "name": "SECOND",
+              "vRt": 0,
+              "raw": 12,
+              "s": "M"
+             }
+            ],
+            "depPlatform": {
+             "type": "PL",
+             "text": "101"
+            },
+            "name": "Frankfurt (Main) Hauptbahnhof tief",
+            "id": "A=1@O=Frankfurt (Main) Hauptbahnhof tief@X=8662509@Y=50107167@U=80@L=3007010@",
+            "extId": "3007010",
+            "routeIdx": 9,
+            "lon": 8.662383,
+            "lat": 50.107275,
+            "depTime": "15:17:00",
+            "depDate": "2026-11-28",
+            "depTrack": "101",
+            "depDir": "Darmstadt Hauptbahnhof",
+            "minimumChangeDuration": "PT7M"
+           },
+           {
+            "Notes": {
+             "Note": [
+              {
+               "key": "WS",
+               "type": "A"
+              },
+              {
+               "key": "IS",
+               "type": "A"
+              },
+              {
+               "value": "06411000",
+               "key": "GK",
+               "type": "I",
+               "txtN": "06411000"
+              }
+             ]
+            },
+            "altId": [
+             "A×de:06411:4734"
+            ],
+            "arrPlatform": {
+             "type": "PL",
+             "text": "3"
+            },
+            "name": "Darmstadt Hauptbahnhof",
+            "id": "A=1@O=Darmstadt Hauptbahnhof@X=8631146@Y=49871938@U=80@L=3004734@",
+            "extId": "3004734",
+            "routeIdx": 26,
+            "lon": 8.631146,
+            "lat": 49.871938,
+            "arrPrognosisType": "PROGNOSED",
+            "arrTime": "15:56:00",
+            "arrDate": "2026-11-28",
+            "arrTrack": "3",
+            "minimumChangeDuration": "PT5M"
+           }
+          ]
+         },
+         "JourneyDetailRef": {
+          "ref": "2|#VN#1#ST#1795783910#PI#0#ZI#181664#TA#15#DA#281126#1S#3002402#1T#1455#LS#3004734#LT#1556#PU#80#RT#1#CA#S42#ZE#S6#ZB#      S6#PC#3#FR#3002402#FT#1455#TO#3004734#TT#1556#"
+         },
+         "Product": {
+          "icon": {
+           "foregroundColor": {
+            "r": 255,
+            "g": 255,
+            "b": 255,
+            "hex": "#FFFFFF"
+           },
+           "backgroundColor": {
+            "r": 0,
+            "g": 151,
+            "b": 87,
+            "hex": "#009757"
+           },
+           "res": "prod_comm_t"
+          },
+          "operatorInfo": {
+           "name": "DB Regio AG S-Bahn Rhein-Main",
+           "nameS": "DBR",
+           "nameN": "DBRSBRM",
+           "nameL": "DB Regio AG S-Bahn Rhein-Main",
+           "id": "2251"
+          },
+          "name": "S6",
+          "internalName": "      S6",
+          "displayNumber": "S6",
+          "num": "3641",
+          "line": "S6",
+          "lineId": "de:rmv:00001321:",
+          "catOut": "S",
+          "catIn": "S42",
+          "catCode": "3",
+          "cls": "8",
+          "catOutS": "S42",
+          "catOutL": "S-Bahn",
+          "operatorCode": "DBR",
+          "operator": "DB Regio AG S-Bahn Rhein-Main",
+          "admin": "800528",
+          "matchId": "36645"
+         },
+         "name": "S6",
+         "direction": "Darmstadt Hauptbahnhof",
+         "directionFlag": "1",
+         "trainNumber": "S6",
+         "trainCategory": "S42"
+        }
+       ],
+       "waitMinimum": 30,
+       "waitMaximum": 30,
+       "alternativeCount": 5
+      },
+      "JourneyStatus": "P",
+      "Product": [
+       {
+        "icon": {
+         "foregroundColor": {
+          "r": 255,
+          "g": 255,
+          "b": 255,
+          "hex": "#FFFFFF"
+         },
+         "backgroundColor": {
+          "r": 0,
+          "g": 151,
+          "b": 87,
+          "hex": "#009757"
+         },
+         "res": "prod_comm_t"
+        },
+        "operatorInfo": {
+         "name": "DB Regio AG S-Bahn Rhein-Main",
+         "nameS": "DBR",
+         "nameN": "DBRSBRM",
+         "nameL": "DB Regio AG S-Bahn Rhein-Main",
+         "id": "2251"
+        },
+        "name": "S6",
+        "internalName": "      S6",
+        "displayNumber": "S6",
+        "num": "3646",
+        "line": "S6",
+        "lineId": "de:rmv:00001321:",
+        "catOut": "S",
+        "catIn": "S42",
+        "catCode": "3",
+        "cls": "8",
+        "catOutS": "S42",
+        "catOutL": "S-Bahn",
+        "operatorCode": "DBR",
+        "operator": "DB Regio AG S-Bahn Rhein-Main",
+        "admin": "800528",
+        "routeIdxFrom": 9,
+        "routeIdxTo": 26,
+        "matchId": "36635"
+       }
+      ],
+      "JourneyDetail": {
+       "dayOfOperation": "2026-11-28",
+       "ref": "2|#VN#1#ST#1795783910#PI#0#ZI#181664#TA#10#DA#281126#1S#3002402#1T#1225#LS#3004734#LT#1326#PU#80#RT#1#CA#S42#ZE#S6#ZB#      S6#PC#3#FR#3002402#FT#1225#TO#3004734#TT#1326#"
+      },
+      "Occupancy": [
+       {
+        "name": "SECOND",
+        "vRt": 0,
+        "raw": 12,
+        "s": "M"
+       }
+      ],
+      "id": "0",
+      "idx": 0,
+      "name": "S6",
+      "number": "S6",
+      "category": "S42",
+      "type": "JNY",
+      "reachable": true,
+      "waitingState": "UNDEF",
+      "direction": "Darmstadt Hauptbahnhof",
+      "directionFlag": "1",
+      "duration": "PT39M"
+     }
+    ]
+   },
+   "calculation": "INITIAL",
+   "Occupancy": [
+    {
+     "name": "SECOND",
+     "vRt": 0,
+     "raw": 12,
+     "s": "M"
+    }
+   ],
+   "TripStatus": {
+    "slowDirect": true,
+    "economic": true,
+    "convenient": true,
+    "hintCode": 390
+   },
+   "idx": 0,
+   "tripId": "C-0",
+   "ctxRecon": "¶HKI¶T$A=1@O=Frankfurt (Main) Hauptbahnhof tief@L=3007010@a=128@$A=1@O=Darmstadt Hauptbahnhof@L=3004734@a=128@$202611281247$202611281326$      S6$$1$$$$$$¶KC¶#VE#2#CF#100#CA#0#CM#0#SICT#0#AM#33#AM2#0#RT#15#¶KRCC¶#VE#1#",
+   "duration": "PT39M",
+   "rtDuration": "PT39M",
+   "checksum": "68f1c744_3",
+   "checksumDti": "0e08814a_3",
+   "checksumSave": "68f1c744_3"
+  },
+  {
+   "Origin": {
+    "Notes": {
+     "Note": [
+      {
+       "key": "WS",
+       "type": "A"
+      },
+      {
+       "key": "V0",
+       "type": "A"
+      },
+      {
+       "value": "Sehr hohe Belegung",
+       "key": "text.occup.loc.max.13",
+       "type": "A",
+       "txtN": "Sehr hohe Belegung"
+      }
+     ]
+    },
+    "altId": [
+     "A×de:06412:10"
+    ],
+    "Occupancy": [
+     {
+      "name": "SECOND",
+      "vRt": 0,
+      "raw": 13,
+      "s": "H"
+     }
+    ],
+    "platform": {
+     "type": "PL",
+     "text": "10"
+    },
+    "rtPlatform": {
+     "type": "PL",
+     "text": "10"
+    },
+    "name": "Frankfurt (Main) Hauptbahnhof",
+    "type": "ST",
+    "id": "A=1@O=Frankfurt (Main) Hauptbahnhof@X=8663767@Y=50107158@U=80@L=3000010@",
+    "extId": "3000010",
+    "lon": 8.663767,
+    "lat": 50.107158,
+    "routeIdx": 0,
+    "prognosisType": "PROGNOSED",
+    "time": "13:06:00",
+    "date": "2026-11-28",
+    "track": "10",
+    "rtTime": "13:06:00",
+    "rtDate": "2026-11-28",
+    "rtTrack": "10",
+    "minimumChangeDuration": "PT7M"
+   },
+   "Destination": {
+    "Notes": {
+     "Note": [
+      {
+       "key": "WS",
+       "type": "A"
+      },
+      {
+       "key": "IS",
+       "type": "A"
+      },
+      {
+       "value": "06411000",
+       "key": "GK",
+       "type": "I",
+       "txtN": "06411000"
+      }
+     ]
+    },
+    "altId": [
+     "A×de:06411:4734"
+    ],
+    "platform": {
+     "type": "PL",
+     "text": "10"
+    },
+    "rtPlatform": {
+     "type": "PL",
+     "text": "10"
+    },
+    "name": "Darmstadt Hauptbahnhof",
+    "type": "ST",
+    "id": "A=1@O=Darmstadt Hauptbahnhof@X=8631146@Y=49871938@U=80@L=3004734@",
+    "extId": "3004734",
+    "lon": 8.631146,
+    "lat": 49.871938,
+    "routeIdx": 2,
+    "prognosisType": "PROGNOSED",
+    "time": "13:25:00",
+    "date": "2026-11-28",
+    "track": "10",
+    "rtTime": "13:25:00",
+    "rtDate": "2026-11-28",
+    "rtTrack": "10",
+    "minimumChangeDuration": "PT5M"
+   },
+   "ServiceDays": [
+    {
+     "planningPeriodBegin": "2026-08-30",
+     "planningPeriodEnd": "2027-09-11",
+     "sDaysR": "nicht täglich",
+     "sDaysI": "28. Nov bis 12. Dez 2026",
+     "sDaysB": "FCF9FFFFFFFFFFFFFFFFFFFFFF8000000000000000000000000000000000000000000000000000000000000000000000"
+    }
+   ],
+   "Freq": {
+    "waitMinimum": 28
+   },
+   "LegList": {
+    "Leg": [
+     {
+      "Origin": {
+       "Notes": {
+        "Note": [
+         {
+          "key": "WS",
+          "type": "A"
+         },
+         {
+          "key": "V0",
+          "type": "A"
+         },
+         {
+          "value": "Sehr hohe Belegung",
+          "key": "text.occup.loc.max.13",
+          "type": "A",
+          "txtN": "Sehr hohe Belegung"
+         }
+        ]
+       },
+       "altId": [
+        "A×de:06412:10"
+       ],
+       "Occupancy": [
+        {
+         "name": "SECOND",
+         "vRt": 0,
+         "raw": 13,
+         "s": "H"
+        }
+       ],
+       "platform": {
+        "type": "PL",
+        "text": "10"
+       },
+       "rtPlatform": {
+        "type": "PL",
+        "text": "10"
+       },
+       "name": "Frankfurt (Main) Hauptbahnhof",
+       "type": "ST",
+       "id": "A=1@O=Frankfurt (Main) Hauptbahnhof@X=8663767@Y=50107158@U=80@L=3000010@",
+       "extId": "3000010",
+       "lon": 8.663767,
+       "lat": 50.107158,
+       "routeIdx": 0,
+       "prognosisType": "PROGNOSED",
+       "time": "13:06:00",
+       "date": "2026-11-28",
+       "track": "10",
+       "rtTime": "13:06:00",
+       "rtDate": "2026-11-28",
+       "rtTrack": "10",
+       "minimumChangeDuration": "PT7M"
+      },
+      "Destination": {
+       "Notes": {
+        "Note": [
+         {
+          "key": "WS",
+          "type": "A"
+         },
+         {
+          "key": "IS",
+          "type": "A"
+         },
+         {
+          "value": "06411000",
+          "key": "GK",
+          "type": "I",
+          "txtN": "06411000"
+         }
+        ]
+       },
+       "altId": [
+        "A×de:06411:4734"
+       ],
+       "platform": {
+        "type": "PL",
+        "text": "10"
+       },
+       "rtPlatform": {
+        "type": "PL",
+        "text": "10"
+       },
+       "name": "Darmstadt Hauptbahnhof",
+       "type": "ST",
+       "id": "A=1@O=Darmstadt Hauptbahnhof@X=8631146@Y=49871938@U=80@L=3004734@",
+       "extId": "3004734",
+       "lon": 8.631146,
+       "lat": 49.871938,
+       "routeIdx": 2,
+       "prognosisType": "PROGNOSED",
+       "time": "13:25:00",
+       "date": "2026-11-28",
+       "track": "10",
+       "rtTime": "13:25:00",
+       "rtDate": "2026-11-28",
+       "rtTrack": "10",
+       "minimumChangeDuration": "PT5M"
+      },
+      "Notes": {
+       "Note": [
+        {
+         "value": "Fahrzeuggebundene Einstiegshilfe vorhanden",
+         "key": "EH",
+         "type": "A",
+         "priority": 560,
+         "routeIdxFrom": 0,
+         "routeIdxTo": 2,
+         "txtN": "Fahrzeuggebundene Einstiegshilfe vorhanden"
+        },
+        {
+         "value": "Klimaanlage",
+         "key": "KL",
+         "type": "A",
+         "priority": 610,
+         "routeIdxFrom": 0,
+         "routeIdxTo": 2,
+         "txtN": "Klimaanlage"
+        },
+        {
+         "value": "Sehr hohe Belegung",
+         "key": "text.occup.jny.max.13",
+         "type": "A",
+         "txtN": "Sehr hohe Belegung"
+        }
+       ]
+      },
+      "JourneyDetailRef": {
+       "ref": "2|#VN#1#ST#1795783910#PI#0#ZI#183434#TA#3#DA#281126#1S#3000010#1T#1306#LS#3030051#LT#1432#PU#80#RT#1#CA#TXB#ZE#RB68#ZB#    RB68#PC#2#FR#3000010#FT#1306#TO#3030051#TT#1432#"
+      },
+      "Freq": {
+       "journey": [
+        {
+         "Stops": {
+          "Stop": [
+           {
+            "Notes": {
+             "Note": [
+              {
+               "key": "WS",
+               "type": "A"
+              },
+              {
+               "key": "V0",
+               "type": "A"
+              },
+              {
+               "value": "Sehr hohe Belegung",
+               "key": "text.occup.loc.max.13",
+               "type": "A",
+               "txtN": "Sehr hohe Belegung"
+              }
+             ]
+            },
+            "altId": [
+             "A×de:06412:10"
+            ],
+            "Occupancy": [
+             {
+              "name": "SECOND",
+              "vRt": 0,
+              "raw": 13,
+              "s": "H"
+             }
+            ],
+            "depPlatform": {
+             "type": "PL",
+             "text": "10"
+            },
+            "name": "Frankfurt (Main) Hauptbahnhof",
+            "id": "A=1@O=Frankfurt (Main) Hauptbahnhof@X=8663767@Y=50107158@U=80@L=3000010@",
+            "extId": "3000010",
+            "routeIdx": 0,
+            "lon": 8.663767,
+            "lat": 50.107158,
+            "depPrognosisType": "PROGNOSED",
+            "depTime": "13:34:00",
+            "depDate": "2026-11-28",
+            "depTrack": "10",
+            "depDir": "Mannheim Hauptbahnhof",
+            "minimumChangeDuration": "PT7M"
+           },
+           {
+            "Notes": {
+             "Note": [
+              {
+               "key": "WS",
+               "type": "A"
+              },
+              {
+               "key": "IS",
+               "type": "A"
+              },
+              {
+               "value": "06411000",
+               "key": "GK",
+               "type": "I",
+               "txtN": "06411000"
+              }
+             ]
+            },
+            "altId": [
+             "A×de:06411:4734"
+            ],
+            "arrPlatform": {
+             "type": "PL",
+             "text": "10"
+            },
+            "name": "Darmstadt Hauptbahnhof",
+            "id": "A=1@O=Darmstadt Hauptbahnhof@X=8631146@Y=49871938@U=80@L=3004734@",
+            "extId": "3004734",
+            "routeIdx": 2,
+            "lon": 8.631146,
+            "lat": 49.871938,
+            "arrTime": "13:51:00",
+            "arrDate": "2026-11-28",
+            "arrTrack": "10",
+            "minimumChangeDuration": "PT5M"
+           }
+          ]
+         },
+         "JourneyDetailRef": {
+          "ref": "2|#VN#1#ST#1795783910#PI#0#ZI#183587#TA#0#DA#281126#1S#3000010#1T#1334#LS#3011410#LT#1443#PU#80#RT#1#CA#TXE#ZE#RE60#ZB#    RE60#PC#2#FR#3000010#FT#1334#TO#3011410#TT#1443#"
+         },
+         "Product": {
+          "icon": {
+           "foregroundColor": {
+            "r": 255,
+            "g": 255,
+            "b": 255,
+            "hex": "#FFFFFF"
+           },
+           "backgroundColor": {
+            "r": 0,
+            "g": 0,
+            "b": 0,
+            "hex": "#000000"
+           },
+           "res": "prod_reg"
+          },
+          "operatorInfo": {
+           "name": "DB Regio AG Mitte Region Hessen",
+           "nameS": "DB9",
+           "nameN": "DB9",
+           "nameL": "DB Regio AG Mitte Region Hessen",
+           "id": "1779"
+          },
+          "name": "RE60",
+          "internalName": "    RE60",
+          "displayNumber": "RE60",
+          "num": "345",
+          "line": "RE60",
+          "lineId": "de:rmv:00001307:",
+          "catOut": "RE",
+          "catIn": "TXE",
+          "catCode": "2",
+          "cls": "4",
+          "catOutS": "TXE",
+          "catOutL": "RE",
+          "operatorCode": "DB9",
+          "operator": "DB Regio AG Mitte Region Hessen",
+          "admin": "800574",
+          "matchId": "4667"
+         },
+         "name": "RE60",
+         "direction": "Mannheim Hauptbahnhof",
+         "directionFlag": "1",
+         "trainNumber": "RE60",
+         "trainCategory": "TXE"
+        },
+        {
+         "Stops": {
+          "Stop": [
+           {
+            "Notes": {
+             "Note": [
+              {
+               "key": "WS",
+               "type": "A"
+              },
+              {
+               "key": "V0",
+               "type": "A"
+              },
+              {
+               "value": "Sehr hohe Belegung",
+               "key": "text.occup.loc.max.13",
+               "type": "A",
+               "txtN": "Sehr hohe Belegung"
+              }
+             ]
+            },
+            "altId": [
+             "A×de:06412:10"
+            ],
+            "Occupancy": [
+             {
+              "name": "SECOND",
+              "vRt": 0,
+              "raw": 13,
+              "s": "H"
+             }
+            ],
+            "depPlatform": {
+             "type": "PL",
+             "text": "10"
+            },
+            "name": "Frankfurt (Main) Hauptbahnhof",
+            "id": "A=1@O=Frankfurt (Main) Hauptbahnhof@X=8663767@Y=50107158@U=80@L=3000010@",
+            "extId": "3000010",
+            "routeIdx": 0,
+            "lon": 8.663767,
+            "lat": 50.107158,
+            "depPrognosisType": "PROGNOSED",
+            "depTime": "14:06:00",
+            "depDate": "2026-11-28",
+            "depTrack": "10",
+            "depDir": "Heidelberg Bahnhof",
+            "minimumChangeDuration": "PT7M"
+           },
+           {
+            "Notes": {
+             "Note": [
+              {
+               "key": "WS",
+               "type": "A"
+              },
+              {
+               "key": "IS",
+               "type": "A"
+              },
+              {
+               "value": "06411000",
+               "key": "GK",
+               "type": "I",
+               "txtN": "06411000"
+              }
+             ]
+            },
+            "altId": [
+             "A×de:06411:4734"
+            ],
+            "arrPlatform": {
+             "type": "PL",
+             "text": "11"
+            },
+            "name": "Darmstadt Hauptbahnhof",
+            "id": "A=1@O=Darmstadt Hauptbahnhof@X=8631146@Y=49871938@U=80@L=3004734@",
+            "extId": "3004734",
+            "routeIdx": 2,
+            "lon": 8.631146,
+            "lat": 49.871938,
+            "arrTime": "14:25:00",
+            "arrDate": "2026-11-28",
+            "arrTrack": "11",
+            "minimumChangeDuration": "PT5M"
+           }
+          ]
+         },
+         "JourneyDetailRef": {
+          "ref": "2|#VN#1#ST#1795783910#PI#0#ZI#183439#TA#3#DA#281126#1S#3000010#1T#1406#LS#3030051#LT#1539#PU#80#RT#1#CA#TXB#ZE#RB68#ZB#    RB68#PC#2#FR#3000010#FT#1406#TO#3030051#TT#1539#"
+         },
+         "Product": {
+          "icon": {
+           "foregroundColor": {
+            "r": 255,
+            "g": 255,
+            "b": 255,
+            "hex": "#FFFFFF"
+           },
+           "backgroundColor": {
+            "r": 0,
+            "g": 0,
+            "b": 0,
+            "hex": "#000000"
+           },
+           "res": "prod_reg"
+          },
+          "operatorInfo": {
+           "name": "DB Regio AG Mitte Region Hessen",
+           "nameS": "DB9",
+           "nameN": "DB9",
+           "nameL": "DB Regio AG Mitte Region Hessen",
+           "id": "1779"
+          },
+          "name": "RB68",
+          "internalName": "    RB68",
+          "displayNumber": "RB68",
+          "num": "214",
+          "line": "RB68",
+          "lineId": "de:rmv:00004127:",
+          "catOut": "RB",
+          "catIn": "TXB",
+          "catCode": "2",
+          "cls": "4",
+          "catOutS": "TXB",
+          "catOutL": "RB",
+          "operatorCode": "DB9",
+          "operator": "DB Regio AG Mitte Region Hessen",
+          "admin": "800574",
+          "matchId": "15321"
+         },
+         "name": "RB68",
+         "direction": "Heidelberg Bahnhof",
+         "directionFlag": "1",
+         "trainNumber": "RB68",
+         "trainCategory": "TXB"
+        },
+        {
+         "Stops": {
+          "Stop": [
+           {
+            "Notes": {
+             "Note": [
+              {
+               "key": "WS",
+               "type": "A"
+              },
+              {
+               "key": "V0",
+               "type": "A"
+              },
+              {
+               "value": "Sehr hohe Belegung",
+               "key": "text.occup.loc.max.13",
+               "type": "A",
+               "txtN": "Sehr hohe Belegung"
+              }
+             ]
+            },
+            "altId": [
+             "A×de:06412:10"
+            ],
+            "Occupancy": [
+             {
+              "name": "SECOND",
+              "vRt": 0,
+              "raw": 13,
+              "s": "H"
+             }
+            ],
+            "depPlatform": {
+             "type": "PL",
+             "text": "10"
+            },
+            "name": "Frankfurt (Main) Hauptbahnhof",
+            "id": "A=1@O=Frankfurt (Main) Hauptbahnhof@X=8663767@Y=50107158@U=80@L=3000010@",
+            "extId": "3000010",
+            "routeIdx": 0,
+            "lon": 8.663767,
+            "lat": 50.107158,
+            "depPrognosisType": "PROGNOSED",
+            "depTime": "15:34:00",
+            "depDate": "2026-11-28",
+            "depTrack": "10",
+            "depDir": "Mannheim Hauptbahnhof",
+            "minimumChangeDuration": "PT7M"
+           },
+           {
+            "Notes": {
+             "Note": [
+              {
+               "key": "WS",
+               "type": "A"
+              },
+              {
+               "key": "IS",
+               "type": "A"
+              },
+              {
+               "value": "06411000",
+               "key": "GK",
+               "type": "I",
+               "txtN": "06411000"
+              }
+             ]
+            },
+            "altId": [
+             "A×de:06411:4734"
+            ],
+            "arrPlatform": {
+             "type": "PL",
+             "text": "10"
+            },
+            "name": "Darmstadt Hauptbahnhof",
+            "id": "A=1@O=Darmstadt Hauptbahnhof@X=8631146@Y=49871938@U=80@L=3004734@",
+            "extId": "3004734",
+            "routeIdx": 2,
+            "lon": 8.631146,
+            "lat": 49.871938,
+            "arrTime": "15:51:00",
+            "arrDate": "2026-11-28",
+            "arrTrack": "10",
+            "minimumChangeDuration": "PT5M"
+           }
+          ]
+         },
+         "JourneyDetailRef": {
+          "ref": "2|#VN#1#ST#1795783910#PI#0#ZI#183583#TA#0#DA#281126#1S#3000010#1T#1534#LS#3011410#LT#1645#PU#80#RT#1#CA#TXE#ZE#RE60#ZB#    RE60#PC#2#FR#3000010#FT#1534#TO#3011410#TT#1645#"
+         },
+         "Product": {
+          "icon": {
+           "foregroundColor": {
+            "r": 255,
+            "g": 255,
+            "b": 255,
+            "hex": "#FFFFFF"
+           },
+           "backgroundColor": {
+            "r": 0,
+            "g": 0,
+            "b": 0,
+            "hex": "#000000"
+           },
+           "res": "prod_reg"
+          },
+          "operatorInfo": {
+           "name": "DB Regio AG Mitte Region Hessen",
+           "nameS": "DB9",
+           "nameN": "DB9",
+           "nameL": "DB Regio AG Mitte Region Hessen",
+           "id": "1779"
+          },
+          "name": "RE60",
+          "internalName": "    RE60",
+          "displayNumber": "RE60",
+          "num": "358",
+          "line": "RE60",
+          "lineId": "de:rmv:00001307:",
+          "catOut": "RE",
+          "catIn": "TXE",
+          "catCode": "2",
+          "cls": "4",
+          "catOutS": "TXE",
+          "catOutL": "RE",
+          "operatorCode": "DB9",
+          "operator": "DB Regio AG Mitte Region Hessen",
+          "admin": "800574",
+          "matchId": "4671"
+         },
+         "name": "RE60",
+         "direction": "Mannheim Hauptbahnhof",
+         "directionFlag": "1",
+         "trainNumber": "RE60",
+         "trainCategory": "TXE"
+        }
+       ],
+       "waitMinimum": 28,
+       "waitMaximum": 32,
+       "alternativeCount": 5
+      },
+      "JourneyStatus": "P",
+      "Product": [
+       {
+        "icon": {
+         "foregroundColor": {
+          "r": 255,
+          "g": 255,
+          "b": 255,
+          "hex": "#FFFFFF"
+         },
+         "backgroundColor": {
+          "r": 0,
+          "g": 0,
+          "b": 0,
+          "hex": "#000000"
+         },
+         "res": "prod_reg"
+        },
+        "operatorInfo": {
+         "name": "DB Regio AG Mitte Region Hessen",
+         "nameS": "DB9",
+         "nameN": "DB9",
+         "nameL": "DB Regio AG Mitte Region Hessen",
+         "id": "1779"
+        },
+        "name": "RB68",
+        "internalName": "    RB68",
+        "displayNumber": "RB68",
+        "num": "233",
+        "line": "RB68",
+        "lineId": "de:rmv:00004127:",
+        "catOut": "RB",
+        "catIn": "TXB",
+        "catCode": "2",
+        "cls": "4",
+        "catOutS": "TXB",
+        "catOutL": "RB",
+        "operatorCode": "DB9",
+        "operator": "DB Regio AG Mitte Region Hessen",
+        "admin": "800574",
+        "routeIdxFrom": 0,
+        "routeIdxTo": 2,
+        "matchId": "15319"
+       }
+      ],
+      "JourneyDetail": {
+       "dayOfOperation": "2026-11-28",
+       "ref": "2|#VN#1#ST#1795783910#PI#0#ZI#183434#TA#3#DA#281126#1S#3000010#1T#1306#LS#3030051#LT#1432#PU#80#RT#1#CA#TXB#ZE#RB68#ZB#    RB68#PC#2#FR#3000010#FT#1306#TO#3030051#TT#1432#"
+      },
+      "Occupancy": [
+       {
+        "name": "SECOND",
+        "vRt": 0,
+        "raw": 13,
+        "s": "H"
+       }
+      ],
+      "id": "0",
+      "idx": 0,
+      "name": "RB68",
+      "number": "RB68",
+      "category": "TXB",
+      "type": "JNY",
+      "reachable": true,
+      "waitingState": "UNDEF",
+      "direction": "Heidelberg Bahnhof",
+      "directionFlag": "1",
+      "duration": "PT19M"
+     }
+    ]
+   },
+   "calculation": "INITIAL",
+   "Occupancy": [
+    {
+     "name": "SECOND",
+     "vRt": 0,
+     "raw": 13,
+     "s": "H"
+    }
+   ],
+   "TripStatus": {
+    "hintCode": 0
+   },
+   "idx": 1,
+   "tripId": "C-1",
+   "ctxRecon": "¶HKI¶T$A=1@O=Frankfurt (Main) Hauptbahnhof@L=3000010@a=128@$A=1@O=Darmstadt Hauptbahnhof@L=3004734@a=128@$202611281306$202611281325$    RB68$$1$$$$$$¶KC¶#VE#2#CF#100#CA#0#CM#0#SICT#0#AM#33#AM2#0#RT#15#¶KRCC¶#VE#1#",
+   "duration": "PT19M",
+   "rtDuration": "PT19M",
+   "checksum": "be77254d_3",
+   "checksumDti": "0f5ab0f8_3",
+   "checksumSave": "be77254d_3"
+  }
+ ],
+ "ResultStatus": {
+  "timeDiffCritical": false
+ },
+ "Sorting": {
+  "SortingGroup": [
+   {
+    "tripId": [
+     "C-0",
+     "C-1"
+    ],
+    "type": "DT",
+    "name": "Abfahrt"
+   },
+   {
+    "tripId": [
+     "C-1",
+     "C-0"
+    ],
+    "type": "AT",
+    "name": "Ankunft"
+   },
+   {
+    "tripId": [
+     "C-1",
+     "C-0"
+    ],
+    "type": "TI",
+    "name": "Dauer"
+   }
+  ],
+  "initialSortingType": "DT",
+  "scrollable": true
+ },
+ "TechnicalMessages": {
+  "TechnicalMessage": [
+   {
+    "value": "2026-11-28 12:36:27",
+    "key": "requestTime"
+   },
+   {
+    "value": "ttp=17044#17421 pplanid0=1795783910 plancode0=zf50o pplanid1=1716290195 pplanid2=1795789432 pplanid3=1794462841 planid=1795783910 planid0=1795783910 planid_adr=1716290195 plancode_adr=n4b9x planid_poi=1795789432 plancode_poi=zf992 planid_lmk=1794462841 plancode_lmk=ynuob srvv=5.45.RMV.X.I.JPL.7.2.1.00 (customer/hcurmv/release/26.3.0.0) [2026-08-13] tlibv=TRFVER: rel/hessen/4.00.2 2026-08-13 11:01:35 +0200 RMV/NVV_TARIF | RMV-TRK: 4.5.1 + NVV_TARIF v2 + Relay_EnrichmentProxy v1 tdatv=45|46 tdatsv=4502-20260424_1556|4601-20261111_1707 tarttp0=16785#17148 tarttp1=17149#17512 jno=1",
+    "key": "backendInfo"
+   }
+  ]
+ },
+ "serverVersion": "2.52.0",
+ "dialectVersion": "2.52",
+ "planRtTs": "2026-11-28T12:36:03.000+01:00",
+ "requestId": "dikmvq4im8xhpk8g",
+ "scrB": "3|OB|MTµ14µ133266µ133247µ133285µ133286µ0µ0µ245µ133236µ1µ0µ4096µ0µ0µ-2147483648µ1µ2|PDHµ3015bfc582ae8f06318f36d306abbe96|RDµ28112026|RTµ123627|USµ0|RSµINIT",
+ "scrF": "3|OF|MTµ14µ133266µ133266µ133285µ133285µ0µ0µ245µ133236µ2µ0µ4218µ0µ0µ-2147483648µ1µ2|PDHµ3015bfc582ae8f06318f36d306abbe96|RDµ28112026|RTµ123627|USµ0|RSµINIT"
+}
