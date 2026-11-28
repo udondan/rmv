@@ -1,0 +1,15 @@
+[package]
+name = "hafas"
+version = "0.0.0"
+description = "Client for the HAFAS ReST public transport API"
+keywords = ["hafas", "transit", "public-transport", "realtime", "api"]
+categories = ["api-bindings", "web-programming::http-client"]
+readme = "README.md"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+
+[lints]
+workspace = true

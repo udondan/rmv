@@ -1,0 +1,12 @@
+target
+lcov.info
+.claude/
+# Local working material: RMV documentation (key-protected), raw API samples
+# and notes. Section 6d of the RMV terms forbids publishing results.
+/handover/
+/HANDOVER.md
+# Local qlty cache links
+.qlty/logs
+.qlty/out
+.qlty/plugin_cachedir
+.qlty/results

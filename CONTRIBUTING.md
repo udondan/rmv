@@ -1,0 +1,35 @@
+# Contributing
+
+## Setup
+
+You need a Rust stable toolchain (rustup recommended) and, for the git hooks,
+[qlty](https://docs.qlty.sh/cli/quickstart), `jq`, [mise](https://mise.jdx.dev)
+and Docker.
+
+```sh
+make hooks   # pre-commit: qlty, rustfmt, workflow lints; pre-push: patch coverage
+make lint test
+```
+
+## Tests
+
+Tests never call the real RMV API and need no access key. They run against
+`hafas-sim`, a fake HAFAS server on loopback that serves small, trimmed
+responses of both supported API versions and can inject errors.
+
+Every changed line must be covered by tests, as Codecov checks on pull
+requests. `make coverage` checks that locally in a Linux container;
+`RMV_COVERAGE=native make coverage` uses the local `cargo-llvm-cov`.
+
+## The real API
+
+Every request counts against the quota of your own access key (600 per hour,
+5000 per day). Keep calls against the real API to what you need to check a
+change by hand, and never run them in loops or unattended. Never commit raw
+responses: the RMV terms of use forbid publishing a substantial part of the
+results.
+
+## Commits
+
+Conventional commits, see [AGENTS.md](AGENTS.md). Pull requests are squash
+merged with their title, which therefore must be a conventional commit too.
