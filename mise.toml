@@ -4,3 +4,6 @@ actionlint = "1.7.12"
 # The runner's own shellcheck is older and reports differently. actionlint runs it over every `run:` block.
 shellcheck = "0.11.0"
 zizmor = "1.33.1"
+# The PR test workflow scores the MCP tool definitions with tdqs.
+node = "26.13.1"
+"npm:mcp-tdqs" = { version = "0.2.0", allow_low_downloads = true }
