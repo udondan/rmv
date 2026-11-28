@@ -1,9 +1,8 @@
 ---
 name: Test
 
-# All tests run against recorded fixtures and the simulator. Nothing in this
-# workflow talks to the real RMV API or has the access key; only the live smoke
-# test in live.yml does.
+# All tests run against recorded fixtures and the simulator. Only the job live,
+# a small smoke test, talks to the real RMV API and has the access key.
 #
 # The boarding-gate job queues the runs of pull requests and main, pull requests
 # first, and rebases branches that are behind main. A workflow-wide concurrency
@@ -64,6 +63,7 @@ jobs:
       actions: ${{ steps.filter.outputs.actions }}
       docker: ${{ steps.filter.outputs.docker }}
       tools: ${{ steps.filter.outputs.tools }}
+      live: ${{ steps.filter.outputs.live }}
     steps:
       - name: Check turn
         if: needs.boarding-gate.result == 'failure' || needs.boarding-gate.result == 'cancelled'
@@ -95,6 +95,15 @@ jobs:
             tools:
               - crates/rmv/tests/data/mcp-tools.json
               - mise.toml
+              - .github/workflows/test.yml
+            live:
+              - crates/hafas/src/**
+              - crates/rmv-core/src/**
+              - crates/rmv/src/**
+              - crates/*/Cargo.toml
+              - Cargo.toml
+              - Cargo.lock
+              - scripts/live-smoke.sh
               - .github/workflows/test.yml
 
   build:
@@ -371,6 +380,70 @@ jobs:
         run: |
           docker mcp gateway run --profile ci --dry-run --verbose 2>&1 | tee gateway.log
           grep -E "rmv: \(5 tools\)" gateway.log
+
+  # A smoke test against the real RMV API, production and latest/: six requests
+  # each (scripts/live-smoke.sh). It shows when the API changes under rmv, also
+  # for updates of dependencies. Every run costs requests of the quota of the
+  # access key, so it waits in the queue like the other jobs, runs only when
+  # the shipped code, the dependencies or the script changed, and not when the
+  # build failed. It is not part of required: the API can be down without a
+  # fault of rmv.
+  #
+  # The access key is the secret RMV_ACCESS_ID of the environment rmv-live. Only
+  # the smoke step gets it, never the build. Pull requests from forks get no
+  # secrets and are skipped. The runner may only reach the RMV API and what the
+  # checkout and the build need. The log only shows the checks and counts, no
+  # data of the API, and the script fails if an output holds the key.
+  live:
+    name: Smoke (${{ matrix.api }})
+    needs: [boarding-gate, changes, build]
+    if: >-
+      ${{ !cancelled()
+      && github.repository == 'udondan/rmv'
+      && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
+      && needs.build.result != 'failure'
+      && (needs.changes.result == 'skipped' || (needs.changes.result == 'success' && needs.changes.outputs.live == 'true')) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment: rmv-live
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - api: production
+            base_url: https://www.rmv.de/hapi/
+          - api: latest
+            base_url: https://www.rmv.de/hapi/latest/
+    steps:
+      - name: Check turn
+        if: needs.boarding-gate.result == 'failure' || needs.boarding-gate.result == 'cancelled'
+        run: exit 1
+
+      - name: Harden the runner
+        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
+        with:
+          egress-policy: block
+          allowed-endpoints: >
+            github.com:443
+            index.crates.io:443
+            static.crates.io:443
+            www.rmv.de:443
+
+      - name: Checkout code
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Build
+        run: cargo build --locked -p rmv
+
+      - name: Smoke test
+        env:
+          RMV_ACCESS_ID: ${{ secrets.RMV_ACCESS_ID }}
+          BASE_URL: ${{ matrix.base_url }}
+        run: scripts/live-smoke.sh target/debug/rmv "$BASE_URL"
 
   # The only required status check. Every job must have run and succeeded: a
   # skipped job must never let a PR become mergeable, least of all through
