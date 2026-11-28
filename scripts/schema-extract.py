@@ -28,6 +28,16 @@ SERVICES = [
 ]
 
 
+GROUPS = (f"{XS}sequence", f"{XS}choice", f"{XS}all")
+
+
+def scale(occurs, factor):
+    """A `maxOccurs` times the one of the enclosing groups."""
+    if occurs == "unbounded" or factor == "unbounded":
+        return "unbounded"
+    return int(occurs) * factor
+
+
 def local(name):
     """Drops a namespace prefix like `xs:`."""
     return name.split(":", 1)[-1] if name else name
@@ -93,55 +103,59 @@ class Schema:
 
     def particles(self, owner, node, entry, min_factor, max_factor):
         for child in node:
-            tag = child.tag
-            if tag in (f"{XS}sequence", f"{XS}choice", f"{XS}all"):
-                lo = int(child.get("minOccurs", "1"))
-                hi = child.get("maxOccurs", "1")
-                # A choice makes each branch optional.
-                lo = 0 if tag == f"{XS}choice" else lo
-                self.particles(
-                    owner,
-                    child,
-                    entry,
-                    min_factor * lo,
-                    "unbounded" if hi == "unbounded" or max_factor == "unbounded" else max_factor * int(hi),
-                )
-            elif tag == f"{XS}element":
-                ref = child.get("ref")
-                name = local(ref) if ref else child.get("name")
-                if ref:
-                    target = self.global_elements.get(name)
-                    kind = self.element_type(name, target) if target is not None else "anyType"
-                else:
-                    kind = self.element_type(f"{owner}.{name}", child)
-                lo = int(child.get("minOccurs", "1")) * min_factor
-                hi = child.get("maxOccurs", "1")
-                if hi == "unbounded" or max_factor == "unbounded":
-                    hi = "unbounded"
-                else:
-                    hi = int(hi) * max_factor
-                entry["elements"][name] = {"type": kind, "min": lo, "max": hi}
-            elif tag == f"{XS}any":
+            if child.tag in GROUPS:
+                self.group(owner, child, entry, min_factor, max_factor)
+            elif child.tag == f"{XS}element":
+                self.child_element(owner, child, entry, min_factor, max_factor)
+            elif child.tag == f"{XS}any":
                 entry["any"] = True
+
+    def group(self, owner, child, entry, min_factor, max_factor):
+        """A sequence, choice or all, whose occurrence scales its children."""
+        # A choice makes each branch optional.
+        lo = 0 if child.tag == f"{XS}choice" else int(child.get("minOccurs", "1"))
+        hi = scale(child.get("maxOccurs", "1"), max_factor)
+        self.particles(owner, child, entry, min_factor * lo, hi)
+
+    def child_element(self, owner, child, entry, min_factor, max_factor):
+        ref = child.get("ref")
+        if ref:
+            name = local(ref)
+            target = self.global_elements.get(name)
+            kind = "anyType" if target is None else self.element_type(name, target)
+        else:
+            name = child.get("name")
+            kind = self.element_type(f"{owner}.{name}", child)
+        entry["elements"][name] = {
+            "type": kind,
+            "min": int(child.get("minOccurs", "1")) * min_factor,
+            "max": scale(child.get("maxOccurs", "1"), max_factor),
+        }
 
     def attributes(self, owner, node, entry):
         for child in node:
             if child.tag == f"{XS}attribute":
-                name = child.get("name") or local(child.get("ref"))
-                kind = child.get("type")
-                if kind:
-                    kind = local(kind)
-                else:
-                    inline = child.find(f"{XS}simpleType")
-                    kind = self.simple(f"{owner}@{name}", inline) if inline is not None else "string"
-                attribute = {"type": kind, "required": child.get("use") == "required"}
-                if child.get("default") is not None:
-                    attribute["default"] = child.get("default")
-                entry["attributes"][name] = attribute
+                self.attribute(owner, child, entry)
             elif child.tag == f"{XS}attributeGroup":
                 group = self.groups.get(local(child.get("ref")))
                 if group is not None:
                     self.attributes(owner, group, entry)
+
+    def attribute(self, owner, child, entry):
+        name = child.get("name") or local(child.get("ref"))
+        attribute = {
+            "type": self.attribute_type(f"{owner}@{name}", child),
+            "required": child.get("use") == "required",
+        }
+        if child.get("default") is not None:
+            attribute["default"] = child.get("default")
+        entry["attributes"][name] = attribute
+
+    def attribute_type(self, name, child):
+        if child.get("type"):
+            return local(child.get("type"))
+        inline = child.find(f"{XS}simpleType")
+        return "string" if inline is None else self.simple(name, inline)
 
 
 def service(path):
