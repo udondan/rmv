@@ -227,22 +227,22 @@ impl Client {
     }
 
     /// Decodes the body of a successful response. A body that reports a
-    /// HAFAS error is an [`Error::Api`].
+    /// HAFAS error, in JSON or in XML, is an [`Error::Api`].
     pub fn decode<R: Request>(&self, body: &[u8]) -> Result<R::Response, Error> {
         if let Ok(info) = serde_json::from_slice::<ResponseInfo>(body) {
             let server = info.server_version.as_deref().unwrap_or("?");
             let dialect = info.dialect_version.as_deref().unwrap_or("?");
             tracing::debug!(server_version = server, dialect_version = dialect, "server");
-            if let Some(code) = info.error_code.filter(|code| !code.is_empty()) {
-                return Err(Error::Api {
-                    status: None,
-                    code,
-                    text: self.redact(&info.error_text.unwrap_or_default()),
-                    retry_after: None,
-                });
-            }
         }
-        serde_json::from_slice(body).map_err(Error::Decode)
+        if let Some(error) = api_error(body) {
+            return Err(Error::Api {
+                status: None,
+                code: error.code,
+                text: self.redact(&error.text),
+                retry_after: None,
+            });
+        }
+        serde_json::from_slice(body).map_err(|error| Error::Decode(self.redact(&error.to_string())))
     }
 
     fn status_error(
@@ -260,7 +260,8 @@ impl Client {
             },
             None => Error::Status {
                 status: status.as_u16(),
-                message: self.redact(&error_message(status, body)),
+                // Redacted before it is cut, so no part of the key stays.
+                message: error_message(status, &self.redact(&String::from_utf8_lossy(body))),
                 retry_after,
             },
         }

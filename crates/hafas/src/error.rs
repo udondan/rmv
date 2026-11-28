@@ -42,9 +42,11 @@ pub enum Error {
         message: String,
         retry_after: Option<Duration>,
     },
-    /// The response does not have the expected form.
-    #[error("unexpected response")]
-    Decode(#[source] serde_json::Error),
+    /// The response does not have the expected form. The diagnostic of the
+    /// decoder, with the access key redacted: it can quote values of the
+    /// response.
+    #[error("unexpected response: {0}")]
+    Decode(String),
 }
 
 impl Error {
@@ -164,8 +166,7 @@ fn unescape(value: &str) -> String {
 
 /// The message of an error response without a HAFAS error: the start of the
 /// body, or else the reason phrase of the status.
-pub(crate) fn error_message(status: reqwest::StatusCode, body: &[u8]) -> String {
-    let text = String::from_utf8_lossy(body);
+pub(crate) fn error_message(status: reqwest::StatusCode, text: &str) -> String {
     let text = text.trim();
     if text.is_empty() {
         return status.canonical_reason().unwrap_or("error").to_owned();
@@ -252,18 +253,18 @@ mod tests {
     #[test]
     fn takes_the_start_of_another_body() {
         let body = format!("  {}  ", "x".repeat(500));
-        let message = error_message(StatusCode::BAD_GATEWAY, body.as_bytes());
+        let message = error_message(StatusCode::BAD_GATEWAY, &body);
         assert_eq!(message, "x".repeat(MAX_MESSAGE));
     }
 
     #[test]
     fn takes_the_reason_of_an_empty_body() {
         assert_eq!(
-            error_message(StatusCode::SERVICE_UNAVAILABLE, b" \n"),
+            error_message(StatusCode::SERVICE_UNAVAILABLE, " \n"),
             "Service Unavailable"
         );
         assert_eq!(
-            error_message(StatusCode::from_u16(599).unwrap(), b""),
+            error_message(StatusCode::from_u16(599).unwrap(), ""),
             "error"
         );
     }

@@ -285,6 +285,19 @@ async fn redacts_the_key_in_texts_of_the_server() {
         error.to_string(),
         format!("the server answered 403: <html>no access for {REDACTED}</html>")
     );
+    // A key across the cut of a long message leaves no part behind.
+    let start = "x".repeat(195);
+    let body = format!("{start}{ENCODED_KEY}{KEY}");
+    let (base, _) = serve(Reply::status(StatusCode::BAD_GATEWAY, body)).await;
+    let error = client(&base)
+        .send(&LocationName::new("Hauptwache"))
+        .await
+        .unwrap_err();
+    let Error::Status { message, .. } = &error else {
+        panic!("{error:?}");
+    };
+    assert_eq!(*message, format!("{start}{}", &REDACTED[..5]));
+    assert!(!message.contains("test"), "{message}");
 }
 
 #[tokio::test]

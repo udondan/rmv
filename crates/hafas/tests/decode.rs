@@ -190,12 +190,25 @@ fn decodes_cancelled_journeys() {
 #[test]
 fn reads_the_error_of_a_successful_response() {
     for (dialect, _) in VERSIONS {
-        let error = client()
-            .decode::<LocationName>(&fixture(dialect, "errors/auth.json"))
-            .unwrap_err();
-        assert_eq!(error.code(), Some("API_AUTH"));
-        assert_eq!(error.status(), None);
-        let text = error.to_string();
+        for name in ["errors/auth.json", "errors/auth.xml"] {
+            let error = client()
+                .decode::<LocationName>(&fixture(dialect, name))
+                .unwrap_err();
+            assert_eq!(error.code(), Some("API_AUTH"), "{dialect}/{name}");
+            assert_eq!(error.status(), None);
+            let text = error.to_string();
+            assert!(!text.contains("invalid-key-for-format-check"), "{text}");
+            assert!(text.contains(hafas::REDACTED), "{text}");
+        }
+    }
+}
+
+#[test]
+fn redacts_the_key_in_the_diagnostic_of_the_decoder() {
+    let body = br#"{"cancelled":"invalid-key-for-format-check"}"#;
+    let error = client().decode::<JourneyDetail>(body).unwrap_err();
+    assert!(matches!(error, Error::Decode(_)), "{error:?}");
+    for text in [error.to_string(), format!("{error:?}")] {
         assert!(!text.contains("invalid-key-for-format-check"), "{text}");
         assert!(text.contains(hafas::REDACTED), "{text}");
     }
