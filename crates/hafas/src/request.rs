@@ -56,6 +56,9 @@ pub struct LocationName {
     pub kind: Option<String>,
     /// Only stops served by these product classes, as a bit mask.
     pub products: Option<u32>,
+    /// Prefers matches near this position, as latitude and longitude
+    /// (`coordLat`, `coordLong`).
+    pub near: Option<(f64, f64)>,
 }
 
 impl LocationName {
@@ -77,6 +80,8 @@ impl Request for LocationName {
             .opt("maxNo", self.max_no)
             .opt("type", self.kind.as_ref())
             .opt("products", self.products)
+            .opt("coordLat", self.near.map(|(lat, _)| lat))
+            .opt("coordLong", self.near.map(|(_, lon)| lon))
             .0
     }
 }
