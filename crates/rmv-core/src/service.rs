@@ -3,7 +3,7 @@
 //! only as [`retry`](crate::retry) allows.
 
 use std::fmt;
-use std::sync::Arc;
+use std::sync::{Arc, OnceLock};
 use std::time::Duration;
 
 use hafas::{ArrivalBoard, Client, DepartureBoard, JourneyDetail, LocationName, Request};
@@ -16,6 +16,7 @@ use crate::model::{
     StopMatch,
 };
 use crate::retry::{self, Policy};
+use crate::version::{self, Informed};
 use crate::{Error, agent, convert, modes, resolve, time};
 
 /// The most stops of one search.
@@ -65,6 +66,8 @@ pub struct Rmv {
     pub(crate) policy: Policy,
     pub(crate) delay_threshold_minutes: u32,
     pub(crate) clock: Clock,
+    /// The first version newer than the tested one that answered.
+    pub(crate) newer_version: Arc<OnceLock<String>>,
 }
 
 impl fmt::Debug for Rmv {
@@ -99,6 +102,7 @@ impl Rmv {
             },
             delay_threshold_minutes: config.delay_threshold_minutes,
             clock: Arc::new(Timestamp::now),
+            newer_version: Arc::default(),
         })
     }
 
@@ -117,18 +121,39 @@ impl Rmv {
         self
     }
 
+    /// The version of the API, like `2.60`, if one newer than
+    /// [`version::TESTED_VERSION`] has answered: its responses may hold data
+    /// that this version of `rmv` does not know. Callers warn about it once.
+    pub fn newer_version(&self) -> Option<&str> {
+        self.newer_version.get().map(String::as_str)
+    }
+
+    /// Notes the version of `response`.
+    fn noted<T: Informed>(&self, response: T) -> T {
+        if let Some(newer) = version::newer(response.info()) {
+            let _ = self.newer_version.set(newer);
+        }
+        response
+    }
+
     /// One request, repeated as the policy allows.
-    pub(crate) async fn call<R: Request>(&self, request: &R) -> Result<R::Response, Error> {
-        Ok(retry::run(&self.policy, || self.client.send(request)).await?)
+    pub(crate) async fn call<R>(&self, request: &R) -> Result<R::Response, Error>
+    where
+        R: Request,
+        R::Response: Informed,
+    {
+        let response = retry::run(&self.policy, || self.client.send(request)).await?;
+        Ok(self.noted(response))
     }
 
     /// Like [`Rmv::call`], with `None` when the API found nothing.
-    pub(crate) async fn call_or_none<R: Request>(
-        &self,
-        request: &R,
-    ) -> Result<Option<R::Response>, Error> {
+    pub(crate) async fn call_or_none<R>(&self, request: &R) -> Result<Option<R::Response>, Error>
+    where
+        R: Request,
+        R::Response: Informed,
+    {
         match retry::run(&self.policy, || self.client.send(request)).await {
-            Ok(response) => Ok(Some(response)),
+            Ok(response) => Ok(Some(self.noted(response))),
             Err(retry::Failure::Hafas(error)) if is_no_result(&error) => Ok(None),
             Err(failure) => Err(failure.into()),
         }

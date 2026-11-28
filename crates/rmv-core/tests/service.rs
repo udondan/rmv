@@ -623,3 +623,20 @@ async fn a_used_up_quota_fails_the_board() {
         .unwrap_err();
     assert_eq!(error.status(), "rate_limited");
 }
+
+#[tokio::test]
+async fn notes_a_newer_api_version() {
+    for (sim, rmv) in both().await {
+        let query = StopsQuery {
+            text: "Frankfurt Hauptbahnhof".to_owned(),
+            count: 1,
+            ..StopsQuery::default()
+        };
+        rmv.find_stops(&query).await.unwrap();
+        assert_eq!(rmv.newer_version(), None);
+        sim.inject(Injection::ServerVersion("2.60.0".to_owned()));
+        // Clones share what they noted.
+        rmv.clone().find_stops(&query).await.unwrap();
+        assert_eq!(rmv.newer_version(), Some("2.60"));
+    }
+}
