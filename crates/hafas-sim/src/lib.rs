@@ -391,10 +391,14 @@ async fn handle(State(shared): State<Shared>, request: Request) -> Response {
             .map(str::to_owned),
     };
     let route = route(&recorded.path);
+    // A request the key check rejects does not use up a failure.
+    let rejected = route.and_then(|(version, _)| check_key(version, &recorded));
     let (injections, failure) = {
         let mut inner = lock(&shared);
         inner.requests.push(recorded.clone());
-        let failure = route.and_then(|(_, endpoint)| take_failure(&mut inner, endpoint));
+        let failure = route
+            .filter(|_| rejected.is_none())
+            .and_then(|(_, endpoint)| take_failure(&mut inner, endpoint));
         (inner.injections.clone(), failure)
     };
     for injection in &injections {
@@ -405,7 +409,7 @@ async fn handle(State(shared): State<Shared>, request: Request) -> Response {
     let Some((version, endpoint)) = route else {
         return text(StatusCode::NOT_FOUND, "Not Found");
     };
-    if let Some(response) = check_key(version, &recorded) {
+    if let Some(response) = rejected {
         return response;
     }
     if let Some(failure) = failure {

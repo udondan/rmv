@@ -101,6 +101,10 @@ fn cancel(item: &mut Value, journey: &str) {
     item["cancelled"] = Value::Bool(true);
     for_each_object(item, Some(journey), &mut |map| {
         map.retain(|key, _| !is_realtime(key));
+        // The ends of a leg and the stops of a journey are cancelled too.
+        if TIMES.iter().any(|(time, ..)| map.contains_key(*time)) {
+            map.insert("cancelled".to_owned(), Value::Bool(true));
+        }
         if map.contains_key("depTime") {
             map.insert("cancelledDeparture".to_owned(), Value::Bool(true));
         }

@@ -184,6 +184,21 @@ async fn fails_as_often_as_asked() {
 }
 
 #[tokio::test]
+async fn a_rejected_key_does_not_use_up_a_failure() {
+    let sim = Sim::start().await;
+    sim.inject(Injection::Fail(Failure::status(503).times(1)));
+    let (status, _, _) = get(&sim, "/hapi/location.name?input=x").await;
+    assert_eq!(status, 400);
+    let (status, _, _) = get(&sim, "/hapi/location.name?input=x&accessId=wrong").await;
+    assert_eq!(status, 401);
+    let error = client(&sim.base_url())
+        .send(&LocationName::new("x"))
+        .await
+        .unwrap_err();
+    assert_eq!(error.status(), Some(503), "{error:?}");
+}
+
+#[tokio::test]
 async fn fails_with_hafas_errors() {
     let sim = Sim::start().await;
     let client = client(&sim.latest_url());
@@ -245,6 +260,7 @@ async fn cancels_the_stops_of_a_journey() {
     assert!(journey.cancelled);
     assert!(journey.stops[0].cancelled_departure);
     assert!(journey.stops.last().unwrap().cancelled_arrival);
+    assert!(journey.stops.iter().all(|stop| stop.cancelled));
     assert!(journey.stops.iter().all(|stop| stop.rt_dep_time.is_none()));
 }
 
@@ -301,6 +317,8 @@ async fn changes_only_the_journey_asked_for() {
     let cancelled = trip(&sim).await;
     let leg = &cancelled["Trip"][0]["LegList"]["Leg"][0];
     assert_eq!(leg["cancelled"], true);
+    assert_eq!(leg["Origin"]["cancelled"], true);
+    assert_eq!(leg["Destination"]["cancelled"], true);
     assert!(leg["Origin"].get("rtTime").is_none(), "{}", leg["Origin"]);
     assert_eq!(leg["Freq"]["journey"], alternatives);
 }
