@@ -35,7 +35,7 @@ Join on the DHID. RMV's own IDs (`3000010`) mean nothing elsewhere.
 Join on station DHID, scheduled minute and line:
 
 - `stop.dhid`, cut to the station;
-- `stop.time.scheduled`, to the minute;
+- `stop.scheduled`, to the minute;
 - `line`, like `S8` or `12`.
 
 Long-distance trains are the exception: RMV gives the train number as
@@ -45,7 +45,8 @@ has one.
 
 When both sides have a departure:
 
-- `cancelled` from either side wins. RMV often has cancellations that
+- A cancellation from either side wins (`cancelled` for the stop,
+  `trip_cancelled` for the whole ride). RMV often has cancellations that
   others lack, and the other way round is rare.
 - Delays usually agree to the minute. Where they differ, take the side with
   the newer realtime data; RMV gives its age in `realtime_as_of`.
