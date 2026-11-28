@@ -105,6 +105,7 @@ jobs:
               - Cargo.lock
               - scripts/live-smoke.sh
               - scripts/net-check.sh
+              - scripts/net-wait.sh
               - .github/workflows/test.yml
 
   build:
@@ -440,10 +441,14 @@ jobs:
       - name: Build
         run: cargo build --locked -p rmv
 
-      # The first request of a run sometimes gets no answer at all. These two
-      # steps show whether the connection or DNS hangs, without the key.
+      # www.rmv.de sometimes accepts no connections from GitHub runners for a
+      # minute or more. These steps show the connection and wait until it
+      # answers, both without the key.
       - name: Check the connection
         run: scripts/net-check.sh
+
+      - name: Wait for www.rmv.de
+        run: scripts/net-wait.sh
 
       - name: Smoke test
         env:
