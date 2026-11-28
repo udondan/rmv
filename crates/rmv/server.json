@@ -1,0 +1,30 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.udondan/rmv",
+  "title": "RMV public transport",
+  "description": "Stops, departures and connections in the Rhein-Main-Verkehrsverbund, with cancellations and delays",
+  "websiteUrl": "https://github.com/udondan/rmv",
+  "repository": {
+    "url": "https://github.com/udondan/rmv",
+    "source": "github",
+    "subfolder": "crates/rmv"
+  },
+  "version": "0.0.0",
+  "packages": [
+    {
+      "registryType": "oci",
+      "identifier": "docker.io/udondan/rmv:0.0.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "RMV_ACCESS_ID",
+          "description": "Your access key for the RMV OpenData API (https://www.rmv.de/s/de/rmv-open-data)",
+          "isRequired": true,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}

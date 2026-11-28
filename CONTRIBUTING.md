@@ -33,3 +33,24 @@ results.
 
 Conventional commits, see [AGENTS.md](AGENTS.md). Pull requests are squash
 merged with their title, which therefore must be a conventional commit too.
+
+## Releases
+
+Release Please keeps a release pull request open with the next version of
+every crate, from the commits since the last release; the first release is
+1.0.0. Merging it creates the tags and draft releases. The tags start the
+Publish workflow:
+
+- every tag: the crates that are not on crates.io yet (Trusted Publishing,
+  without a token; `hafas-sim` is not published);
+- `rmv-v*` also: the binaries for Linux (static, x86_64 and aarch64), macOS
+  and Windows, `SHA256SUMS.txt` with a GPG signature, the Docker image
+  `udondan/rmv` signed with cosign, the Homebrew formula in
+  `udondan/homebrew-software` and the entry `io.github.udondan/rmv` in the
+  MCP Registry.
+
+The release is published once everything is attached. Pull requests that
+change the release build everything without publishing.
+
+`mise run docker` builds the image and adds it to a Docker MCP Toolkit
+profile.
