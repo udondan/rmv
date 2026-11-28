@@ -230,8 +230,9 @@ impl Client {
     /// HAFAS error, in JSON or in XML, is an [`Error::Api`].
     pub fn decode<R: Request>(&self, body: &[u8]) -> Result<R::Response, Error> {
         if let Ok(info) = serde_json::from_slice::<ResponseInfo>(body) {
-            let server = info.server_version.as_deref().unwrap_or("?");
-            let dialect = info.dialect_version.as_deref().unwrap_or("?");
+            // Texts of the server, which could echo the key.
+            let server = self.redact(info.server_version.as_deref().unwrap_or("?"));
+            let dialect = self.redact(info.dialect_version.as_deref().unwrap_or("?"));
             tracing::debug!(server_version = server, dialect_version = dialect, "server");
         }
         if let Some(error) = api_error(body) {

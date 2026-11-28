@@ -5,6 +5,7 @@
 use std::sync::{Arc, Mutex};
 
 use axum::Router;
+use axum::http::Uri;
 use hafas::{Client, LocationName};
 
 const KEY: &str = "test key+/=";
@@ -40,8 +41,14 @@ async fn logs_the_request_and_the_server_without_the_key() {
         env!("CARGO_MANIFEST_DIR")
     );
     let body = std::fs::read_to_string(path).unwrap();
-    let app = Router::new().fallback(move || {
-        let body = body.clone();
+    // Below /echo/, the versions repeat the key.
+    let echo = format!(r#"{{"serverVersion":"{KEY}","dialectVersion":"{KEY}"}}"#);
+    let app = Router::new().fallback(move |uri: Uri| {
+        let body = if uri.path().starts_with("/echo/") {
+            echo.clone()
+        } else {
+            body.clone()
+        };
         async move { body }
     });
     let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
@@ -55,6 +62,13 @@ async fn logs_the_request_and_the_server_without_the_key() {
         .send(&LocationName::new("Hauptwache"))
         .await
         .unwrap();
+    Client::builder(format!("http://{address}/echo/"))
+        .access_id(KEY)
+        .build()
+        .unwrap()
+        .send(&LocationName::new("Hauptwache"))
+        .await
+        .unwrap();
     let logged = String::from_utf8(buffer.0.lock().unwrap().clone()).unwrap();
     assert!(
         logged.contains("location.name?input=Hauptwache&format=json"),
@@ -62,6 +76,8 @@ async fn logs_the_request_and_the_server_without_the_key() {
     );
     assert!(logged.contains("dialect_version=\"2.52\""), "{logged}");
     assert!(logged.contains("server_version=\"2.52.0\""), "{logged}");
+    let redacted = format!("server_version=\"{}\"", hafas::REDACTED);
+    assert!(logged.contains(&redacted), "{logged}");
     for form in [KEY, "test+key", "test%20key", "accessId"] {
         assert!(!logged.contains(form), "{form} in {logged}");
     }

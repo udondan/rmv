@@ -173,6 +173,7 @@ pub struct StopLocation {
     pub products: Option<u32>,
     pub timezone_offset: Option<i32>,
     /// Other IDs, like the DHID.
+    #[serde(deserialize_with = "one_or_many")]
     pub alt_id: Vec<String>,
     #[serde(rename = "LocationNotes", with = "location_notes")]
     pub location_notes: Vec<LocationNote>,

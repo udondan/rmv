@@ -62,6 +62,16 @@ fn decodes_location_search() {
 }
 
 #[test]
+fn reads_one_or_no_alternative_id_of_a_stop() {
+    let body = br#"{"stopLocationOrCoordLocation":[
+        {"StopLocation":{"id":"A","extId":"1","name":"One","altId":"de:06412:1"}},
+        {"StopLocation":{"id":"B","extId":"2","name":"Two","altId":null}}]}"#;
+    let list = client().decode::<LocationName>(body).unwrap();
+    let ids: Vec<_> = list.stops().map(|stop| stop.alt_id.clone()).collect();
+    assert_eq!(ids, [vec!["de:06412:1".to_owned()], vec![]]);
+}
+
+#[test]
 fn decodes_nearby_stops() {
     let list = decode::<NearbyStops>("2.39", "location.nearbystops.json");
     let ids: Vec<_> = list.stops().map(|stop| stop.ext_id.as_str()).collect();
