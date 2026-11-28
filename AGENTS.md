@@ -18,7 +18,11 @@ Cargo workspace:
 
 - **RMV terms of use** (https://www.rmv.de/s/de/rmv-open-data/nutzungsbedingung):
   no crawling, no bulk downloads, no storing or publishing of a substantial
-  part of the results. Never call the real API from tests or CI.
+  part of the results. Never call the real API from tests or CI, with one
+  exception: the live smoke test (`scripts/live-smoke.sh`, run by
+  `make live`, `make live-latest` and `.github/workflows/live.yml`). It sends
+  six requests per API version, prints only checks and counts, and is the
+  only place that gets the key in CI. Keep it that small.
 - Tests must not reach the network except loopback (`hafas-sim`).
 - **The access key is a secret.** It is a query parameter, so every URL the
   client builds contains it. Never print it, log it, or put it in a file, a
