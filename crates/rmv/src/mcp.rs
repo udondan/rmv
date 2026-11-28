@@ -276,7 +276,7 @@ impl Server {
 
     #[tool(
         title = "Departures at a stop",
-        description = "Lists the next departures, or with `arrivals` the arrivals, at one stop in the RMV area from `time` on: each with mode, line, operator, headsign, planned and realtime time, delay, track, cancellation of the stop or the whole ride, and alerts, and the trip_id for rmv_journey. Use it for what leaves a stop soon; to get from A to B with transfers use rmv_trip, for all stops of one ride rmv_journey. `page_cursor.later` of the result pages on. Each call costs one request of the access key's quota or a few for a large `count`, and one more for a stop given by name (answer rate_limited with retry_after_seconds when it is used up).",
+        description = "Lists the next departures, or with `arrivals` the arrivals, at one stop in the RMV area from `time` on: each with mode, line, operator, headsign, planned and realtime time, delay, track, cancellation of the stop or the whole ride, and alerts, and the trip_id for rmv_journey. Use it for what leaves a stop soon; to get from A to B with transfers use rmv_trip, for all stops of one ride rmv_journey. `page_cursor.later` of the result pages on. Each call costs one request of the access key's quota, and one more for a stop given by name (answer rate_limited with retry_after_seconds when it is used up).",
         annotations(
             title = "Departures at a stop",
             read_only_hint = true,
