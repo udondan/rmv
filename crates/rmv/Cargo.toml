@@ -18,7 +18,7 @@ path = "src/main.rs"
 # The binary pins exact versions, see the workspace manifest.
 [dependencies]
 anyhow = "=1.0.105"
-clap = { version = "=4.6.9", features = ["derive", "env", "wrap_help"] }
+clap = { version = "=4.6.10", features = ["derive", "env", "wrap_help"] }
 clap_complete = { version = "=4.6.12", features = ["unstable-dynamic"] }
 jiff = { version = "=1.0.3", features = ["serde", "tzdb-bundle-always"] }
 rmv-core.workspace = true
