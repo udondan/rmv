@@ -104,6 +104,7 @@ jobs:
               - Cargo.toml
               - Cargo.lock
               - scripts/live-smoke.sh
+              - scripts/net-check.sh
               - .github/workflows/test.yml
 
   build:
@@ -439,11 +440,20 @@ jobs:
       - name: Build
         run: cargo build --locked -p rmv
 
+      # The first request of a run sometimes gets no answer at all. These two
+      # steps show whether the connection or DNS hangs, without the key.
+      - name: Check the connection
+        run: scripts/net-check.sh
+
       - name: Smoke test
         env:
           RMV_ACCESS_ID: ${{ secrets.RMV_ACCESS_ID }}
           BASE_URL: ${{ matrix.base_url }}
         run: scripts/live-smoke.sh target/debug/rmv "$BASE_URL"
+
+      - name: Check the connection again
+        if: failure()
+        run: scripts/net-check.sh
 
   # The only required status check. Every job must have run and succeeded: a
   # skipped job must never let a PR become mergeable, least of all through
