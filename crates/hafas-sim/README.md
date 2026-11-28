@@ -1,7 +1,7 @@
 # hafas-sim
 
 Fake HAFAS ReST server for tests, built from trimmed RMV responses. Part of
-[rmv](https://github.com/udondan/rmv); not published.
+[rmv](https://github.com/udondan/rmv).
 
 It listens on loopback and serves dialect version 2.39 below `/hapi/` and
 2.52 below `/hapi/latest/`, like the RMV server. The services are

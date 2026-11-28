@@ -2,11 +2,10 @@
 # Publishes every crate of the workspace whose version is not on crates.io
 # yet, dependencies first. A release can push several tags at once, and each
 # runs this script, so it skips versions that are published already and
-# accepts a version that another run published at the same time. hafas-sim
-# is not published.
+# accepts a version that another run published at the same time.
 set -euo pipefail
 
-CRATES=(hafas rmv-core rmv)
+CRATES=(hafas hafas-sim rmv-core rmv)
 
 # Path of a crate in the sparse index, see
 # https://doc.rust-lang.org/cargo/reference/registry-index.html#index-files
