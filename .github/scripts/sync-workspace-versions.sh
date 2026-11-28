@@ -5,7 +5,7 @@
 # matches the crate breaks the build.
 set -euo pipefail
 
-for crate in hafas rmv-core; do
+for crate in hafas hafas-sim rmv-core; do
   version=$(sed -n 's/^version = "\(.*\)"$/\1/p' "crates/$crate/Cargo.toml" | head -n1)
   if [[ -z $version ]]; then
     echo "::error::No version in crates/$crate/Cargo.toml"
