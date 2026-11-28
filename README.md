@@ -355,13 +355,17 @@ lists the join keys. How RMV reports realtime data is described in
 | --- | --- | --- | --- |
 | [`hafas`](https://github.com/udondan/rmv/tree/main/crates/hafas) | [![hafas on crates.io][hafas-crate-badge]][hafas-crate] | [![hafas on docs.rs][hafas-docs-badge]][hafas-docs] | Neutral client for the HAFAS ReST API, versions 2.39 and 2.52 |
 | [`rmv-core`](https://github.com/udondan/rmv/tree/main/crates/rmv-core) | [![rmv-core on crates.io][rmv-core-crate-badge]][rmv-core-crate] | [![rmv-core on docs.rs][rmv-core-docs-badge]][rmv-core-docs] | Configuration, access key, retries, stop resolution, status and the output model |
-| [`hafas-sim`](https://github.com/udondan/rmv/tree/main/crates/hafas-sim) | – | – | Fake HAFAS server for tests (not published) |
+| [`hafas-sim`](https://github.com/udondan/rmv/tree/main/crates/hafas-sim) | [![hafas-sim on crates.io][hafas-sim-crate-badge]][hafas-sim-crate] | [![hafas-sim on docs.rs][hafas-sim-docs-badge]][hafas-sim-docs] | Fake HAFAS server for tests |
 | [`rmv`](https://github.com/udondan/rmv/tree/main/crates/rmv) | [![rmv on crates.io][rmv-crate-badge]][rmv-crate] | – | The binary: CLI and `rmv mcp` |
 
 [hafas-crate-badge]: https://img.shields.io/crates/v/hafas?label=
 [hafas-crate]: https://crates.io/crates/hafas
 [hafas-docs-badge]: https://img.shields.io/docsrs/hafas?label=
 [hafas-docs]: https://docs.rs/hafas
+[hafas-sim-crate-badge]: https://img.shields.io/crates/v/hafas-sim?label=
+[hafas-sim-crate]: https://crates.io/crates/hafas-sim
+[hafas-sim-docs-badge]: https://img.shields.io/docsrs/hafas-sim?label=
+[hafas-sim-docs]: https://docs.rs/hafas-sim
 [rmv-core-crate-badge]: https://img.shields.io/crates/v/rmv-core?label=
 [rmv-core-crate]: https://crates.io/crates/rmv-core
 [rmv-core-docs-badge]: https://img.shields.io/docsrs/rmv-core?label=

@@ -59,7 +59,7 @@ removed once 1.0.0 is out. Merging it creates the tags and draft releases. The t
 Publish workflow:
 
 - every tag: the crates that are not on crates.io yet (Trusted Publishing,
-  without a token; `hafas-sim` is not published);
+  without a token);
 - `rmv-v*` also: the binaries for Linux (static, x86_64 and aarch64), macOS
   and Windows, `SHA256SUMS.txt` with a GPG signature, the Docker image
   `udondan/rmv` signed with cosign, the Homebrew formula in

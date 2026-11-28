@@ -88,7 +88,7 @@ jobs:
 
       - run: rustup update stable && rustup default stable
 
-      - run: cargo package --locked -p hafas -p rmv-core -p rmv
+      - run: cargo package --locked -p hafas -p hafas-sim -p rmv-core -p rmv
 
   binaries:
     name: Binary ${{ matrix.target }}
