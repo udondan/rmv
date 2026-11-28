@@ -97,9 +97,14 @@ pub(crate) struct ApiError {
 }
 
 /// Finds the HAFAS error of a body: `errorCode` and `errorText` of the JSON
-/// object, or of the `Error` element of the XML.
+/// object, or of the root element `Error` of an XML body. A JSON body is
+/// never read as XML, so texts of the data cannot pass for an error.
 pub(crate) fn api_error(body: &[u8]) -> Option<ApiError> {
-    json_error(body).or_else(|| xml_error(body))
+    if serde_json::from_slice::<serde::de::IgnoredAny>(body).is_ok() {
+        json_error(body)
+    } else {
+        xml_error(body)
+    }
 }
 
 fn json_error(body: &[u8]) -> Option<ApiError> {
@@ -119,8 +124,12 @@ fn json_error(body: &[u8]) -> Option<ApiError> {
 
 fn xml_error(body: &[u8]) -> Option<ApiError> {
     let text = std::str::from_utf8(body).ok()?;
-    let start = text.find("<Error")?;
-    let element = &text[start..];
+    let text = text.trim_start_matches('\u{feff}').trim_start();
+    let text = match text.strip_prefix("<?") {
+        Some(prolog) => prolog[prolog.find("?>")? + 2..].trim_start(),
+        None => text,
+    };
+    let element = text.strip_prefix("<Error")?;
     let element = &element[..element.find('>')?];
     let code = xml_attribute(element, "errorCode").filter(|code| !code.is_empty())?;
     Some(ApiError {
@@ -209,6 +218,8 @@ mod tests {
         );
         assert_eq!(api_error(br#"{"errorCode":"","errorText":"x"}"#), None);
         assert_eq!(api_error(br#"{"Departure":[]}"#), None);
+        let body = br#"{"Message":[{"text":"<Error errorCode='API_AUTH'/>"}]}"#;
+        assert_eq!(api_error(body), None);
     }
 
     #[test]
@@ -229,6 +240,10 @@ mod tests {
         assert_eq!(api_error(b"<Error errorCode=API_AUTH/>"), None);
         assert_eq!(api_error(b"<Error errorCode"), None);
         assert_eq!(api_error(b"<html>Bad Gateway</html>"), None);
+        assert_eq!(api_error(b"<Other><Error errorCode='X'/></Other>"), None);
+        assert_eq!(api_error(b"<?xml version='1.0'"), None);
+        let body = "\u{feff}<Error errorCode='API_AUTH'/>".as_bytes();
+        assert_eq!(api_error(body), Some(error("API_AUTH", "")));
         assert_eq!(api_error(&[0xff, 0xfe]), None);
     }
 

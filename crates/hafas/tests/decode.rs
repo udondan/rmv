@@ -225,6 +225,14 @@ fn redacts_the_key_in_the_diagnostic_of_the_decoder() {
 }
 
 #[test]
+fn redacts_the_key_in_the_error_code() {
+    let body = br#"{"errorCode":"invalid-key-for-format-check","errorText":"denied"}"#;
+    let error = client().decode::<LocationName>(body).unwrap_err();
+    assert_eq!(error.code(), Some(hafas::REDACTED));
+    assert!(!format!("{error:?}").contains("invalid-key-for-format-check"));
+}
+
+#[test]
 fn keeps_the_error_text_without_a_key_to_redact() {
     let client = Client::builder("http://127.0.0.1:9/").build().unwrap();
     let error = client

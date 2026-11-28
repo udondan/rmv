@@ -7,7 +7,7 @@ use reqwest::header::{RETRY_AFTER, USER_AGENT};
 use reqwest::{StatusCode, Url};
 use rustls::{ClientConfig, RootCertStore};
 
-use crate::error::{Error, api_error, error_message, retry_after};
+use crate::error::{ApiError, Error, api_error, error_message, retry_after};
 use crate::request::Request;
 use crate::types::ResponseInfo;
 
@@ -236,12 +236,7 @@ impl Client {
             tracing::debug!(server_version = server, dialect_version = dialect, "server");
         }
         if let Some(error) = api_error(body) {
-            return Err(Error::Api {
-                status: None,
-                code: error.code,
-                text: self.redact(&error.text),
-                retry_after: None,
-            });
+            return Err(self.api(&error, None, None));
         }
         serde_json::from_slice(body).map_err(|error| Error::Decode(self.redact(&error.to_string())))
     }
@@ -253,18 +248,24 @@ impl Client {
         retry_after: Option<Duration>,
     ) -> Error {
         match api_error(body) {
-            Some(error) => Error::Api {
-                status: Some(status.as_u16()),
-                code: error.code,
-                text: self.redact(&error.text),
-                retry_after,
-            },
+            Some(error) => self.api(&error, Some(status.as_u16()), retry_after),
             None => Error::Status {
                 status: status.as_u16(),
                 // Redacted before it is cut, so no part of the key stays.
                 message: error_message(status, &self.redact(&String::from_utf8_lossy(body))),
                 retry_after,
             },
+        }
+    }
+
+    /// An [`Error::Api`], with the key redacted in the code and the text:
+    /// both come from the server.
+    fn api(&self, error: &ApiError, status: Option<u16>, retry_after: Option<Duration>) -> Error {
+        Error::Api {
+            status,
+            code: self.redact(&error.code),
+            text: self.redact(&error.text),
+            retry_after,
         }
     }
 
