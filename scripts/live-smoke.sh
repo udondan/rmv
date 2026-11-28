@@ -28,8 +28,12 @@ fi
 
 dir=$(mktemp -d)
 trap 'rm -rf "$dir"' EXIT
-# No configuration file of the user: only the variables count.
+# No configuration file of the user: only the variables and this file count.
+# `latest/` sometimes takes longer than the default 20 seconds for the first
+# request. The timeout bounds a request with all its retries, so a longer one
+# sends no more requests.
 export RMV_CONFIG="$dir/config.toml"
+echo "timeout_seconds = 60" >"$RMV_CONFIG"
 unset RMV_NOW RMV_LOG RMV_LOG_FILE RMV_OUTPUT
 
 HAUPTBAHNHOF=3000010
