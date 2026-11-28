@@ -1,0 +1,38 @@
+[package]
+name = "rmv"
+version = "0.0.0"
+description = "CLI for connections and departures of the Rhein-Main-Verkehrsverbund (RMV), with realtime status"
+keywords = ["rmv", "transit", "public-transport", "realtime", "cli"]
+categories = ["command-line-utilities"]
+readme = "../../README.md"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+
+[[bin]]
+name = "rmv"
+path = "src/main.rs"
+
+# The binary pins exact versions, see the workspace manifest.
+[dependencies]
+anyhow = "=1.0.105"
+clap = { version = "=4.6.9", features = ["derive", "env", "wrap_help"] }
+clap_complete = { version = "=4.6.12", features = ["unstable-dynamic"] }
+jiff = { version = "=1.0.3", features = ["serde", "tzdb-bundle-always"] }
+rmv-core.workspace = true
+serde = { version = "=1.0.229", features = ["derive"] }
+serde-saphyr = { version = "=2.2.0", default-features = false, features = ["serialize"] }
+serde_json = "=1.0.154"
+tokio = { version = "=1.54.1", features = ["macros", "rt"] }
+tracing-subscriber = { version = "=0.3.23", default-features = false, features = ["fmt", "std", "env-filter"] }
+
+[dev-dependencies]
+hafas-sim.workspace = true
+serde-saphyr = { version = "=2.2.0", default-features = false, features = ["deserialize"] }
+tempfile = "=3.27.0"
+tokio = { version = "=1.54.1", features = ["macros", "rt-multi-thread"] }
+
+[lints]
+workspace = true
