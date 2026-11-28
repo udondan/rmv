@@ -67,6 +67,9 @@ Cargo workspace:
   `clippy::pedantic` and forbids `unsafe_code`.
 - `make test`: `cargo test --workspace --all-features`.
 - One test: `cargo test -p <crate> --test <file> -- <name>`.
+- `make`, the hooks and CI run cargo with `--locked`, so a `Cargo.lock` that
+  does not match the manifests fails. Commit it with every change to a
+  `Cargo.toml`.
 - `make hooks`: installs a pre-commit hook with the qlty checks of CI (needs
   `qlty` and `jq`) and a pre-push hook that runs `make coverage`: Codecov
   needs every changed line covered, and `scripts/patch-coverage.py` checks
