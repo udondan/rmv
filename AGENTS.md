@@ -42,6 +42,18 @@ Cargo workspace:
   A change that belongs to one crate names it as scope, like
   `feat(hafas): add the trip endpoint`.
 
+## Schema and fixtures
+
+- `crates/hafas/schema/{production,latest}.json` are reduced extracts of the
+  public XSD and WADLs (2.39 and 2.52). `scripts/schema-update.sh` fetches
+  them again (no access key needed) through `scripts/schema-extract.py`, and
+  the weekly workflow `schema.yml` opens a PR when they change. The drift
+  test (`crates/hafas/tests/drift.rs`) checks the types, the fixtures and the
+  request parameters against them offline.
+- `scripts/fixture-trim.py` turns a raw response into a small fixture. Check
+  the result for the access key before it is committed; the raw response
+  itself stays local.
+
 ## Commands
 
 - `make lint`: `cargo fmt --check` and clippy with `-D warnings`, once
