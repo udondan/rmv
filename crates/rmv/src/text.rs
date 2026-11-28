@@ -333,6 +333,29 @@ mod tests {
     }
 
     #[test]
+    fn shows_stops_with_their_area() {
+        let result = FindStopResult {
+            query: "Hauptwache".to_owned(),
+            stops: vec![StopMatch {
+                id: "3000001".to_owned(),
+                name: "Hauptwache".to_owned(),
+                area: Some("Frankfurt\n(Main)".to_owned()),
+                dhid: None,
+                lat: 50.1,
+                lon: 8.7,
+                modes: Vec::new(),
+            }],
+            attribution: Attribution::default(),
+            warnings: Vec::new(),
+        };
+        let shown = text(|out| stops(&result, out));
+        assert!(
+            shown.starts_with("Hauptwache, Frankfurt (Main)\n  3000001\n"),
+            "{shown}"
+        );
+    }
+
+    #[test]
     fn shows_errors_with_candidates() {
         let mut body = ErrorBody {
             error: "boom\u{1b}".to_owned(),
@@ -482,9 +505,7 @@ mod tests {
         };
         let shown = text(|out| trip(&result, out));
         assert!(
-            shown.contains(
-                "1. 07:00 +2 → 07:10  10 min, 1 transfer  cancelled\n   ! Bauarbeiten"
-            ),
+            shown.contains("1. 07:00 +2 → 07:10  10 min, 1 transfer  cancelled\n   ! Bauarbeiten"),
             "{shown}"
         );
         assert!(shown.contains("2. 07:00 +2 → 07:10  10 min, 2 transfers"));

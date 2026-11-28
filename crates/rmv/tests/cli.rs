@@ -113,12 +113,9 @@ async fn sends_nothing_without_an_access_key() {
     let sim = Sim::start().await;
     let home = Home::new();
     let mut command = home.command();
-    command.env("RMV_BASE_URL", sim.base_url()).args([
-        "-o",
-        "json",
-        "departures",
-        HAUPTWACHE,
-    ]);
+    command
+        .env("RMV_BASE_URL", sim.base_url())
+        .args(["-o", "json", "departures", HAUPTWACHE]);
     let output = run(command).await;
     assert_eq!(stdout(&output), "");
     let error = error(&output);
@@ -255,7 +252,7 @@ async fn plans_and_rechecks_trips() {
     assert_eq!(request.param("rtMode"), Some("INFOS"));
     assert_eq!(request.param("searchForArrival"), None);
     let connections = result["connections"].as_array().unwrap();
-    assert!(!connections.is_empty());
+    assert_ne!(connections.len(), 0);
     // The same result as YAML.
     let mut yaml_args = vec!["-o", "yaml"];
     yaml_args.extend(args);
@@ -356,7 +353,10 @@ async fn warns_about_a_newer_api_version() {
     let result = home.json(&sim, &["stops", "Hauptwache"]).await;
     let warnings = result["warnings"].as_array().unwrap();
     assert_eq!(warnings.len(), 1, "{warnings:?}");
-    assert!(warnings[0].as_str().unwrap().contains("2.60"), "{warnings:?}");
+    assert!(
+        warnings[0].as_str().unwrap().contains("2.60"),
+        "{warnings:?}"
+    );
     let output = home
         .run(&sim, &["-o", "text", "journey", DEPARTURE_JOURNEY])
         .await;
@@ -502,7 +502,10 @@ async fn logs_the_requests_without_the_key() {
     let home = Home::new();
     let log = home.path().join("rmv.log");
     // Without RMV_NOW: the real clock.
-    let mut command = home.against(&sim.base_url(), &["-vv", "-o", "json", "stops", "Hauptwache"]);
+    let mut command = home.against(
+        &sim.base_url(),
+        &["-vv", "-o", "json", "stops", "Hauptwache"],
+    );
     command.env_remove("RMV_NOW").env("RMV_LOG_FILE", &log);
     let output = run(command).await;
     assert!(output.status.success(), "{}", stderr(&output));
@@ -529,10 +532,7 @@ fn rejects_an_invalid_log_filter() {
     let output = command.output().unwrap();
     let error = error(&output);
     assert!(
-        error["error"]
-            .as_str()
-            .unwrap()
-            .contains("invalid RMV_LOG"),
+        error["error"].as_str().unwrap().contains("invalid RMV_LOG"),
         "{error}"
     );
 }
