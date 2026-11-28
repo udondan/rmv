@@ -1,6 +1,6 @@
 [package]
 name = "hafas-sim"
-version = "0.0.0"
+version = "1.0.0"
 description = "Fake HAFAS ReST server built from trimmed RMV responses, for tests"
 keywords = ["hafas", "rmv", "testing", "mock"]
 categories = ["development-tools::testing"]

@@ -1,6 +1,6 @@
 [package]
 name = "rmv-core"
-version = "0.0.0"
+version = "1.0.0"
 description = "Configuration, retries, stop resolution and connection status for the RMV API"
 keywords = ["rmv", "transit", "public-transport", "realtime"]
 categories = ["api-bindings"]

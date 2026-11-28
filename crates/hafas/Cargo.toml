@@ -1,6 +1,6 @@
 [package]
 name = "hafas"
-version = "0.0.0"
+version = "1.0.0"
 description = "Client for the HAFAS ReST public transport API"
 keywords = ["hafas", "transit", "public-transport", "realtime", "api"]
 categories = ["api-bindings", "web-programming::http-client"]

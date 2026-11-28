@@ -14,9 +14,9 @@ authors = ["Daniel Schroeder"]
 # binary declares its own dependencies with exact versions. Cargo.lock pins
 # every build.
 [workspace.dependencies]
-hafas = { path = "crates/hafas", version = "0.0.0" }
-hafas-sim = { path = "crates/hafas-sim", version = "0.0.0" }
-rmv-core = { path = "crates/rmv-core", version = "0.0.0" }
+hafas = { path = "crates/hafas", version = "1.0.0" }
+hafas-sim = { path = "crates/hafas-sim", version = "1.0.0" }
+rmv-core = { path = "crates/rmv-core", version = "1.0.0" }
 
 [workspace.lints.rust]
 unsafe_code = "forbid"
