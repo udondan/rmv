@@ -416,8 +416,10 @@ jobs:
         include:
           - api: production
             base_url: https://www.rmv.de/hapi/
+            outage: 70
           - api: latest
             base_url: https://www.rmv.de/hapi/latest/
+            outage: forever
     steps:
       - name: Check turn
         if: needs.boarding-gate.result == 'failure' || needs.boarding-gate.result == 'cancelled'
@@ -447,8 +449,25 @@ jobs:
       - name: Check the connection
         run: scripts/net-check.sh
 
+      # TEST ONLY, never merged: drops all packets to www.rmv.de, like the
+      # observed hangs, and lifts the block after OUTAGE seconds.
+      - name: Simulate an outage
+        env:
+          OUTAGE: ${{ matrix.outage }}
+        run: |
+          ip=$(getent ahostsv4 www.rmv.de | awk 'NR == 1 { print $1 }')
+          sudo iptables -I OUTPUT -d "$ip" -j DROP
+          echo "dropping packets to $ip at $(date -u +%T), for $OUTAGE seconds"
+          if [[ $OUTAGE != forever ]]; then
+            nohup bash -c "sleep $OUTAGE; sudo iptables -D OUTPUT -d $ip -j DROP; echo lifted at \$(date -u +%T) >\"$RUNNER_TEMP/lifted\"" >/dev/null 2>&1 &
+          fi
+
       - name: Wait for www.rmv.de
-        run: scripts/net-wait.sh
+        run: |
+          echo "start $(date -u +%T)"
+          scripts/net-wait.sh
+          echo "done $(date -u +%T)"
+          cat "$RUNNER_TEMP/lifted" 2>/dev/null || true
 
       - name: Smoke test
         env:
