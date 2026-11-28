@@ -361,6 +361,7 @@ fn every_parameter_exists_in_the_schema() {
             max_no: Some(5),
             kind: Some("S".to_owned()),
             products: Some(8),
+            near: Some((50.1, 8.6)),
             ..LocationName::new("Hauptwache")
         },
     );
