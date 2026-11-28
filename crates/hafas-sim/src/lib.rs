@@ -245,7 +245,12 @@ pub enum Injection {
     Malformed,
 }
 
-/// A request the sim received.
+/// What a recorded request holds instead of a key that is not
+/// [`ACCESS_ID`].
+pub const REDACTED: &str = "[redacted]";
+
+/// A request the sim received. A key other than [`ACCESS_ID`] is recorded
+/// as [`REDACTED`].
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Recorded {
     pub path: String,
@@ -368,6 +373,16 @@ async fn handle(State(shared): State<Shared>, request: Request) -> Response {
         path: uri.path().to_owned(),
         query: form_urlencoded::parse(uri.query().unwrap_or_default().as_bytes())
             .into_owned()
+            .map(|(name, value)| {
+                // Any key but the one of the sim may be a real one: it must
+                // not end up in a recording, which tests print.
+                let value = if name == "accessId" && !value.is_empty() && value != ACCESS_ID {
+                    REDACTED.to_owned()
+                } else {
+                    value
+                };
+                (name, value)
+            })
             .collect(),
         user_agent: request
             .headers()
@@ -541,9 +556,11 @@ fn text(status: StatusCode, body: &'static str) -> Response {
 /// Applies an injection that changes the data.
 fn modify(body: &mut Value, injection: &Injection) {
     match injection {
-        Injection::Cancel { journey } => for_journey(body, journey, &mut cancel),
+        Injection::Cancel { journey } => {
+            for_journey(body, journey, &mut |item| cancel(item, journey));
+        }
         Injection::Delay { journey, minutes } => {
-            for_journey(body, journey, &mut |item| delay(item, *minutes));
+            for_journey(body, journey, &mut |item| delay(item, journey, *minutes));
         }
         Injection::NoRealtime => no_realtime(body),
         Injection::ServerVersion(server) => body["serverVersion"] = server.as_str().into(),
@@ -577,18 +594,33 @@ fn for_journey(value: &mut Value, journey: &str, f: &mut impl FnMut(&mut Value))
     }
 }
 
-/// Calls `f` with every object below `value`, `value` included.
-fn for_each_object(value: &mut Value, f: &mut impl FnMut(&mut serde_json::Map<String, Value>)) {
+/// Calls `f` with every object below `value`, `value` included. With a
+/// `journey`, objects of another journey (with another `JourneyDetailRef`,
+/// like the alternatives of `Freq`) are left out, with all below them.
+fn for_each_object(
+    value: &mut Value,
+    journey: Option<&str>,
+    f: &mut impl FnMut(&mut serde_json::Map<String, Value>),
+) {
     match value {
         Value::Object(map) => {
+            let other = map
+                .get("JourneyDetailRef")
+                .and_then(|reference| reference.get("ref"))
+                .and_then(Value::as_str)
+                .zip(journey)
+                .is_some_and(|(reference, journey)| reference != journey);
+            if other {
+                return;
+            }
             f(map);
             for child in map.values_mut() {
-                for_each_object(child, f);
+                for_each_object(child, journey, f);
             }
         }
         Value::Array(items) => {
             for item in items {
-                for_each_object(item, f);
+                for_each_object(item, journey, f);
             }
         }
         _ => {}
@@ -611,9 +643,9 @@ fn is_realtime(key: &str) -> bool {
     realtime || key.ends_with("rognosisType") || key == "planRtTs"
 }
 
-fn cancel(item: &mut Value) {
+fn cancel(item: &mut Value, journey: &str) {
     item["cancelled"] = Value::Bool(true);
-    for_each_object(item, &mut |map| {
+    for_each_object(item, Some(journey), &mut |map| {
         map.retain(|key, _| !is_realtime(key));
         if map.contains_key("depTime") {
             map.insert("cancelledDeparture".to_owned(), Value::Bool(true));
@@ -624,8 +656,8 @@ fn cancel(item: &mut Value) {
     });
 }
 
-fn delay(item: &mut Value, minutes: i64) {
-    for_each_object(item, &mut |map| {
+fn delay(item: &mut Value, journey: &str, minutes: i64) {
+    for_each_object(item, Some(journey), &mut |map| {
         for (time, date, rt_time, rt_date) in TIMES {
             let (Some(Value::String(t)), Some(Value::String(d))) = (map.get(time), map.get(date))
             else {
@@ -641,5 +673,7 @@ fn delay(item: &mut Value, minutes: i64) {
 }
 
 fn no_realtime(body: &mut Value) {
-    for_each_object(body, &mut |map| map.retain(|key, _| !is_realtime(key)));
+    for_each_object(body, None, &mut |map| {
+        map.retain(|key, _| !is_realtime(key));
+    });
 }

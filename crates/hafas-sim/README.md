@@ -31,7 +31,9 @@ sim.inject(Injection::Fail(Failure::status(503).retry_after(1).times(1)));
   `Retry-After`, for one service, a number of times), `Slow` and
   `Malformed`.
 - `Sim::requests` lists every request, with its path, query and
-  `User-Agent`.
+  `User-Agent`. A key other than `ACCESS_ID` is recorded as `REDACTED`.
+- `Cancel` and `Delay` change only the journey asked for, not the
+  alternatives listed in its `Freq`.
 
 ## Fixtures
 

@@ -7,8 +7,8 @@ use hafas::{
     Recon, TripSearch,
 };
 use hafas_sim::{
-    ACCESS_ID, CANCELLED_JOURNEY, DEPARTURE_JOURNEY, Endpoint, Failure, Injection, Sim, Version,
-    fixture,
+    ACCESS_ID, CANCELLED_JOURNEY, DEPARTURE_JOURNEY, Endpoint, Failure, Injection, REDACTED, Sim,
+    Version, fixture,
 };
 use tokio::io::{AsyncReadExt, AsyncWriteExt};
 
@@ -117,6 +117,15 @@ async fn answers_a_wrong_key_in_json_or_xml() {
     assert_eq!(status, 401);
     assert!(kind.starts_with("application/xml"), "{kind}");
     assert!(body.contains("API_AUTH"), "{body}");
+    // A wrong key may be a real one: the recording does not keep it.
+    let requests = sim.requests();
+    assert!(
+        requests
+            .iter()
+            .all(|request| request.param("accessId") == Some(REDACTED)),
+        "{requests:?}"
+    );
+    assert!(!format!("{sim:?}{requests:?}").contains("wrong-key"));
 }
 
 #[tokio::test]
@@ -256,6 +265,46 @@ async fn delays_a_journey() {
     assert_eq!(first.rt_date.as_deref(), Some(first.date.as_str()));
 }
 
+/// The trip fixture of 2.39, the `ref` of its first leg and the
+/// alternatives of that leg in `Freq`.
+fn first_leg() -> (String, serde_json::Value) {
+    let body = fixture(Version::V2_39, "trip.json").unwrap();
+    let value: serde_json::Value = serde_json::from_str(body).unwrap();
+    let leg = &value["Trip"][0]["LegList"]["Leg"][0];
+    let reference = leg["JourneyDetailRef"]["ref"].as_str().unwrap().to_owned();
+    (reference, leg["Freq"]["journey"].clone())
+}
+
+async fn trip(sim: &Sim) -> serde_json::Value {
+    let path = format!("/hapi/trip?accessId={ACCESS_ID}&format=json");
+    let (status, _, body) = get(sim, &path).await;
+    assert_eq!(status, 200, "{body}");
+    serde_json::from_str(&body).unwrap()
+}
+
+#[tokio::test]
+async fn changes_only_the_journey_asked_for() {
+    let (reference, alternatives) = first_leg();
+    assert!(alternatives.as_array().is_some_and(|a| !a.is_empty()));
+    let sim = Sim::start().await;
+    sim.inject(Injection::Delay {
+        journey: reference.clone(),
+        minutes: 5,
+    });
+    let delayed = trip(&sim).await;
+    let leg = &delayed["Trip"][0]["LegList"]["Leg"][0];
+    assert!(leg["Origin"]["rtTime"].is_string(), "{}", leg["Origin"]);
+    assert_eq!(leg["Freq"]["journey"], alternatives);
+
+    sim.clear();
+    sim.inject(Injection::Cancel { journey: reference });
+    let cancelled = trip(&sim).await;
+    let leg = &cancelled["Trip"][0]["LegList"]["Leg"][0];
+    assert_eq!(leg["cancelled"], true);
+    assert!(leg["Origin"].get("rtTime").is_none(), "{}", leg["Origin"]);
+    assert_eq!(leg["Freq"]["journey"], alternatives);
+}
+
 #[tokio::test]
 async fn delays_over_midnight() {
     let sim = Sim::start().await;
@@ -363,19 +412,23 @@ fn runs_as_a_program_until_stdin_ends() {
     use std::io::{BufRead, BufReader};
     use std::process::{Command, Stdio};
 
-    let mut child = Command::new(env!("CARGO_BIN_EXE_hafas-sim"))
-        .stdin(Stdio::piped())
-        .stdout(Stdio::piped())
-        .spawn()
-        .unwrap();
-    let mut lines = BufReader::new(child.stdout.take().unwrap()).lines();
-    let first = lines.next().unwrap().unwrap();
-    assert!(first.starts_with("2.39: http://127.0.0.1:"), "{first}");
-    assert!(first.ends_with("/hapi/"), "{first}");
-    let second = lines.next().unwrap().unwrap();
-    assert!(second.ends_with("/hapi/latest/"), "{second}");
-    drop(child.stdin.take());
-    assert!(child.wait().unwrap().success());
+    // Without a port and with 0, both a free one.
+    for args in [&[][..], &["0"][..]] {
+        let mut child = Command::new(env!("CARGO_BIN_EXE_hafas-sim"))
+            .args(args)
+            .stdin(Stdio::piped())
+            .stdout(Stdio::piped())
+            .spawn()
+            .unwrap();
+        let mut lines = BufReader::new(child.stdout.take().unwrap()).lines();
+        let first = lines.next().unwrap().unwrap();
+        assert!(first.starts_with("2.39: http://127.0.0.1:"), "{first}");
+        assert!(first.ends_with("/hapi/"), "{first}");
+        let second = lines.next().unwrap().unwrap();
+        assert!(second.ends_with("/hapi/latest/"), "{second}");
+        drop(child.stdin.take());
+        assert!(child.wait().unwrap().success());
+    }
 
     let output = Command::new(env!("CARGO_BIN_EXE_hafas-sim"))
         .arg("port")
