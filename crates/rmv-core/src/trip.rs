@@ -105,11 +105,15 @@ impl Rmv {
             && list.trips.len() < count as usize
             && let Some(earlier) = list.scr_b.clone()
         {
+            // Only as many as are missing, so the result stays within `count`.
+            let missing = count as usize - list.trips.len();
             let request = TripSearch {
                 context: Some(earlier),
+                num_f: u32::try_from(missing).ok(),
                 ..request
             };
-            fill_up(&mut list, self.call_or_none(&request).await, &mut warnings);
+            let more = self.call_or_none(&request).await;
+            fill_up(&mut list, more, missing, &mut warnings);
         }
         Ok(self.trip_result(list, from.location, to.location, warnings))
     }
@@ -199,17 +203,28 @@ fn dedupe(trips: &mut Vec<hafas::Trip>) {
     });
 }
 
-/// Adds the earlier page to `list`. Without it, the result is only shorter,
+/// Adds the last `missing` connections of the earlier page to `list`: the
+/// ones closest to the arrival. Without them, the result is only shorter,
 /// so an error is a warning.
 fn fill_up(
     list: &mut TripList,
     earlier: Result<Option<TripList>, Error>,
+    missing: usize,
     warnings: &mut Vec<String>,
 ) {
     match earlier {
         Ok(more) => {
-            let more = more.unwrap_or_default();
-            list.trips.extend(more.trips);
+            let mut more = more.unwrap_or_default();
+            dedupe(&mut more.trips);
+            more.trips.retain(|trip| {
+                trip.ctx_recon.is_none()
+                    || !list
+                        .trips
+                        .iter()
+                        .any(|known| known.ctx_recon == trip.ctx_recon)
+            });
+            let skip = more.trips.len().saturating_sub(missing);
+            list.trips.extend(more.trips.into_iter().skip(skip));
             list.scr_b = more.scr_b;
         }
         Err(error) => warnings.push(format!("no earlier connections: {error}")),
@@ -244,6 +259,7 @@ mod tests {
             Err(Error::Unavailable {
                 message: "down".to_owned(),
             }),
+            1,
             &mut warnings,
         );
         assert_eq!(list.scr_b.as_deref(), Some("before"));
@@ -252,7 +268,28 @@ mod tests {
             warnings[0].starts_with("no earlier connections: "),
             "{warnings:?}"
         );
-        fill_up(&mut list, Ok(None), &mut warnings);
+        fill_up(&mut list, Ok(None), 1, &mut warnings);
         assert_eq!(list.scr_b, None);
+    }
+
+    #[test]
+    fn the_earlier_page_only_fills_up() {
+        let trip = |ctx: &str| hafas::Trip {
+            ctx_recon: Some(ctx.to_owned()),
+            ..hafas::Trip::default()
+        };
+        let mut list = TripList {
+            trips: vec![trip("c")],
+            ..TripList::default()
+        };
+        let earlier = TripList {
+            trips: vec![trip("x"), trip("a"), trip("b"), trip("c")],
+            ..TripList::default()
+        };
+        let mut warnings = Vec::new();
+        fill_up(&mut list, Ok(Some(earlier)), 2, &mut warnings);
+        let left: Vec<Option<&str>> = list.trips.iter().map(|t| t.ctx_recon.as_deref()).collect();
+        assert_eq!(left, [Some("c"), Some("a"), Some("b")]);
+        assert_eq!(warnings, Vec::<String>::new());
     }
 }

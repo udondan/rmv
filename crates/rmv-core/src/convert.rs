@@ -1,6 +1,6 @@
 //! From the answers of the API to the output.
 
-use jiff::Timestamp;
+use jiff::{SignedDuration, Timestamp};
 
 use crate::alert::alerts;
 use crate::model::{
@@ -224,19 +224,32 @@ impl Connection {
         let first_ride = parts.iter().find(|part| part.transit);
         let last_ride = parts.iter().rev().find(|part| part.transit);
         let ends = |place: Option<&hafas::OriginDest>| place.map(place_times).unwrap_or_default();
+        // A walk at either end moves with the delay of the ride next to it.
         let (start, end) = match (parts.first(), parts.last()) {
-            (Some(first), Some(last)) => (
-                Times {
-                    scheduled: first.scheduled_start,
-                    actual: first.start,
-                    realtime: false,
-                },
-                Times {
-                    scheduled: last.scheduled_end,
-                    actual: last.end,
-                    realtime: false,
-                },
-            ),
+            (Some(first), Some(last)) => {
+                let before = first_ride
+                    .filter(|_| !first.transit)
+                    .map_or(SignedDuration::ZERO, |ride| {
+                        ride.start.duration_since(ride.scheduled_start)
+                    });
+                let after = last_ride
+                    .filter(|_| !last.transit)
+                    .map_or(SignedDuration::ZERO, |ride| {
+                        ride.end.duration_since(ride.scheduled_end)
+                    });
+                (
+                    Times {
+                        scheduled: first.scheduled_start,
+                        actual: first.start.saturating_add(before).unwrap_or(first.start),
+                        realtime: false,
+                    },
+                    Times {
+                        scheduled: last.scheduled_end,
+                        actual: last.end.saturating_add(after).unwrap_or(last.end),
+                        realtime: false,
+                    },
+                )
+            }
             _ => (ends(trip.origin.as_ref()), ends(trip.destination.as_ref())),
         };
         let rides = parts.iter().filter(|part| part.transit).count();
@@ -253,6 +266,7 @@ impl Connection {
             ),
             max_delay_minutes: evaluation.max_delay_minutes,
             legs,
+            alerts: alerts([&trip.messages]),
             recheck_token: non_empty(trip.ctx_recon.as_deref()),
         }
     }
@@ -477,6 +491,39 @@ mod tests {
         assert_eq!(departure(&hafas::Trip::default()), Timestamp::default());
         let empty = Connection::new(&hafas::Trip::default(), Timestamp::default(), 2);
         assert_eq!(empty.duration_minutes, 0);
+    }
+
+    #[test]
+    fn walks_at_the_ends_move_with_the_ride() {
+        let walk = |from: &str, to: &str| hafas::Leg {
+            kind: "WALK".into(),
+            ..ride(from, to)
+        };
+        let late = hafas::Leg {
+            origin: place("08:00:00", Some("08:04:00")),
+            destination: place("08:10:00", Some("08:13:00")),
+            ..ride("08:00:00", "08:10:00")
+        };
+        let trip = hafas::Trip {
+            legs: vec![
+                walk("07:55:00", "08:00:00"),
+                late,
+                walk("08:10:00", "08:15:00"),
+            ],
+            messages: vec![hafas::Message {
+                id: "1".into(),
+                act: true,
+                head: Some("Bauarbeiten".into()),
+                ..hafas::Message::default()
+            }],
+            ..hafas::Trip::default()
+        };
+        let connection = Connection::new(&trip, Timestamp::default(), 2);
+        assert_eq!(connection.departure.delay_minutes, Some(4));
+        assert_eq!(connection.arrival.delay_minutes, Some(3));
+        assert_eq!(connection.duration_minutes, 19);
+        assert_eq!(connection.alerts.len(), 1);
+        assert_eq!(connection.alerts[0].header, "Bauarbeiten");
     }
 
     #[test]

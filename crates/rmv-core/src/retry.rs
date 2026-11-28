@@ -94,7 +94,8 @@ where
         }
         repetition += 1;
         let wait = wait(policy, repetition, &error);
-        if Instant::now() + wait >= deadline {
+        // Compared as durations: a huge `Retry-After` must not overflow.
+        if wait >= deadline.saturating_duration_since(Instant::now()) {
             return Err(Failure::Hafas(error));
         }
         let wait_ms = u64::try_from(wait.as_millis()).unwrap_or(u64::MAX);
@@ -192,6 +193,14 @@ mod tests {
     #[tokio::test]
     async fn a_wait_beyond_the_time_is_not_taken() {
         let wait = Some(Duration::from_secs(60));
+        let (result, count) = attempts(&policy(2), vec![status(503, wait)]).await;
+        assert!(result.is_err());
+        assert_eq!(count, 1);
+    }
+
+    #[tokio::test]
+    async fn a_huge_retry_after_does_not_overflow() {
+        let wait = Some(Duration::from_secs(u64::MAX));
         let (result, count) = attempts(&policy(2), vec![status(503, wait)]).await;
         assert!(result.is_err());
         assert_eq!(count, 1);

@@ -159,6 +159,9 @@ pub struct Connection {
     #[serde(skip_serializing_if = "Option::is_none")]
     pub max_delay_minutes: Option<i64>,
     pub legs: Vec<Leg>,
+    /// Messages about the whole connection, not about one of its legs.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub alerts: Vec<Alert>,
     /// For `rmv recheck`: the same connection with current data.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub recheck_token: Option<String>,
