@@ -1,0 +1,73 @@
+---
+name: Live
+
+# A smoke test against the real RMV API, production and latest/: six requests
+# each (scripts/live-smoke.sh). It shows when the API changes under rmv, also
+# for updates of dependencies. It does not block merges: it is no required
+# check, and the API can be down without a fault of rmv.
+#
+# The access key is the secret RMV_ACCESS_ID of the environment rmv-live. Only
+# the smoke step gets it, never the build. Pull requests from forks get no
+# secrets and are skipped. The runner may only reach the RMV API and what the
+# checkout and the build need. The log only shows the checks and counts, no
+# data of the API, and the script fails if an output holds the key.
+
+on:
+  pull_request:
+    branches:
+      - main
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: live-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  smoke:
+    name: Smoke (${{ matrix.api }})
+    if: github.repository == 'udondan/rmv' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment: rmv-live
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - api: production
+            base_url: https://www.rmv.de/hapi/
+          - api: latest
+            base_url: https://www.rmv.de/hapi/latest/
+    steps:
+      - name: Harden the runner
+        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
+        with:
+          egress-policy: block
+          allowed-endpoints: >
+            github.com:443
+            index.crates.io:443
+            static.crates.io:443
+            www.rmv.de:443
+
+      - name: Checkout code
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Build
+        run: cargo build --locked -p rmv
+
+      - name: Smoke test
+        env:
+          RMV_ACCESS_ID: ${{ secrets.RMV_ACCESS_ID }}
+          BASE_URL: ${{ matrix.base_url }}
+        run: scripts/live-smoke.sh target/debug/rmv "$BASE_URL"
