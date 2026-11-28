@@ -1,0 +1,12 @@
+# Server definition for the Docker MCP Toolkit.
+# Add it to a profile with `mise run docker-register` (see README, section Docker).
+name: rmv
+type: server
+image: udondan/rmv:latest
+title: RMV public transport
+description: Finds stops, departures and connections in the Rhein-Main-Verkehrsverbund (RMV), and reports for each connection whether it is cancelled, delayed or has a missed transfer. Read-only.
+secrets:
+  - name: rmv.access_id
+    env: RMV_ACCESS_ID
+    example: your-rmv-access-key
+    description: Your access key for the RMV OpenData API (https://www.rmv.de/s/de/rmv-open-data)

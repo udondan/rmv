@@ -1,8 +1,9 @@
 ---
 name: Test
 
-# All tests run against recorded fixtures and the simulator. Nothing in CI talks
-# to the real RMV API, and CI has no access key.
+# All tests run against recorded fixtures and the simulator. Nothing in this
+# workflow talks to the real RMV API or has the access key; only the live smoke
+# test in live.yml does.
 #
 # The boarding-gate job queues the runs of pull requests and main, pull requests
 # first, and rebases branches that are behind main. A workflow-wide concurrency
@@ -61,6 +62,7 @@ jobs:
     outputs:
       code: ${{ steps.filter.outputs.code }}
       actions: ${{ steps.filter.outputs.actions }}
+      docker: ${{ steps.filter.outputs.docker }}
       tools: ${{ steps.filter.outputs.tools }}
     steps:
       - name: Check turn
@@ -81,6 +83,15 @@ jobs:
             actions:
               - .github/**
               - mise.toml
+            docker:
+              - crates/**
+              - Cargo.toml
+              - Cargo.lock
+              - Dockerfile
+              - .dockerignore
+              - docker-mcp.yml
+              - mise.toml
+              - .github/workflows/test.yml
             tools:
               - crates/rmv/tests/data/mcp-tools.json
               - mise.toml
@@ -287,6 +298,80 @@ jobs:
           cat tdqs.md
           exit "$status"
 
+  # Builds the image and runs it the way the Docker MCP Toolkit does, through
+  # a profile and the gateway. Needs no network and no access key: listing the
+  # tools sends no request.
+  docker:
+    name: Docker
+    needs: [boarding-gate, changes]
+    # Skipped if nothing changed that goes into the image.
+    if: ${{ !cancelled() && (needs.changes.result == 'skipped' || (needs.changes.result == 'success' && needs.changes.outputs.docker == 'true')) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    steps:
+      - name: Check turn
+        if: needs.boarding-gate.result == 'failure' || needs.boarding-gate.result == 'cancelled'
+        run: exit 1
+
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: jdx/mise-action@924e7c586e33d7d4bae9c14e26c5d22e2beb6e78 # v5.3.0
+        with:
+          install_args: github:docker/mcp-gateway
+
+      - name: Install docker mcp plugin
+        run: |
+          mkdir -p ~/.docker/cli-plugins
+          ln -s "$(mise which docker-mcp)" ~/.docker/cli-plugins/docker-mcp
+          docker mcp version
+
+      # The image of a release is built from its binaries in publish.yml. This
+      # job only checks that the image starts and lists its tools, so an
+      # unoptimized musl build on the runner is enough. Built here and not in
+      # the Docker build, the dependencies come from the cache. ring needs
+      # musl-gcc.
+      - name: Install the toolchain
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y --no-install-recommends musl-tools
+          rustup update stable
+          rustup default stable
+          rustup target add x86_64-unknown-linux-musl
+
+      - name: Rust dependency cache
+        uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          key: docker-musl
+          # Only main writes the cache, as in the build job.
+          save-if: ${{ github.ref == 'refs/heads/main' }}
+
+      - name: Build the binary
+        run: |
+          cargo build --locked -p rmv --target x86_64-unknown-linux-musl
+          mkdir -p dist/amd64
+          cp target/x86_64-unknown-linux-musl/debug/rmv dist/amd64/rmv
+
+      - name: Build the image
+        run: docker build --build-arg BINARY=prebuilt -t udondan/rmv .
+
+      - name: Run the CLI in the image
+        run: |
+          docker run --rm udondan/rmv --version
+          docker run --rm udondan/rmv --help
+
+      - run: mise run docker-register ci
+
+      # The gateway only verifies signatures of images under mcp/, and finds
+      # the locally built image without pulling it.
+      - name: List tools through the gateway
+        run: |
+          docker mcp gateway run --profile ci --dry-run --verbose 2>&1 | tee gateway.log
+          grep -E "rmv: \(5 tools\)" gateway.log
+
   # The only required status check. Every job must have run and succeeded: a
   # skipped job must never let a PR become mergeable, least of all through
   # automerge. Only these may be skipped:
@@ -294,7 +379,7 @@ jobs:
   #   anyway, or when build was skipped for lack of changes;
   # - boarding-gate: for pull requests from forks;
   # - changes: outside of pull requests;
-  # - build, actions and tdqs: when changes found nothing they use.
+  # - build, actions, docker and tdqs: when changes found nothing they use.
   required:
     if: always()
     runs-on: ubuntu-latest
@@ -305,6 +390,7 @@ jobs:
       - build
       - changes
       - coverage
+      - docker
       - qlty
       - tdqs
     steps:
@@ -322,6 +408,7 @@ jobs:
                 or (.key == "changes" and ($pr | not))
                 or (.key == "build" and $pr and $changed.code == "false")
                 or (.key == "actions" and $pr and $changed.actions == "false")
+                or (.key == "docker" and $pr and $changed.docker == "false")
                 or (.key == "tdqs" and $pr and $changed.tools == "false");
               to_entries[]
               | select(.value.result != "success" and (.value.result != "skipped" or (may_skip | not)))
