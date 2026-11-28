@@ -1,0 +1,34 @@
+[workspace]
+resolver = "3"
+members = ["crates/*"]
+
+[workspace.package]
+edition = "2024"
+rust-version = "1.89"
+license = "Apache-2.0"
+repository = "https://github.com/udondan/rmv"
+authors = ["Daniel Schroeder"]
+
+# Library crates (hafas, hafas-sim, rmv-core) use regular version
+# requirements, so their users don't run into version conflicts. The rmv
+# binary declares its own dependencies with exact versions. Cargo.lock pins
+# every build.
+[workspace.dependencies]
+hafas = { path = "crates/hafas", version = "0.0.0" }
+hafas-sim = { path = "crates/hafas-sim" }
+rmv-core = { path = "crates/rmv-core", version = "0.0.0" }
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+missing_debug_implementations = "warn"
+
+[workspace.lints.clippy]
+pedantic = { level = "warn", priority = -1 }
+module_name_repetitions = "allow"
+missing_errors_doc = "allow"
+must_use_candidate = "allow"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = true
