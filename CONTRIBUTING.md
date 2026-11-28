@@ -37,8 +37,9 @@ merged with their title, which therefore must be a conventional commit too.
 ## Releases
 
 Release Please keeps a release pull request open with the next version of
-every crate, from the commits since the last release; the first release is
-1.0.0. Merging it creates the tags and draft releases. The tags start the
+every crate, from the commits since the last release. The first release is
+1.0.0, set by `release-as` in `release-please-config.json`, which must be
+removed once 1.0.0 is out. Merging it creates the tags and draft releases. The tags start the
 Publish workflow:
 
 - every tag: the crates that are not on crates.io yet (Trusted Publishing,
