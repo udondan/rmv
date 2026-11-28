@@ -1,0 +1,376 @@
+{
+ "Stops": {
+  "Stop": [
+   {
+    "Notes": {
+     "Note": [
+      {
+       "key": "WS",
+       "type": "A"
+      },
+      {
+       "key": "V0",
+       "type": "A"
+      },
+      {
+       "value": "Sehr hohe Belegung",
+       "key": "text.occup.loc.max.13",
+       "type": "A",
+       "txtN": "Sehr hohe Belegung"
+      }
+     ]
+    },
+    "altId": [
+     "de:06412:1937"
+    ],
+    "Occupancy": [
+     {
+      "name": "SECOND",
+      "raw": 13
+     }
+    ],
+    "name": "Frankfurt (Main) Neu-Isenburg Stadtgrenze",
+    "id": "A=1@O=Frankfurt (Main) Neu-Isenburg Stadtgrenze@X=8694942@Y=50060019@U=80@L=3001937@",
+    "extId": "3001937",
+    "routeIdx": 0,
+    "lon": 8.694942,
+    "lat": 50.060019,
+    "depTime": "09:10:00",
+    "depDate": "2026-11-28",
+    "cancelled": true,
+    "cancelledDeparture": true,
+    "rtBoarding": false,
+    "depDir": "Frankfurt (Main) Rebstockbad",
+    "rtCnclDataSourceType": "VDV"
+   },
+   {
+    "Notes": {
+     "Note": [
+      {
+       "key": "WS",
+       "type": "A"
+      },
+      {
+       "key": "V0",
+       "type": "A"
+      },
+      {
+       "value": "Geringe Belegung",
+       "key": "text.occup.loc.max.11",
+       "type": "A",
+       "txtN": "Geringe Belegung"
+      }
+     ]
+    },
+    "altId": [
+     "de:06412:1707"
+    ],
+    "Occupancy": [
+     {
+      "name": "SECOND",
+      "raw": 11
+     }
+    ],
+    "name": "Frankfurt (Main) Oberschweinstiege",
+    "id": "A=1@O=Frankfurt (Main) Oberschweinstiege@X=8678465@Y=50070527@U=80@L=3001707@",
+    "extId": "3001707",
+    "routeIdx": 1,
+    "lon": 8.678465,
+    "lat": 50.070527,
+    "depTime": "09:12:00",
+    "depDate": "2026-11-28",
+    "arrTime": "09:12:00",
+    "arrDate": "2026-11-28",
+    "cancelled": true,
+    "cancelledDeparture": true,
+    "cancelledArrival": true,
+    "rtAlighting": false,
+    "rtBoarding": false,
+    "rtCnclDataSourceType": "VDV"
+   },
+   {
+    "Notes": {
+     "Note": [
+      {
+       "key": "WS",
+       "type": "A"
+      },
+      {
+       "key": "V0",
+       "type": "A"
+      },
+      {
+       "value": "Geringe Belegung",
+       "key": "text.occup.loc.max.11",
+       "type": "A",
+       "txtN": "Geringe Belegung"
+      }
+     ]
+    },
+    "altId": [
+     "de:06412:2799"
+    ],
+    "Occupancy": [
+     {
+      "name": "SECOND",
+      "raw": 11
+     }
+    ],
+    "name": "Frankfurt (Main) Louisa Bahnhof",
+    "id": "A=1@O=Frankfurt (Main) Louisa Bahnhof@X=8670923@Y=50083885@U=80@L=3002799@",
+    "extId": "3002799",
+    "routeIdx": 2,
+    "lon": 8.670923,
+    "lat": 50.083885,
+    "depTime": "09:15:00",
+    "depDate": "2026-11-28",
+    "arrTime": "09:15:00",
+    "arrDate": "2026-11-28",
+    "cancelled": true,
+    "cancelledDeparture": true,
+    "cancelledArrival": true,
+    "rtAlighting": false,
+    "rtBoarding": false,
+    "rtCnclDataSourceType": "VDV"
+   },
+   {
+    "Notes": {
+     "Note": [
+      {
+       "key": "WS",
+       "type": "A"
+      },
+      {
+       "key": "V0",
+       "type": "A"
+      },
+      {
+       "value": "Hohe Belegung",
+       "key": "text.occup.loc.max.12",
+       "type": "A",
+       "txtN": "Hohe Belegung"
+      }
+     ]
+    },
+    "altId": [
+     "de:06412:920"
+    ],
+    "Occupancy": [
+     {
+      "name": "SECOND",
+      "raw": 12
+     }
+    ],
+    "name": "Frankfurt (Main) Stresemannallee/Mörfelder Landstr",
+    "id": "A=1@O=Frankfurt (Main) Stresemannallee/Mörfelder Landstr@X=8671507@Y=50089441@U=80@L=3000920@",
+    "extId": "3000920",
+    "routeIdx": 3,
+    "lon": 8.671507,
+    "lat": 50.089441,
+    "depTime": "09:16:00",
+    "depDate": "2026-11-28",
+    "arrTime": "09:16:00",
+    "arrDate": "2026-11-28",
+    "cancelled": true,
+    "cancelledDeparture": true,
+    "cancelledArrival": true,
+    "rtAlighting": false,
+    "rtBoarding": false,
+    "rtCnclDataSourceType": "VDV"
+   },
+   {
+    "Notes": {
+     "Note": [
+      {
+       "key": "WS",
+       "type": "A"
+      },
+      {
+       "key": "IS",
+       "type": "A"
+      },
+      {
+       "value": "Halt entfällt",
+       "key": "text.realtime.stop.cancelled",
+       "type": "R",
+       "txtN": "Halt entfällt"
+      }
+     ]
+    },
+    "altId": [
+     "de:06412:1979"
+    ],
+    "name": "Frankfurt (Main) Rebstockbad",
+    "id": "A=1@O=Frankfurt (Main) Rebstockbad@X=8619415@Y=50113792@U=80@L=3001979@",
+    "extId": "3001979",
+    "routeIdx": 17,
+    "lon": 8.619415,
+    "lat": 50.113792,
+    "arrTime": "09:39:00",
+    "arrDate": "2026-11-28",
+    "cancelled": true,
+    "cancelledArrival": true,
+    "rtAlighting": false,
+    "rtCnclDataSourceType": "VDV"
+   }
+  ]
+ },
+ "Names": {
+  "Name": [
+   {
+    "Product": {
+     "icon": {
+      "foregroundColor": {
+       "r": 255,
+       "g": 255,
+       "b": 255,
+       "hex": "#FFFFFF"
+      },
+      "backgroundColor": {
+       "r": 224,
+       "g": 116,
+       "b": 0,
+       "hex": "#E07400"
+      },
+      "res": "prod_tram"
+     },
+     "operatorInfo": {
+      "name": "Stadtwerke Verkehrsgesellschaft Frankfurt",
+      "nameS": "VGF",
+      "nameN": "VGF",
+      "nameL": "Stadtwerke Verkehrsgesellschaft Frankfurt",
+      "id": "112"
+     },
+     "name": "Tram 17",
+     "internalName": "Tram 17 ",
+     "displayNumber": "17",
+     "num": "3864",
+     "line": "17",
+     "lineId": "de:rmv:00000820:",
+     "catOut": "Tram",
+     "catIn": "BTH",
+     "catCode": "5",
+     "cls": "32",
+     "catOutS": "BTH",
+     "catOutL": "Hochflurstraßenbahn",
+     "operatorCode": "VGF",
+     "operator": "Stadtwerke Verkehrsgesellschaft Frankfurt",
+     "admin": "TRAFBT",
+     "matchId": "170008"
+    },
+    "name": "Tram 17",
+    "number": "17",
+    "category": "BTH",
+    "routeIdxFrom": 0,
+    "routeIdxTo": 17
+   }
+  ]
+ },
+ "Product": [
+  {
+   "icon": {
+    "foregroundColor": {
+     "r": 255,
+     "g": 255,
+     "b": 255,
+     "hex": "#FFFFFF"
+    },
+    "backgroundColor": {
+     "r": 224,
+     "g": 116,
+     "b": 0,
+     "hex": "#E07400"
+    },
+    "res": "prod_tram"
+   },
+   "operatorInfo": {
+    "name": "Stadtwerke Verkehrsgesellschaft Frankfurt",
+    "nameS": "VGF",
+    "nameN": "VGF",
+    "nameL": "Stadtwerke Verkehrsgesellschaft Frankfurt",
+    "id": "112"
+   },
+   "name": "Tram 17",
+   "internalName": "Tram 17 ",
+   "displayNumber": "17",
+   "num": "3864",
+   "line": "17",
+   "lineId": "de:rmv:00000820:",
+   "catOut": "Tram",
+   "catIn": "BTH",
+   "catCode": "5",
+   "cls": "32",
+   "catOutS": "BTH",
+   "catOutL": "Hochflurstraßenbahn",
+   "operatorCode": "VGF",
+   "operator": "Stadtwerke Verkehrsgesellschaft Frankfurt",
+   "admin": "TRAFBT",
+   "routeIdxFrom": 0,
+   "routeIdxTo": 17,
+   "matchId": "170008"
+  }
+ ],
+ "Directions": {
+  "Direction": [
+   {
+    "value": "Frankfurt (Main) Rebstockbad",
+    "flag": "2",
+    "routeIdxFrom": 0,
+    "routeIdxTo": 17
+   }
+  ]
+ },
+ "Notes": {
+  "Note": [
+   {
+    "value": "Hochflurstraßenbahn",
+    "key": "qn",
+    "type": "A",
+    "priority": 0,
+    "routeIdxFrom": 0,
+    "routeIdxTo": 17,
+    "txtN": "Hochflurstraßenbahn"
+   },
+   {
+    "value": "170008",
+    "key": "FD",
+    "type": "I",
+    "routeIdxFrom": 0,
+    "routeIdxTo": 17,
+    "txtN": "170008"
+   }
+  ]
+ },
+ "JourneyStatus": "P",
+ "ServiceDays": [
+  {
+   "planningPeriodBegin": "2026-08-30",
+   "planningPeriodEnd": "2027-09-11",
+   "sDaysR": "nicht täglich",
+   "sDaysI": "28. Nov bis 12. Dez 2026 Sa",
+   "sDaysB": "020408100000810204081020408000000000000000000000000000000000000000000000000000000000000000000000",
+   "routeIdxFrom": 0,
+   "routeIdxTo": 17
+  }
+ ],
+ "TechnicalMessages": {
+  "TechnicalMessage": [
+   {
+    "value": "2026-11-28 09:18:18",
+    "key": "requestTime"
+   },
+   {
+    "value": "ttp=17044#17421 pplanid0=1795783910 plancode0=zf50o pplanid1=1716290195 pplanid2=1795789432 pplanid3=1794462841 planid=1795783910 planid0=1795783910 planid_adr=1716290195 plancode_adr=n4b9x planid_poi=1795789432 plancode_poi=zf992 planid_lmk=1794462841 plancode_lmk=ynuob srvv=5.45.RMV.X.I.JPL.7.2.1.00 (customer/hcurmv/release/26.3.0.0) [2026-08-13] tlibv=TRFVER: rel/hessen/4.00.2 2026-08-13 11:01:35 +0200 RMV/NVV_TARIF | RMV-TRK: 4.5.1 + NVV_TARIF v2 + Relay_EnrichmentProxy v1 tdatv=45|46 tdatsv=4502-20260424_1556|4601-20261111_1707 tarttp0=16785#17148 tarttp1=17149#17512 jno=1",
+    "key": "backendInfo"
+   }
+  ]
+ },
+ "serverVersion": "2.39.1",
+ "dialectVersion": "2.39",
+ "planRtTs": "2026-11-28T09:18:03.000+01:00",
+ "requestId": "rp6etqwq4w8ygkck",
+ "cancelled": true,
+ "reachable": false,
+ "dayOfOperation": "2026-11-28",
+ "ref": "2|#VN#1#ST#1795783910#PI#0#ZI#36464#TA#0#DA#281126#1S#3001937#1T#910#LS#3001979#LT#939#PU#80#RT#1#CA#BTH#ZE#17#ZB#Tram 17 #PC#5#FR#3001937#FT#910#TO#3001979#TT#939#"
+}
