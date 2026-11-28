@@ -74,6 +74,12 @@ Cargo workspace:
   Run it before every push. When a commit changes `.github/` or `mise.toml`,
   the pre-commit hook also runs actionlint (with shellcheck) and zizmor in
   the versions of `mise.toml` (needs `mise`), like CI.
+- MCP tools: `crates/rmv/tests/data/mcp-tools.json` is the tool list that
+  clients see. The test `lists_tools_within_the_budget` fails when it
+  changes; `RMV_UPDATE_GOLDEN=1 cargo test -p rmv --test mcp` rewrites it.
+  CI scores it with tdqs and fails on warnings; locally:
+  `mise exec -- tdqs lint --file crates/rmv/tests/data/mcp-tools.json
+  --server-name rmv --fail-on warning`.
 - Where rustup is installed, `make` and the hooks put its stable toolchain
   first in PATH, so clippy and rustfmt are the versions of CI, not older ones
   of Homebrew. Without that, new lints only fail in CI.

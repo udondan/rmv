@@ -61,6 +61,7 @@ jobs:
     outputs:
       code: ${{ steps.filter.outputs.code }}
       actions: ${{ steps.filter.outputs.actions }}
+      tools: ${{ steps.filter.outputs.tools }}
     steps:
       - name: Check turn
         if: needs.boarding-gate.result == 'failure' || needs.boarding-gate.result == 'cancelled'
@@ -80,6 +81,10 @@ jobs:
             actions:
               - .github/**
               - mise.toml
+            tools:
+              - crates/rmv/tests/data/mcp-tools.json
+              - mise.toml
+              - .github/workflows/test.yml
 
   build:
     needs: [boarding-gate, changes]
@@ -249,6 +254,39 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }} # zizmor checks the actions online
 
+  # Scores the MCP tool definitions that clients see, from the golden file
+  # that the MCP tests keep up to date. Warnings fail the job.
+  tdqs:
+    name: Tool definitions
+    needs: [boarding-gate, changes]
+    # Skipped if neither the tools nor the tool version changed.
+    if: ${{ !cancelled() && (needs.changes.result == 'skipped' || (needs.changes.result == 'success' && needs.changes.outputs.tools == 'true')) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - name: Check turn
+        if: needs.boarding-gate.result == 'failure' || needs.boarding-gate.result == 'cancelled'
+        run: exit 1
+
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: jdx/mise-action@924e7c586e33d7d4bae9c14e26c5d22e2beb6e78 # v5.3.0
+        with:
+          install_args: node npm:mcp-tdqs
+
+      - name: tdqs
+        run: |
+          status=0
+          tdqs lint --file crates/rmv/tests/data/mcp-tools.json --server-name rmv \
+            --fail-on warning --format markdown --output tdqs.md || status=$?
+          cat tdqs.md >> "$GITHUB_STEP_SUMMARY"
+          cat tdqs.md
+          exit "$status"
+
   # The only required status check. Every job must have run and succeeded: a
   # skipped job must never let a PR become mergeable, least of all through
   # automerge. Only these may be skipped:
@@ -256,7 +294,7 @@ jobs:
   #   anyway, or when build was skipped for lack of changes;
   # - boarding-gate: for pull requests from forks;
   # - changes: outside of pull requests;
-  # - build and actions: when changes found nothing they use.
+  # - build, actions and tdqs: when changes found nothing they use.
   required:
     if: always()
     runs-on: ubuntu-latest
@@ -268,6 +306,7 @@ jobs:
       - changes
       - coverage
       - qlty
+      - tdqs
     steps:
       - name: Check that all jobs succeeded
         env:
@@ -282,7 +321,8 @@ jobs:
                 or (.key == "boarding-gate" and $fork)
                 or (.key == "changes" and ($pr | not))
                 or (.key == "build" and $pr and $changed.code == "false")
-                or (.key == "actions" and $pr and $changed.actions == "false");
+                or (.key == "actions" and $pr and $changed.actions == "false")
+                or (.key == "tdqs" and $pr and $changed.tools == "false");
               to_entries[]
               | select(.value.result != "success" and (.value.result != "skipped" or (may_skip | not)))
               | "\(.key): \(.value.result)"')

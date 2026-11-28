@@ -7,12 +7,14 @@
 
 mod completion;
 mod logging;
+mod mcp;
 mod output;
 mod settings;
 mod text;
 mod time;
 
 use std::io::{self, IsTerminal as _, Write as _};
+use std::net::SocketAddr;
 use std::process::ExitCode;
 use std::sync::Arc;
 
@@ -142,6 +144,17 @@ enum Command {
     Recheck {
         /// The `recheck_token` of a connection.
         token: String,
+    },
+    /// Serve the commands as tools of an MCP server, on stdin and stdout.
+    ///
+    /// All tools only read. A missing access key is reported by each tool
+    /// call, with the status `access_id_missing`.
+    Mcp {
+        /// Serve streamable HTTP at `/mcp` on this address instead, like
+        /// `127.0.0.1:8080`. Every request then needs `Authorization: Bearer`
+        /// with the token from `RMV_MCP_TOKEN`, of at least 16 characters.
+        #[arg(long, value_name = "ADDRESS", num_args = 0..=1, default_missing_value = "127.0.0.1:8080")]
+        http: Option<SocketAddr>,
     },
     /// Show and change the configuration file.
     #[command(subcommand)]
@@ -274,7 +287,9 @@ fn note_version(service: &Rmv, warnings: &mut Vec<String>) {
 }
 
 async fn run(command: Command, format: Format) -> anyhow::Result<()> {
-    let out = &mut io::stdout().lock();
+    // Not locked: the MCP server writes to stdout itself, which a lock held
+    // here would block.
+    let out = &mut io::stdout();
     match command {
         Command::Stops { name, near, count } => {
             let query = StopsQuery {
@@ -346,6 +361,13 @@ async fn run(command: Command, format: Format) -> anyhow::Result<()> {
             let mut result = service.recheck(&token).await?;
             note_version(&service, &mut result.warnings);
             output::show(&result, format, out, text::trip)
+        }
+        Command::Mcp { http } => {
+            let service = service().map_err(|error| output::failure(&error));
+            match http {
+                Some(address) => mcp::http(service, address, env(mcp::ENV_TOKEN)).await,
+                None => mcp::stdio(service).await,
+            }
         }
         Command::Config(command) => settings::run(command, &mut io::stdin().lock(), format, out),
         Command::Completion { shell } => Ok(completion::script(shell, out)?),
