@@ -406,10 +406,13 @@ jobs:
       && needs.build.result != 'failure'
       && (needs.changes.result == 'skipped' || (needs.changes.result == 'success' && needs.changes.outputs.live == 'true')) }}
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    # Up to 60 minutes of them for the queue of a rerun.
+    timeout-minutes: 80
     environment: rmv-live
     permissions:
-      contents: read
+      actions: read # the queue of a rerun reads the active runs
+      contents: write # the queue of a rerun takes a lock ref under refs/boarding-gate/
+      pull-requests: read # the queue of a rerun reads the labels for label-weights
     strategy:
       fail-fast: false
       matrix:
@@ -428,10 +431,28 @@ jobs:
         with:
           egress-policy: block
           allowed-endpoints: >
+            api.github.com:443
             github.com:443
             index.crates.io:443
             static.crates.io:443
             www.rmv.de:443
+
+      # A rerun of failed jobs (smoke-rerun.yml) doesn't run the job Queue
+      # again, it keeps its result from the first attempt. Meanwhile another
+      # run can hold the turn, so a rerun waits for its turn here. Weights as
+      # in the reusable workflow, so all runs agree on the order.
+      - name: Queue the rerun
+        if: github.run_attempt > 1
+        uses: udondan/boarding-gate@v1
+        with:
+          workflow: test.yml
+          label-weights: |
+            urgent=10
+            autorelease: pending=-10
+            renovate=-5
+            dependencies=-5
+          no-pull-request-weight: -100
+          timeout-minutes: 60
 
       - name: Checkout code
         uses: actions/checkout@v7
@@ -443,7 +464,8 @@ jobs:
 
       # www.rmv.de sometimes accepts no connections from GitHub runners for a
       # minute or more. These steps show the connection and wait until it
-      # answers, both without the key.
+      # answers, both without the key. If the wait fails, smoke-rerun.yml runs
+      # the job once more on a new runner.
       - name: Check the connection
         run: scripts/net-check.sh
 
