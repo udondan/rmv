@@ -375,6 +375,8 @@ lists the join keys. How RMV reports realtime data is described in
 
 ## Data and terms
 
+<a href="https://www.rmv.de/s/de/rmv-open-data"><img alt="Rhein-Main-Verkehrsverbund (RMV)" src="https://raw.githubusercontent.com/udondan/rmv/main/docs/rmv-logo.svg" height="31"></a>
+
 Daten: Rhein-Main-Verkehrsverbund (RMV), from the
 [RMV OpenData API](https://www.rmv.de/s/de/rmv-open-data), under the
 [RMV terms of use](https://www.rmv.de/s/de/rmv-open-data/nutzungsbedingung).
