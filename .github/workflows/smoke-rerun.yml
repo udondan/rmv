@@ -6,7 +6,8 @@ name: Smoke rerun
 # new runner does. If a run of Test failed only because a smoke job didn't get
 # through to www.rmv.de, this workflow runs its failed jobs once more, on new
 # runners. The wait sends no API request and no key, so the rerun keeps the
-# smoke test at six requests per API version.
+# smoke test at six requests per API version. The rerun waits in the queue
+# again (step "Queue the rerun" of the job live in test.yml).
 
 on:
   # Doesn't check out or run code of the run, only reads its jobs and reruns
