@@ -443,7 +443,8 @@ jobs:
 
       # www.rmv.de sometimes accepts no connections from GitHub runners for a
       # minute or more. These steps show the connection and wait until it
-      # answers, both without the key.
+      # answers, both without the key. If the wait fails, smoke-rerun.yml runs
+      # the job once more on a new runner.
       - name: Check the connection
         run: scripts/net-check.sh
 
