@@ -22,7 +22,7 @@ axum = { version = "=0.8.9", default-features = false, features = ["http1", "tok
 clap = { version = "=4.6.10", features = ["derive", "env", "wrap_help"] }
 clap_complete = { version = "=4.6.12", features = ["unstable-dynamic"] }
 jiff = { version = "=1.0.3", features = ["serde", "tzdb-bundle-always"] }
-rmcp = { version = "=3.11.0", default-features = false, features = ["macros", "schemars", "server", "transport-io", "transport-streamable-http-server"] }
+rmcp = { version = "=3.12.0", default-features = false, features = ["macros", "schemars", "server", "transport-io", "transport-streamable-http-server"] }
 rmv-core.workspace = true
 serde = { version = "=1.0.229", features = ["derive"] }
 serde-saphyr = { version = "=2.2.0", default-features = false, features = ["serialize"] }
@@ -34,7 +34,7 @@ tracing-subscriber = { version = "=0.3.23", default-features = false, features =
 
 [dev-dependencies]
 hafas-sim.workspace = true
-rmcp = { version = "=3.11.0", default-features = false, features = ["client", "transport-child-process", "transport-streamable-http-client-reqwest"] }
+rmcp = { version = "=3.12.0", default-features = false, features = ["client", "transport-child-process", "transport-streamable-http-client-reqwest"] }
 # The HTTP client of rmcp needs a crypto provider, also for plain HTTP.
 rustls = { version = "=0.23.46", default-features = false, features = ["ring", "std"] }
 serde-saphyr = { version = "=2.2.0", default-features = false, features = ["deserialize"] }
