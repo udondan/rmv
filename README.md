@@ -382,6 +382,20 @@ They allow the results for passenger information, for the user who asked,
 and forbid storing or publishing a substantial part of them. RMV can change
 or end the API at any time.
 
+Two more sections of the terms concern the application itself:
+
+- **4d, test version:** before an application is first used or distributed,
+  RMV gets a free, fully working test version of it. Every release of `rmv`
+  is free and complete, and RMV can use any of them with a key of its own:
+  [releases](https://github.com/udondan/rmv/releases).
+- **5f, source:** the data must name RMV as its source, with the logo. A
+  terminal and an MCP client cannot show a logo, so every answer names RMV
+  in text, with a link to the OpenData page, and JSON carries it as
+  `attribution`.
+
+If you build an application of your own on `rmv` or `rmv-core`, you are the
+API licensee of it, and these duties are yours.
+
 This project is not affiliated with RMV.
 
 ## Security and contributing
