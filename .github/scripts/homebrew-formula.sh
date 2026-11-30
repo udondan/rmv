@@ -20,7 +20,7 @@ cat <<EOF
 # frozen_string_literal: true
 
 class Rmv < Formula
-  desc "CLI and MCP server for connections and departures of the RMV, with realtime status"
+  desc "CLI and MCP server for connections and departures of the RMV, with realtime status (unofficial)"
   homepage "https://github.com/udondan/rmv"
   version "$version"
   license "Apache-2.0"
