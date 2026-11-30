@@ -158,10 +158,9 @@ release notes of that crate only, even when it touches others. Without a
 crate as scope, a change is listed under every crate whose files outside
 `tests/` it changes.
 
-Pull requests are merged by squash or rebase. A squash merge uses the pull
-request title as the commit message, or the message of the only commit if
-there is just one. So the title and every commit must be conventional
-commits.
+Pull requests are merged by squash. The commit message is the pull request
+title, or the message of the only commit when there is just one, so the title
+and every commit must be conventional commits.
 
 ## Releases
 
