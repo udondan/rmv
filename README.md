@@ -15,6 +15,10 @@
 [![Maintainability](https://qlty.sh/gh/udondan/projects/rmv/maintainability.svg)](https://qlty.sh/gh/udondan/projects/rmv)
 [![License](https://img.shields.io/github/license/udondan/rmv)](https://github.com/udondan/rmv/blob/main/LICENSE)
 
+> [!NOTE]
+> Unofficial community project. Not affiliated with, endorsed or authorized by
+> Rhein-Main-Verkehrsverbund GmbH (RMV).
+
 CLI and MCP server for public transport departures and connections in the
 Rhein-Main-Verkehrsverbund (RMV), on the
 [RMV OpenData API](https://www.rmv.de/s/de/rmv-open-data) (HAFAS ReST).
@@ -49,6 +53,7 @@ explains the rules.
 - [Merging with other sources](#merging-with-other-sources)
 - [Crates](#crates)
 - [Data and terms](#data-and-terms)
+- [Disclaimer](#disclaimer)
 
 ## Installation
 
@@ -384,7 +389,13 @@ They allow the results for passenger information, for the user who asked,
 and forbid storing or publishing a substantial part of them. RMV can change
 or end the API at any time.
 
-This project is not affiliated with RMV.
+## Disclaimer
+
+This is an unofficial, independent open-source project and is not affiliated
+with Rhein-Main-Verkehrsverbund GmbH. RMV and Rhein-Main-Verkehrsverbund are
+names or trademarks of Rhein-Main-Verkehrsverbund GmbH. The names are used only
+to describe compatibility. RMV can change or end the API at any time. Use at
+your own risk and in accordance with the RMV OpenData terms of use.
 
 ## Security and contributing
 

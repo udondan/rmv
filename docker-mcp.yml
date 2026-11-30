@@ -3,7 +3,7 @@
 name: rmv
 type: server
 image: udondan/rmv:latest
-title: RMV public transport
+title: RMV public transport (unofficial)
 description: Finds stops, departures and connections in the Rhein-Main-Verkehrsverbund (RMV), and reports for each connection whether it is cancelled, delayed or has a missed transfer. Read-only.
 secrets:
   - name: rmv.access_id
