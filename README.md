@@ -10,7 +10,7 @@
 [![crates.io](https://img.shields.io/crates/v/rmv)](https://crates.io/crates/rmv)
 [![Docker](https://img.shields.io/docker/v/udondan/rmv?sort=semver&label=docker)](https://hub.docker.com/r/udondan/rmv)
 [![udondan/rmv MCP server](https://glama.ai/mcp/servers/udondan/rmv/badges/score.svg)](https://glama.ai/mcp/servers/udondan/rmv)
-[![CI](https://github.com/udondan/rmv/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/udondan/rmv/actions/workflows/test.yml)
+[![Test](https://github.com/udondan/rmv/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/udondan/rmv/actions/workflows/test.yml)
 [![codecov](https://codecov.io/gh/udondan/rmv/graph/badge.svg)](https://codecov.io/gh/udondan/rmv)
 [![Maintainability](https://qlty.sh/gh/udondan/projects/rmv/maintainability.svg)](https://qlty.sh/gh/udondan/projects/rmv)
 [![License](https://img.shields.io/github/license/udondan/rmv)](https://github.com/udondan/rmv/blob/main/LICENSE)
