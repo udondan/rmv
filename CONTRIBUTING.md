@@ -190,3 +190,5 @@ change the release build everything without publishing.
 
 `mise run docker` builds the image and adds it to a Docker MCP Toolkit
 profile.
+
+<!-- codex gate test 1 -->
