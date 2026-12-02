@@ -48,7 +48,7 @@ jobs:
       pull-requests: read
       statuses: write
     steps:
-      - uses: udondan/codex-review-gate@1fbad95b253bb04db8748a832c084a59c5f74ce1 # feat/skip-authors
+      - uses: udondan/codex-review-gate@305ec4b7ccc3d62f894d7c829fe27ffae6e3b760 # v0.2.0-udondan.1
         with:
           protected-branches: main
           skip-authors: renovate[bot]
