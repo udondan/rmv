@@ -1,6 +1,7 @@
 # First-party actions keep their version tags, everything else is pinned to a commit SHA.
 # The reusable workflow and the action of boarding-gate are used by their major
-# tag, so every release reaches this repo without update PRs.
+# tag, so every release reaches this repo without update PRs. The fork of
+# codex-review-gate is used by its main branch for the same reason.
 rules:
   unpinned-uses:
     config:
@@ -9,4 +10,5 @@ rules:
         "github/*": ref-pin
         "udondan/boarding-gate": ref-pin
         "udondan/boarding-gate/*": ref-pin
+        "udondan/codex-review-gate": ref-pin
         "*": hash-pin

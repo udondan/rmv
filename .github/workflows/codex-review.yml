@@ -48,10 +48,14 @@ jobs:
       pull-requests: read
       statuses: write
     steps:
-      - uses: udondan/codex-review-gate@8522f201f80a637d7a5a687a29d37c11a94668b6 # v0.2.0
+      - uses: udondan/codex-review-gate@main
         with:
           protected-branches: main
           skip-authors: renovate[bot]
           skip-branches: release-please--branches--main
           skip-labels: skip-codex-review
+          # A rebase by boarding-gate keeps the review when the changes stay the same.
+          # Otherwise a new review is requested with a user token: Codex ignores bots.
+          accept-rebased-reviews: true
+          review-request-token: ${{ secrets.OVERRIDE_TOKEN }}
           pull-request-number: ${{ inputs.pr }}
