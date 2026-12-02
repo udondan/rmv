@@ -7,16 +7,16 @@ name: Codex Review Gate
 # for the result. Unresolved review threads block the merge through the ruleset.
 #
 # Renovate PRs and the release PR of release-please need no Codex review and pass
-# right away.
+# right away, as does any PR with the label skip-codex-review.
 #
-# Uses the fork udondan/codex-review-gate until skip-authors and skip-branches are
+# Uses the fork udondan/codex-review-gate until skip-authors, skip-branches and skip-labels are
 # available upstream (lakshyashastri/codex-review-gate).
 
 on:
   # Doesn't check out or run code from the pull request, only reads PR metadata and
   # writes a commit status.
   pull_request_target: # zizmor: ignore[dangerous-triggers]
-    types: [opened, reopened, synchronize, ready_for_review, edited, closed]
+    types: [opened, reopened, synchronize, ready_for_review, edited, closed, labeled, unlabeled]
   issue_comment:
     types: [created, edited, deleted]
   workflow_dispatch:
@@ -47,9 +47,10 @@ jobs:
       pull-requests: read
       statuses: write
     steps:
-      - uses: udondan/codex-review-gate@ab839e88187ba976b6110b156835f5bfff4d03b5 # feat/skip-branches
+      - uses: udondan/codex-review-gate@1fbad95b253bb04db8748a832c084a59c5f74ce1 # feat/skip-authors
         with:
           protected-branches: main
           skip-authors: renovate[bot]
           skip-branches: release-please--branches--main
+          skip-labels: skip-codex-review
           pull-request-number: ${{ inputs.pr }}
