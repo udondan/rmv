@@ -1,3 +1,10 @@
 {
-  "extends": ["github>udondan/renovate-config"]
+  "extends": ["github>udondan/renovate-config"],
+  "packageRules": [
+    {
+      "description": "Fork with extra inputs: only its own tags, never the upstream ones that the fork also carries",
+      "matchPackageNames": ["udondan/codex-review-gate"],
+      "allowedVersions": "/-udondan\\.\\d+$/"
+    }
+  ]
 }
