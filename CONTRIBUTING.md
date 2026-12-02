@@ -136,6 +136,13 @@ keys for merging in [docs/merging.md](docs/merging.md), and the skill for
 agents that use the CLI in [skills/rmv/SKILL.md](skills/rmv/SKILL.md). Keep
 them in line with the code when it changes.
 
+## CI
+
+CodeQL (`.github/workflows/codeql.yml`) runs from the Test workflow, one
+analysis per language, each only when its `codeql-<language>` filter matches.
+The `required` job covers it: a skipped analysis passes, and an analysis fails
+on an alert of severity `error` or of security severity high or above.
+
 ## Commits
 
 Commit messages and pull request titles follow
