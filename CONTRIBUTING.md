@@ -7,35 +7,35 @@ You need a Rust stable toolchain (rustup recommended) and, for the git hooks,
 and Docker.
 
 ```sh
-make hooks
-make lint test
+mise run hooks
+mise run lint ::: test
 ```
 
-`make hooks` installs two git hooks:
+`mise run hooks` installs two git hooks:
 
 - pre-commit: the qlty checks of CI, `cargo fmt --check` and the qlty smells
   that are new against `origin/main`. When the commit changes `.github/` or
   `mise.toml`, also actionlint (with shellcheck) and zizmor in the versions
   of `mise.toml`, like CI.
-- pre-push: `make coverage`, see below.
+- pre-push: `mise run coverage`, see below.
 
-Where rustup is installed, `make` and the hooks put its stable toolchain
-first in PATH, so clippy and rustfmt are the versions of CI, not older ones
-of a package manager. Without that, new lints only fail in CI.
+Where rustup is installed, the cargo tasks and the hooks put its stable
+toolchain first in PATH, so clippy and rustfmt are the versions of CI, not
+older ones of a package manager. Without that, new lints only fail in CI.
 
-`make`, the hooks and CI run cargo with `--locked`, so a `Cargo.lock` that
-does not match the manifests fails. Commit it with every change to a
+The cargo tasks, the hooks and CI run cargo with `--locked`, so a `Cargo.lock`
+that does not match the manifests fails. Commit it with every change to a
 `Cargo.toml`.
 
 ## Tests
 
-- `make lint`: `cargo fmt --check` and clippy with `-D warnings`, once
+- `mise run lint`: `cargo fmt --check` and clippy with `-D warnings`, once
   without features and once with `--all-features`. The workspace enables
   `clippy::pedantic` and forbids `unsafe_code`.
-- `make test`: `cargo test --workspace --all-features`.
+- `mise run test`: `cargo test --workspace --all-features`.
 - One test: `cargo test -p <crate> --test <file> -- <name>`.
 
-`make lint test` must pass.
+`mise run lint ::: test` must pass.
 
 Tests never call the real RMV API and need no access key. They must not
 reach the network except loopback: they run against `hafas-sim`, a fake
@@ -43,10 +43,10 @@ HAFAS server that serves small, trimmed responses of both supported API
 versions and can inject errors.
 
 Every changed line must be covered by tests, as Codecov checks on pull
-requests. `make coverage` checks that locally with
+requests. `mise run coverage` checks that locally with
 `scripts/patch-coverage.py`, against `origin/main`. It measures in a Linux
 container (needs Docker), because CI measures on Linux, which counts lines
-that macOS does not, like error paths. `RMV_COVERAGE=native make coverage`
+that macOS does not, like error paths. `RMV_COVERAGE=native mise run coverage`
 uses the local `cargo-llvm-cov` instead. Run it before every push.
 
 ### MCP tools
@@ -81,13 +81,13 @@ unattended.
 Retries happen only as bounded in `rmv-core`: transient errors, at most
 `retries` times, within `timeout_seconds`. Never add other retry loops.
 
-`make live` and `make live-latest` run the smoke test
+`mise run live` and `mise run live-latest` run the smoke test
 (`scripts/live-smoke.sh`) against production and `latest/` with the key in
 `RMV_ACCESS_ID`. It sends six requests per API version, prints only checks
 and counts, and fails without printing anything if an output holds the key:
 
 ```sh
-RMV_ACCESS_ID=<your key> make live
+RMV_ACCESS_ID=<your key> mise run live
 ```
 
 The smoke test is the only place where CI calls the real API and has a key.
