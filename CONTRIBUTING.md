@@ -8,7 +8,7 @@ and Docker.
 
 ```sh
 mise run hooks
-mise run lint test
+mise run lint ::: test
 ```
 
 `mise run hooks` installs two git hooks:
@@ -35,7 +35,7 @@ that does not match the manifests fails. Commit it with every change to a
 - `mise run test`: `cargo test --workspace --all-features`.
 - One test: `cargo test -p <crate> --test <file> -- <name>`.
 
-`mise run lint test` must pass.
+`mise run lint ::: test` must pass.
 
 Tests never call the real RMV API and need no access key. They must not
 reach the network except loopback: they run against `hafas-sim`, a fake
