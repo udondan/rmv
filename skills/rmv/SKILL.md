@@ -13,7 +13,7 @@ only reads.
 
 Every request needs the user's own access key. If a command answers
 `access_id_missing`, tell the user to request a key from RMV
-(https://www.rmv.de/s/de/rmv-open-data) and to set it with
+(<https://www.rmv.de/s/de/rmv-open-data>) and to set it with
 `rmv config set access_id -`, which reads it from standard input. Never ask
 the user to paste the key into the conversation, and never print, log or
 store it yourself. `access_denied` means RMV rejected the key.

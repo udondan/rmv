@@ -24,7 +24,10 @@ def notable(item):
     """Whether an item, or anything in it, reports a cancellation or an
     unreachable stop."""
     if isinstance(item, dict):
-        if any(item.get(key) is True for key in SIGNALS) or item.get("reachable") is False:
+        if (
+            any(item.get(key) is True for key in SIGNALS)
+            or item.get("reachable") is False
+        ):
             return True
         return any(notable(value) for value in item.values())
     if isinstance(item, list):
@@ -38,7 +41,9 @@ def trim(value, keep):
     if isinstance(value, list):
         if len(value) > keep:
             picked = set(range(keep - 1)) | {len(value) - 1}
-            extra = [i for i, item in enumerate(value) if i not in picked and notable(item)]
+            extra = [
+                i for i, item in enumerate(value) if i not in picked and notable(item)
+            ]
             picked |= set(extra[:2])
             value = [value[i] for i in sorted(picked)]
         return [trim(child, keep) for child in value]

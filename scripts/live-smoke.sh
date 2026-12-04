@@ -14,16 +14,16 @@
 set -euo pipefail
 
 if [[ $# -lt 1 || $# -gt 2 ]]; then
-  echo "usage: $0 <rmv binary> [base URL]" >&2
-  exit 2
+	echo "usage: $0 <rmv binary> [base URL]" >&2
+	exit 2
 fi
 rmv=$1
-if [[ -z "${RMV_ACCESS_ID:-}" ]]; then
-  echo "RMV_ACCESS_ID is not set" >&2
-  exit 2
+if [[ -z ${RMV_ACCESS_ID:-} ]]; then
+	echo "RMV_ACCESS_ID is not set" >&2
+	exit 2
 fi
 if [[ $# -eq 2 ]]; then
-  export RMV_BASE_URL=$2
+	export RMV_BASE_URL=$2
 fi
 
 dir=$(mktemp -d)
@@ -38,29 +38,29 @@ HAUPTWACHE=3000001
 # Runs rmv with JSON output into $dir/<name>.json and fails without printing
 # anything of the output if it holds the access key.
 call() {
-  local name=$1
-  shift
-  local status=0
-  "$rmv" -o json "$@" >"$dir/$name.json" 2>"$dir/$name.err" || status=$?
-  if grep -qF -- "$RMV_ACCESS_ID" "$dir/$name.json" "$dir/$name.err"; then
-    echo "::error::the output of $name holds the access key"
-    exit 1
-  fi
-  if [[ $status -ne 0 ]]; then
-    # The error has a status like rate_limited and no data of the API.
-    echo "::error::$name failed: $(jq -r '.status' "$dir/$name.err" 2>/dev/null || echo unknown)"
-    exit 1
-  fi
+	local name=$1
+	shift
+	local status=0
+	"$rmv" -o json "$@" >"$dir/$name.json" 2>"$dir/$name.err" || status=$?
+	if grep -qF -- "$RMV_ACCESS_ID" "$dir/$name.json" "$dir/$name.err"; then
+		echo "::error::the output of $name holds the access key"
+		exit 1
+	fi
+	if [[ $status -ne 0 ]]; then
+		# The error has a status like rate_limited and no data of the API.
+		echo "::error::$name failed: $(jq -r '.status' "$dir/$name.err" 2>/dev/null || echo unknown)"
+		exit 1
+	fi
 }
 
 # Checks the JSON filter on the output of a call and prints the count.
 check() {
-  local name=$1 filter=$2 count
-  count=$(jq -e "$filter" "$dir/$name.json") || {
-    echo "::error::$name: unexpected result"
-    exit 1
-  }
-  echo "$name: ok ($count)"
+	local name=$1 filter=$2 count
+	count=$(jq -e "$filter" "$dir/$name.json") || {
+		echo "::error::$name: unexpected result"
+		exit 1
+	}
+	echo "$name: ok ($count)"
 }
 
 call stops stops "Frankfurt Hauptwache" --count 3
@@ -80,17 +80,17 @@ call trip trip "$HAUPTBAHNHOF" "$HAUPTWACHE" --count 2
 check trip '.connections | length | select(. > 0)'
 
 token=$(jq -r '.connections[0].recheck_token // empty' "$dir/trip.json")
-if [[ -z "$token" ]]; then
-  echo "::error::trip: no recheck_token"
-  exit 1
+if [[ -z $token ]]; then
+	echo "::error::trip: no recheck_token"
+	exit 1
 fi
 call recheck recheck "$token"
 check recheck '.connections | length | select(. == 1)'
 
 # A newer version of the API is worth a look, but no failure.
 for name in stops departures arrivals journey trip recheck; do
-  if jq -e '.warnings | any(test("newer than this version"))' "$dir/$name.json" >/dev/null; then
-    echo "::warning::the API answered with a version newer than rmv was tested with"
-    break
-  fi
+	if jq -e '.warnings | any(test("newer than this version"))' "$dir/$name.json" >/dev/null; then
+		echo "::warning::the API answered with a version newer than rmv was tested with"
+		break
+	fi
 done
