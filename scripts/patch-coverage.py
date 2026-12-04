@@ -11,7 +11,7 @@ do the files that `codecov.yml` ignores.
 """
 
 import re
-import subprocess
+import subprocess  # nosec B404 - only runs git
 import sys
 from pathlib import Path
 
@@ -20,7 +20,7 @@ IGNORED: set[str] = set()
 
 
 def git(*args):
-    return subprocess.run(
+    return subprocess.run(  # nosec B603 B607 - fixed git arguments
         ["git", *args], check=True, capture_output=True, text=True
     ).stdout
 
@@ -46,7 +46,11 @@ def missed_lines(lcov, root):
     for line in Path(lcov).read_text().splitlines():
         if line.startswith("SF:"):
             source = Path(line[3:])
-            path = source.relative_to(root).as_posix() if source.is_relative_to(root) else None
+            path = (
+                source.relative_to(root).as_posix()
+                if source.is_relative_to(root)
+                else None
+            )
         elif line.startswith("DA:") and path:
             number, hits = line[3:].split(",")[:2]
             if int(hits) == 0:

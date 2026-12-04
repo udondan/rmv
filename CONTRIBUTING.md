@@ -13,7 +13,9 @@ mise run lint ::: test
 
 `mise run hooks` installs two git hooks:
 
-- pre-commit: the qlty checks of CI, `cargo fmt --check` and the qlty smells
+- pre-commit: the qlty checks of CI (yamllint, markdownlint, gitleaks,
+  shellcheck, shfmt, hadolint, trivy, ruff and bandit, set in
+  `.qlty/qlty.toml`; `qlty fmt --all` fixes formatting), `cargo fmt --check` and the qlty smells
   that are new against `origin/main`. When the commit changes `.github/` or
   `mise.toml`, also actionlint (with shellcheck) and zizmor in the versions
   of `mise.toml`, like CI.

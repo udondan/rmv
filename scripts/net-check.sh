@@ -14,11 +14,11 @@ start=$(date +%s.%N)
 addresses=$(timeout 15 getent ahosts "$host" | awk '{ print $1 }' | sort -u)
 echo "DNS for $host, $(awk -v a="$start" -v b="$(date +%s.%N)" 'BEGIN { printf "%.3f", b - a }')s:"
 while read -r address; do
-  echo "  $address"
+	echo "  $address"
 done <<<"${addresses:-no answer}"
 
 for family in 4 6; do
-  curl -sS -I -o /dev/null --max-time 15 "-$family" \
-    -w "IPv$family: %{remote_ip}, lookup %{time_namelookup}s, connect %{time_connect}s, TLS %{time_appconnect}s, total %{time_total}s, HTTP %{http_code}\n" \
-    "https://$host/" 2>&1 || echo "IPv$family: failed"
+	curl -sS -I -o /dev/null --max-time 15 "-$family" \
+		-w "IPv$family: %{remote_ip}, lookup %{time_namelookup}s, connect %{time_connect}s, TLS %{time_appconnect}s, total %{time_total}s, HTTP %{http_code}\n" \
+		"https://$host/" 2>&1 || echo "IPv$family: failed"
 done

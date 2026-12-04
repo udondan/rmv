@@ -10,7 +10,7 @@ options and defaults of parameters. It drops every documentation text.
 
 import json
 import sys
-import xml.etree.ElementTree as ET
+import xml.etree.ElementTree as ET  # nosec B405 - parses local, trusted schema files
 from pathlib import Path
 
 XS = "{http://www.w3.org/2001/XMLSchema}"
@@ -49,7 +49,9 @@ class Schema:
         self.enums = {}
         self.elements = {}
         self.groups = {
-            g.get("name"): g for g in root.findall(f"{XS}attributeGroup") if g.get("name")
+            g.get("name"): g
+            for g in root.findall(f"{XS}attributeGroup")
+            if g.get("name")
         }
         self.global_elements = {
             e.get("name"): e for e in root.findall(f"{XS}element") if e.get("name")
@@ -159,10 +161,13 @@ class Schema:
 
 
 def service(path):
-    root = ET.parse(path).getroot()
+    root = ET.parse(path).getroot()  # nosec B314 - local, trusted schema file
     params = {}
     for param in root.iter(f"{WADL}param"):
-        entry = {"type": local(param.get("type")), "required": param.get("required") == "true"}
+        entry = {
+            "type": local(param.get("type")),
+            "required": param.get("required") == "true",
+        }
         if param.get("default") is not None:
             entry["default"] = param.get("default")
         if param.get("repeating") == "true":
@@ -172,14 +177,18 @@ def service(path):
             entry["options"] = options
         params[param.get("name")] = entry
     responses = sorted(
-        {local(r.get("element")) for r in root.iter(f"{WADL}representation") if r.get("element")}
+        {
+            local(r.get("element"))
+            for r in root.iter(f"{WADL}representation")
+            if r.get("element")
+        }
     )
     return {"params": params, "responses": responses}
 
 
 def main():
     directory = Path(sys.argv[1])
-    root = ET.parse(directory / "rest.xsd").getroot()
+    root = ET.parse(directory / "rest.xsd").getroot()  # nosec B314 - local, trusted schema file
     schema = Schema(root)
     result = {
         "version": root.get("version"),
