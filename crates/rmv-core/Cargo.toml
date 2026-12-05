@@ -16,7 +16,7 @@ directories = "6.0.0"
 hafas.workspace = true
 # The bundled time zone database, so times keep their zone on systems
 # without one, like a minimal container.
-jiff = { version = "1.0.3", features = ["serde", "tzdb-bundle-always"] }
+jiff = { version = "1.1.0", features = ["serde", "tzdb-bundle-always"] }
 schemars = "1.2.3"
 serde = { version = "1.0.229", features = ["derive"] }
 serde_json = "1.0.154"
