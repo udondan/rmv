@@ -1,0 +1,85 @@
+[tools]
+# The PR test workflow lints the workflows with these.
+actionlint = "1.7.12"
+# The runner's own shellcheck is older and reports differently. actionlint runs it over every `run:` block.
+shellcheck = "0.11.0"
+zizmor = "1.33.1"
+# The PR test workflow scores the MCP tool definitions with tdqs.
+node = "26.14.0"
+"npm:mcp-tdqs" = { version = "0.2.0", allow_low_downloads = true }
+# The `docker mcp` plugin for the Docker CI job. Docker Desktop ships its own.
+"github:docker/mcp-gateway" = "0.44.1"
+
+[tasks.build]
+description = "Build the whole workspace"
+run = "scripts/cargo.sh build --locked --workspace"
+
+[tasks.test]
+description = "Run the tests of the whole workspace with all features"
+run = "scripts/cargo.sh test --locked --workspace --all-features"
+
+[tasks.lint]
+description = "Check formatting and run clippy, with and without features"
+run = [
+  "scripts/cargo.sh fmt --all -- --check",
+  "scripts/cargo.sh clippy --locked --workspace --all-targets -- -D warnings",
+  "scripts/cargo.sh clippy --locked --workspace --all-targets --all-features -- -D warnings",
+]
+
+[tasks.coverage]
+description = "Check that the tests cover every line changed against origin/main"
+run = ".githooks/pre-push"
+
+[tasks.hooks]
+description = "Install the pre-commit and pre-push hooks as symlinks"
+# The hooks directory is shared by all worktrees; the links point to the main
+# checkout's copies of the scripts.
+run = """
+hooks="$(git rev-parse --path-format=absolute --git-common-dir)/hooks"
+mkdir -p "$hooks"
+for hook in pre-commit pre-push; do
+  ln -sf "../../.githooks/$hook" "$hooks/$hook"
+  echo "installed $hooks/$hook"
+done
+"""
+
+# A few requests against the real RMV API, with the access key in
+# RMV_ACCESS_ID: production, and the newest version of the API. Each run
+# counts against the quota of the key.
+[tasks.live]
+description = "Smoke test against the real RMV production API (needs RMV_ACCESS_ID)"
+run = [
+  "scripts/cargo.sh build --locked -p rmv",
+  "scripts/live-smoke.sh target/debug/rmv",
+]
+
+[tasks.live-latest]
+description = "Smoke test against the latest/ RMV API version (needs RMV_ACCESS_ID)"
+run = [
+  "scripts/cargo.sh build --locked -p rmv",
+  "scripts/live-smoke.sh target/debug/rmv https://www.rmv.de/hapi/latest/",
+]
+
+[tasks.docker-build]
+description = "Build the Docker image"
+run = "docker build -t udondan/rmv ."
+
+[tasks.docker-register]
+description = "Add the server to a Docker MCP Toolkit profile (created if missing)"
+usage = 'arg "[profile]" default="rmv" help="Profile ID"'
+# docker mcp only reads server files from its catalogs directory.
+run = """
+catalogs="$HOME/.docker/mcp/catalogs"
+mkdir -p "$catalogs"
+cp docker-mcp.yml "$catalogs/rmv.yml"
+server="file://$catalogs/rmv.yml"
+if docker mcp profile show "$usage_profile" >/dev/null 2>&1; then
+  docker mcp profile server add "$usage_profile" --server "$server"
+else
+  docker mcp profile create --name "$usage_profile" --id "$usage_profile" --server "$server"
+fi
+"""
+
+[tasks.docker]
+description = "Build the image and add it to a Docker MCP Toolkit profile"
+depends = ["docker-build", "docker-register"]

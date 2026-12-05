@@ -1,0 +1,8 @@
+# Style rules that do not fit the GitHub workflows: the `on:` key, long
+# `run:` lines and URLs, and comments written as in the other files.
+extends: default
+rules:
+  truthy: disable
+  document-start: disable
+  line-length: disable
+  comments: disable

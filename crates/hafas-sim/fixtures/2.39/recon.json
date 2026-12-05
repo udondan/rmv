@@ -1,0 +1,903 @@
+{
+ "Trip": [
+  {
+   "Origin": {
+    "Notes": {
+     "Note": [
+      {
+       "key": "WS",
+       "type": "A"
+      },
+      {
+       "key": "V0",
+       "type": "A"
+      },
+      {
+       "value": "Sehr hohe Belegung",
+       "key": "text.occup.loc.max.13",
+       "type": "A",
+       "txtN": "Sehr hohe Belegung"
+      }
+     ]
+    },
+    "altId": [
+     "de:06412:10"
+    ],
+    "Occupancy": [
+     {
+      "name": "SECOND",
+      "raw": 13
+     }
+    ],
+    "platform": {
+     "type": "PL",
+     "text": "10"
+    },
+    "rtPlatform": {
+     "type": "PL",
+     "text": "10"
+    },
+    "name": "Frankfurt (Main) Hauptbahnhof",
+    "type": "ST",
+    "id": "A=1@O=Frankfurt (Main) Hauptbahnhof@X=8663767@Y=50107158@U=80@L=3000010@",
+    "extId": "3000010",
+    "lon": 8.663767,
+    "lat": 50.107158,
+    "routeIdx": 0,
+    "prognosisType": "PROGNOSED",
+    "time": "09:06:00",
+    "date": "2026-11-28",
+    "track": "10",
+    "rtTime": "09:06:00",
+    "rtDate": "2026-11-28",
+    "rtTrack": "10"
+   },
+   "Destination": {
+    "Notes": {
+     "Note": [
+      {
+       "key": "WS",
+       "type": "A"
+      },
+      {
+       "key": "IS",
+       "type": "A"
+      },
+      {
+       "value": "06411000",
+       "key": "GK",
+       "type": "I",
+       "txtN": "06411000"
+      }
+     ]
+    },
+    "altId": [
+     "de:06411:4734"
+    ],
+    "platform": {
+     "type": "PL",
+     "text": "10"
+    },
+    "rtPlatform": {
+     "type": "PL",
+     "text": "10"
+    },
+    "name": "Darmstadt Hauptbahnhof",
+    "type": "ST",
+    "id": "A=1@O=Darmstadt Hauptbahnhof@X=8631146@Y=49871938@U=80@L=3004734@",
+    "extId": "3004734",
+    "lon": 8.631146,
+    "lat": 49.871938,
+    "routeIdx": 2,
+    "prognosisType": "PROGNOSED",
+    "time": "09:25:00",
+    "date": "2026-11-28",
+    "track": "10",
+    "rtTime": "09:25:00",
+    "rtDate": "2026-11-28",
+    "rtTrack": "10"
+   },
+   "ServiceDays": [
+    {
+     "planningPeriodBegin": "2026-08-30",
+     "planningPeriodEnd": "2027-09-11",
+     "sDaysR": "nicht täglich",
+     "sDaysI": "28. Nov bis 12. Dez 2026",
+     "sDaysB": "FCF9FFFFFFFFFFFFFFFFFFFFFF8000000000000000000000000000000000000000000000000000000000000000000000"
+    }
+   ],
+   "Freq": {
+    "waitMinimum": 28
+   },
+   "LegList": {
+    "Leg": [
+     {
+      "Origin": {
+       "Notes": {
+        "Note": [
+         {
+          "key": "WS",
+          "type": "A"
+         },
+         {
+          "key": "V0",
+          "type": "A"
+         },
+         {
+          "value": "Sehr hohe Belegung",
+          "key": "text.occup.loc.max.13",
+          "type": "A",
+          "txtN": "Sehr hohe Belegung"
+         }
+        ]
+       },
+       "altId": [
+        "de:06412:10"
+       ],
+       "Occupancy": [
+        {
+         "name": "SECOND",
+         "raw": 13
+        }
+       ],
+       "platform": {
+        "type": "PL",
+        "text": "10"
+       },
+       "rtPlatform": {
+        "type": "PL",
+        "text": "10"
+       },
+       "name": "Frankfurt (Main) Hauptbahnhof",
+       "type": "ST",
+       "id": "A=1@O=Frankfurt (Main) Hauptbahnhof@X=8663767@Y=50107158@U=80@L=3000010@",
+       "extId": "3000010",
+       "lon": 8.663767,
+       "lat": 50.107158,
+       "routeIdx": 0,
+       "prognosisType": "PROGNOSED",
+       "time": "09:06:00",
+       "date": "2026-11-28",
+       "track": "10",
+       "rtTime": "09:06:00",
+       "rtDate": "2026-11-28",
+       "rtTrack": "10"
+      },
+      "Destination": {
+       "Notes": {
+        "Note": [
+         {
+          "key": "WS",
+          "type": "A"
+         },
+         {
+          "key": "IS",
+          "type": "A"
+         },
+         {
+          "value": "06411000",
+          "key": "GK",
+          "type": "I",
+          "txtN": "06411000"
+         }
+        ]
+       },
+       "altId": [
+        "de:06411:4734"
+       ],
+       "platform": {
+        "type": "PL",
+        "text": "10"
+       },
+       "rtPlatform": {
+        "type": "PL",
+        "text": "10"
+       },
+       "name": "Darmstadt Hauptbahnhof",
+       "type": "ST",
+       "id": "A=1@O=Darmstadt Hauptbahnhof@X=8631146@Y=49871938@U=80@L=3004734@",
+       "extId": "3004734",
+       "lon": 8.631146,
+       "lat": 49.871938,
+       "routeIdx": 2,
+       "prognosisType": "PROGNOSED",
+       "time": "09:25:00",
+       "date": "2026-11-28",
+       "track": "10",
+       "rtTime": "09:25:00",
+       "rtDate": "2026-11-28",
+       "rtTrack": "10"
+      },
+      "Notes": {
+       "Note": [
+        {
+         "value": "Fahrzeuggebundene Einstiegshilfe vorhanden",
+         "key": "EH",
+         "type": "A",
+         "priority": 560,
+         "routeIdxFrom": 0,
+         "routeIdxTo": 2,
+         "txtN": "Fahrzeuggebundene Einstiegshilfe vorhanden"
+        },
+        {
+         "value": "Klimaanlage",
+         "key": "KL",
+         "type": "A",
+         "priority": 610,
+         "routeIdxFrom": 0,
+         "routeIdxTo": 2,
+         "txtN": "Klimaanlage"
+        },
+        {
+         "value": "Sehr hohe Belegung",
+         "key": "text.occup.jny.max.13",
+         "type": "A",
+         "txtN": "Sehr hohe Belegung"
+        }
+       ]
+      },
+      "JourneyDetailRef": {
+       "ref": "2|#VN#1#ST#1795783910#PI#0#ZI#183434#TA#1#DA#281126#1S#3000010#1T#906#LS#3030051#LT#1032#PU#80#RT#1#CA#TXB#ZE#RB68#ZB#    RB68#PC#2#FR#3000010#FT#906#TO#3030051#TT#1032#"
+      },
+      "Freq": {
+       "journey": [
+        {
+         "Stops": {
+          "Stop": [
+           {
+            "Notes": {
+             "Note": [
+              {
+               "key": "WS",
+               "type": "A"
+              },
+              {
+               "key": "V0",
+               "type": "A"
+              },
+              {
+               "value": "Sehr hohe Belegung",
+               "key": "text.occup.loc.max.13",
+               "type": "A",
+               "txtN": "Sehr hohe Belegung"
+              }
+             ]
+            },
+            "altId": [
+             "de:06412:10"
+            ],
+            "Occupancy": [
+             {
+              "name": "SECOND",
+              "raw": 13
+             }
+            ],
+            "depPlatform": {
+             "type": "PL",
+             "text": "10"
+            },
+            "name": "Frankfurt (Main) Hauptbahnhof",
+            "id": "A=1@O=Frankfurt (Main) Hauptbahnhof@X=8663767@Y=50107158@U=80@L=3000010@",
+            "extId": "3000010",
+            "routeIdx": 0,
+            "lon": 8.663767,
+            "lat": 50.107158,
+            "depPrognosisType": "PROGNOSED",
+            "depTime": "09:34:00",
+            "depDate": "2026-11-28",
+            "depTrack": "10",
+            "depDir": "Mannheim Hauptbahnhof"
+           },
+           {
+            "Notes": {
+             "Note": [
+              {
+               "key": "WS",
+               "type": "A"
+              },
+              {
+               "key": "IS",
+               "type": "A"
+              },
+              {
+               "value": "06411000",
+               "key": "GK",
+               "type": "I",
+               "txtN": "06411000"
+              }
+             ]
+            },
+            "altId": [
+             "de:06411:4734"
+            ],
+            "arrPlatform": {
+             "type": "PL",
+             "text": "10"
+            },
+            "name": "Darmstadt Hauptbahnhof",
+            "id": "A=1@O=Darmstadt Hauptbahnhof@X=8631146@Y=49871938@U=80@L=3004734@",
+            "extId": "3004734",
+            "routeIdx": 2,
+            "lon": 8.631146,
+            "lat": 49.871938,
+            "arrTime": "09:51:00",
+            "arrDate": "2026-11-28",
+            "arrTrack": "10"
+           }
+          ]
+         },
+         "JourneyDetailRef": {
+          "ref": "2|#VN#1#ST#1795783910#PI#0#ZI#183582#TA#1#DA#281126#1S#3000010#1T#934#LS#3011410#LT#1045#PU#80#RT#1#CA#TXE#ZE#RE60#ZB#    RE60#PC#2#FR#3000010#FT#934#TO#3011410#TT#1045#"
+         },
+         "Product": {
+          "icon": {
+           "foregroundColor": {
+            "r": 255,
+            "g": 255,
+            "b": 255,
+            "hex": "#FFFFFF"
+           },
+           "backgroundColor": {
+            "r": 0,
+            "g": 0,
+            "b": 0,
+            "hex": "#000000"
+           },
+           "res": "prod_reg"
+          },
+          "operatorInfo": {
+           "name": "DB Regio AG Mitte Region Hessen",
+           "nameS": "DB9",
+           "nameN": "DB9",
+           "nameL": "DB Regio AG Mitte Region Hessen",
+           "id": "1779"
+          },
+          "name": "RE60",
+          "internalName": "    RE60",
+          "displayNumber": "RE60",
+          "num": "370",
+          "line": "RE60",
+          "lineId": "de:rmv:00001307:",
+          "catOut": "RE",
+          "catIn": "TXE",
+          "catCode": "2",
+          "cls": "4",
+          "catOutS": "TXE",
+          "catOutL": "RE",
+          "operatorCode": "DB9",
+          "operator": "DB Regio AG Mitte Region Hessen",
+          "admin": "800574",
+          "matchId": "4659"
+         },
+         "name": "RE60",
+         "direction": "Mannheim Hauptbahnhof",
+         "directionFlag": "1",
+         "trainNumber": "RE60",
+         "trainCategory": "TXE"
+        },
+        {
+         "Stops": {
+          "Stop": [
+           {
+            "Notes": {
+             "Note": [
+              {
+               "key": "WS",
+               "type": "A"
+              },
+              {
+               "key": "V0",
+               "type": "A"
+              },
+              {
+               "value": "Hohe Belegung",
+               "key": "text.occup.loc.max.12",
+               "type": "A",
+               "txtN": "Hohe Belegung"
+              }
+             ]
+            },
+            "altId": [
+             "de:06412:10"
+            ],
+            "Occupancy": [
+             {
+              "name": "SECOND",
+              "raw": 12
+             }
+            ],
+            "depPlatform": {
+             "type": "PL",
+             "text": "11"
+            },
+            "rtDepPlatform": {
+             "type": "PL",
+             "text": "11"
+            },
+            "name": "Frankfurt (Main) Hauptbahnhof",
+            "id": "A=1@O=Frankfurt (Main) Hauptbahnhof@X=8663767@Y=50107158@U=80@L=3000010@",
+            "extId": "3000010",
+            "routeIdx": 0,
+            "lon": 8.663767,
+            "lat": 50.107158,
+            "depPrognosisType": "PROGNOSED",
+            "depTime": "10:06:00",
+            "depDate": "2026-11-28",
+            "depTrack": "11",
+            "rtDepTime": "10:06:00",
+            "rtDepDate": "2026-11-28",
+            "rtDepTz": 0,
+            "rtDepTrack": "11",
+            "depDir": "Heidelberg Bahnhof"
+           },
+           {
+            "Notes": {
+             "Note": [
+              {
+               "key": "WS",
+               "type": "A"
+              },
+              {
+               "key": "IS",
+               "type": "A"
+              },
+              {
+               "value": "06411000",
+               "key": "GK",
+               "type": "I",
+               "txtN": "06411000"
+              }
+             ]
+            },
+            "altId": [
+             "de:06411:4734"
+            ],
+            "arrPlatform": {
+             "type": "PL",
+             "text": "11"
+            },
+            "rtArrPlatform": {
+             "type": "PL",
+             "text": "11"
+            },
+            "name": "Darmstadt Hauptbahnhof",
+            "id": "A=1@O=Darmstadt Hauptbahnhof@X=8631146@Y=49871938@U=80@L=3004734@",
+            "extId": "3004734",
+            "routeIdx": 2,
+            "lon": 8.631146,
+            "lat": 49.871938,
+            "arrPrognosisType": "PROGNOSED",
+            "arrTime": "10:25:00",
+            "arrDate": "2026-11-28",
+            "arrTrack": "11",
+            "rtArrTime": "10:25:00",
+            "rtArrDate": "2026-11-28",
+            "rtArrTz": 0,
+            "rtArrTrack": "11"
+           }
+          ]
+         },
+         "JourneyDetailRef": {
+          "ref": "2|#VN#1#ST#1795783910#PI#0#ZI#183439#TA#1#DA#281126#1S#3000010#1T#1006#LS#3030051#LT#1139#PU#80#RT#1#CA#TXB#ZE#RB68#ZB#    RB68#PC#2#FR#3000010#FT#1006#TO#3030051#TT#1139#"
+         },
+         "Product": {
+          "icon": {
+           "foregroundColor": {
+            "r": 255,
+            "g": 255,
+            "b": 255,
+            "hex": "#FFFFFF"
+           },
+           "backgroundColor": {
+            "r": 0,
+            "g": 0,
+            "b": 0,
+            "hex": "#000000"
+           },
+           "res": "prod_reg"
+          },
+          "operatorInfo": {
+           "name": "DB Regio AG Mitte Region Hessen",
+           "nameS": "DB9",
+           "nameN": "DB9",
+           "nameL": "DB Regio AG Mitte Region Hessen",
+           "id": "1779"
+          },
+          "name": "RB68",
+          "internalName": "    RB68",
+          "displayNumber": "RB68",
+          "num": "218",
+          "line": "RB68",
+          "lineId": "de:rmv:00004127:",
+          "catOut": "RB",
+          "catIn": "TXB",
+          "catCode": "2",
+          "cls": "4",
+          "catOutS": "TXB",
+          "catOutL": "RB",
+          "operatorCode": "DB9",
+          "operator": "DB Regio AG Mitte Region Hessen",
+          "admin": "800574",
+          "matchId": "15313"
+         },
+         "name": "RB68",
+         "direction": "Heidelberg Bahnhof",
+         "directionFlag": "1",
+         "trainNumber": "RB68",
+         "trainCategory": "TXB"
+        },
+        {
+         "Stops": {
+          "Stop": [
+           {
+            "Notes": {
+             "Note": [
+              {
+               "key": "WS",
+               "type": "A"
+              },
+              {
+               "key": "V0",
+               "type": "A"
+              },
+              {
+               "value": "Sehr hohe Belegung",
+               "key": "text.occup.loc.max.13",
+               "type": "A",
+               "txtN": "Sehr hohe Belegung"
+              }
+             ]
+            },
+            "altId": [
+             "de:06412:10"
+            ],
+            "Occupancy": [
+             {
+              "name": "SECOND",
+              "raw": 13
+             }
+            ],
+            "depPlatform": {
+             "type": "PL",
+             "text": "10"
+            },
+            "rtDepPlatform": {
+             "type": "PL",
+             "text": "10"
+            },
+            "name": "Frankfurt (Main) Hauptbahnhof",
+            "id": "A=1@O=Frankfurt (Main) Hauptbahnhof@X=8663767@Y=50107158@U=80@L=3000010@",
+            "extId": "3000010",
+            "routeIdx": 0,
+            "lon": 8.663767,
+            "lat": 50.107158,
+            "depPrognosisType": "PROGNOSED",
+            "depTime": "11:34:00",
+            "depDate": "2026-11-28",
+            "depTrack": "10",
+            "rtDepTrack": "10",
+            "depDir": "Mannheim Hauptbahnhof"
+           },
+           {
+            "Notes": {
+             "Note": [
+              {
+               "key": "WS",
+               "type": "A"
+              },
+              {
+               "key": "IS",
+               "type": "A"
+              },
+              {
+               "value": "06411000",
+               "key": "GK",
+               "type": "I",
+               "txtN": "06411000"
+              }
+             ]
+            },
+            "altId": [
+             "de:06411:4734"
+            ],
+            "arrPlatform": {
+             "type": "PL",
+             "text": "10"
+            },
+            "rtArrPlatform": {
+             "type": "PL",
+             "text": "10"
+            },
+            "name": "Darmstadt Hauptbahnhof",
+            "id": "A=1@O=Darmstadt Hauptbahnhof@X=8631146@Y=49871938@U=80@L=3004734@",
+            "extId": "3004734",
+            "routeIdx": 2,
+            "lon": 8.631146,
+            "lat": 49.871938,
+            "arrPrognosisType": "PROGNOSED",
+            "arrTime": "11:51:00",
+            "arrDate": "2026-11-28",
+            "arrTrack": "10",
+            "rtArrTrack": "10"
+           }
+          ]
+         },
+         "JourneyDetailRef": {
+          "ref": "2|#VN#1#ST#1795783910#PI#0#ZI#183582#TA#3#DA#281126#1S#3000010#1T#1134#LS#3011410#LT#1245#PU#80#RT#1#CA#TXE#ZE#RE60#ZB#    RE60#PC#2#FR#3000010#FT#1134#TO#3011410#TT#1245#"
+         },
+         "Product": {
+          "icon": {
+           "foregroundColor": {
+            "r": 255,
+            "g": 255,
+            "b": 255,
+            "hex": "#FFFFFF"
+           },
+           "backgroundColor": {
+            "r": 0,
+            "g": 0,
+            "b": 0,
+            "hex": "#000000"
+           },
+           "res": "prod_reg"
+          },
+          "operatorInfo": {
+           "name": "DB Regio AG Mitte Region Hessen",
+           "nameS": "DB9",
+           "nameN": "DB9",
+           "nameL": "DB Regio AG Mitte Region Hessen",
+           "id": "1779"
+          },
+          "name": "RE60",
+          "internalName": "    RE60",
+          "displayNumber": "RE60",
+          "num": "364",
+          "line": "RE60",
+          "lineId": "de:rmv:00001307:",
+          "catOut": "RE",
+          "catIn": "TXE",
+          "catCode": "2",
+          "cls": "4",
+          "catOutS": "TXE",
+          "catOutL": "RE",
+          "operatorCode": "DB9",
+          "operator": "DB Regio AG Mitte Region Hessen",
+          "admin": "800574",
+          "matchId": "4663"
+         },
+         "name": "RE60",
+         "direction": "Mannheim Hauptbahnhof",
+         "directionFlag": "1",
+         "trainNumber": "RE60",
+         "trainCategory": "TXE"
+        }
+       ],
+       "waitMinimum": 28,
+       "waitMaximum": 32,
+       "alternativeCount": 5
+      },
+      "JourneyStatus": "P",
+      "Product": [
+       {
+        "icon": {
+         "foregroundColor": {
+          "r": 255,
+          "g": 255,
+          "b": 255,
+          "hex": "#FFFFFF"
+         },
+         "backgroundColor": {
+          "r": 0,
+          "g": 0,
+          "b": 0,
+          "hex": "#000000"
+         },
+         "res": "prod_reg"
+        },
+        "operatorInfo": {
+         "name": "DB Regio AG Mitte Region Hessen",
+         "nameS": "DB9",
+         "nameN": "DB9",
+         "nameL": "DB Regio AG Mitte Region Hessen",
+         "id": "1779"
+        },
+        "name": "RB68",
+        "internalName": "    RB68",
+        "displayNumber": "RB68",
+        "num": "237",
+        "line": "RB68",
+        "lineId": "de:rmv:00004127:",
+        "catOut": "RB",
+        "catIn": "TXB",
+        "catCode": "2",
+        "cls": "4",
+        "catOutS": "TXB",
+        "catOutL": "RB",
+        "operatorCode": "DB9",
+        "operator": "DB Regio AG Mitte Region Hessen",
+        "admin": "800574",
+        "matchId": "15311"
+       }
+      ],
+      "JourneyDetail": {
+       "dayOfOperation": "2026-11-28",
+       "ref": "2|#VN#1#ST#1795783910#PI#0#ZI#183434#TA#1#DA#281126#1S#3000010#1T#906#LS#3030051#LT#1032#PU#80#RT#1#CA#TXB#ZE#RB68#ZB#    RB68#PC#2#FR#3000010#FT#906#TO#3030051#TT#1032#"
+      },
+      "Occupancy": [
+       {
+        "name": "SECOND",
+        "raw": 13
+       }
+      ],
+      "idx": 0,
+      "name": "RB68",
+      "number": "RB68",
+      "category": "TXB",
+      "type": "JNY",
+      "reachable": true,
+      "direction": "Heidelberg Bahnhof",
+      "directionFlag": "1",
+      "duration": "PT19M"
+     }
+    ]
+   },
+   "TariffResult": {
+    "fareSetItem": [
+     {
+      "fareItem": [
+       {
+        "ticket": [
+         {
+          "externalContent": {
+           "content": "eyJSTVZUaWNrZXQiOnsiVGV4dExvbmciOiJFaW56ZWxmYWhydCBFcndhY2hzZW5lIiwiVGV4dE1pZGRsZSI6IkVpbnplbGZhaHJ0IEVyd2FjaHNlbmUiLCJUZXh0U2hvcnQiOiJFaW56ZWxmYWhydCBFcndhY2hzZW5lIiwiVmFsaWRGcm9tIjoiMjguMTEuMjAyNiIsIlRhcmlmZkxldmVsUHJpbnQiOiI1IiwiVGFyaWZmTGV2ZWxJbnRlcm4iOiI2OCIsIlByaWNlIjoiMTE1MCIsIlRaQ29kZVN0YXJ0UmVxIjoiNTAwMSIsIlRaQ29kZVN0YXJ0UmVzIjoiNTAwMCIsIlRaTmFtZVN0YXJ0IjoiRnJhbmtmdXJ0IChNYWluKSBIYXVwdGJhaG5ob2YiLCJWaWFJZCI6IjM1MDAiLCJWaWFUZXh0Ijoib2huZSBVbXdlZyIsIlRaQ29kZURlc3RSZXEiOiI0MDAxIiwiVFpDb2RlRGVzdFJlcyI6IjQwMDEiLCJUWk5hbWVEZXN0IjoiRGFybXN0YWR0IEhhdXB0YmFobmhvZiIsIlR5cGVLZXkiOiIzMTAwIiwiU3VidmVudGlvbiI6IjAiLCJUYXJpZmZWZXJzaW9uIjoiNDUiLCJLYXJ0ZW50eXAiOiJLVFlQLUVpbnplbGZhaHJrYXJ0ZSIsIkthcnRlbnR5cEFuemVpZ2VuYW1lIjoiRWluemVsZmFocnQiLCJLQVByb2R1a3RudW1tZXIiOiIxMDE4NSIsIktBSW5mb1RleHQiOiJFaW56ZWxmYWhydCBFcndhY2hzZW5lIiwiVmVyYW50d29ydGxpY2hlciI6IlJNViIsIlZlcmJ1ZW5kZSI6IlJNViIsIkV4cG9ydEF0dHJpYnV0ZSI6IkFUVFItVlRSQi1FaW56ZWxwcmVpcz1FcncufEFUVFItVlRSQi1yZXBsU29ydGVuPTIxMDAgMjMwMCAyNzAwIDM3MDB8QVRUUi1LVFlQLWJpbGxpZ1RyPTEiLCJGcmVpZ2FiZUlkIjoiMjY5NCIsIkZyZWlnYWJlIjoiMjY0NSwgMzUwMCwgMzY3MCwgMzY3NSwgMzcwMCwgMzgwMCwgMzkzMiwgNDAwMCwgNTAwMCwgNTA5MCwgNjU2NywgNjU5MywgNjY0OSwgNjY2NCIsIkZyZWlnYWJlT3ZlcnZpZXciOiJGcmFua2Z1cnQgYS5NLiBtaXQgRmx1Z2hhZmVuO0Rhcm1zdGFkdDtSw7xzc2Vsc2hlaW07RHJlaWVpY2g7TGFuZ2VuIChIZXNzZW4pIn19",
+           "contentType": "LIB_TARIFF"
+          },
+          "name": "Einzelfahrkarte",
+          "desc": "Erwachsene",
+          "price": 1150,
+          "cur": "EUR",
+          "shpCtx": "{\"RMVTicket\":{\"TextLong\":\"Einzelfahrt Erwachsene\",\"TextMiddle\":\"Einzelfahrt Erwachsene\",\"TextShort\":\"Einzelfahrt Erwachsene\",\"ValidFrom\":\"28.11.2026\",\"TariffLevelPrint\":\"5\",\"TariffLevelIntern\":\"68\",\"Price\":\"1150\",\"TZCodeStartReq\":\"5001\",\"TZCodeStartRes\":\"5000\",\"TZNameStart\":\"Frankfurt (Main) Hauptbahnhof\",\"ViaId\":\"3500\",\"ViaText\":\"ohne Umweg\",\"TZCodeDestReq\":\"4001\",\"TZCodeDestRes\":\"4001\",\"TZNameDest\":\"Darmstadt Hauptbahnhof\",\"TypeKey\":\"3100\",\"Subvention\":\"0\",\"TariffVersion\":\"45\",\"Kartentyp\":\"KTYP-Einzelfahrkarte\",\"KartentypAnzeigename\":\"Einzelfahrt\",\"KAProduktnummer\":\"10185\",\"KAInfoText\":\"Einzelfahrt Erwachsene\",\"Verantwortlicher\":\"RMV\",\"Verbuende\":\"RMV\",\"ExportAttribute\":\"ATTR-VTRB-Einzelpreis=Erw.|ATTR-VTRB-replSorten=2100 2300 2700 3700|ATTR-KTYP-billigTr=1\",\"FreigabeId\":\"2694\",\"Freigabe\":\"2645, 3500, 3670, 3675, 3700, 3800, 3932, 4000, 5000, 5090, 6567, 6593, 6649, 6664\",\"FreigabeOverview\":\"Frankfurt a.M. mit Flughafen;Darmstadt;Rüsselsheim;Dreieich;Langen (Hessen)\"}}"
+         },
+         {
+          "externalContent": {
+           "content": "eyJSTVZUaWNrZXQiOnsiVGV4dExvbmciOiJFaW56ZWxmYWhydCBFcncuIFNwYXJQYXNzIiwiVGV4dE1pZGRsZSI6IkVpbnplbGZhaHJ0IEVydy4gU3BhclBhc3MiLCJUZXh0U2hvcnQiOiJFaW56ZWxmYWhydCBFcncuIFNQIiwiUmVtYXJrIjoibnVyIG1pdCBSTVYtU3BhclBhc3MiLCJWYWxpZEZyb20iOiIyOC4xMS4yMDI2IiwiVGFyaWZmTGV2ZWxQcmludCI6IjUiLCJUYXJpZmZMZXZlbEludGVybiI6IjY4IiwiUHJpY2UiOiI4NjUiLCJUWkNvZGVTdGFydFJlcSI6IjUwMDEiLCJUWkNvZGVTdGFydFJlcyI6IjUwMDAiLCJUWk5hbWVTdGFydCI6IkZyYW5rZnVydCAoTWFpbikgSGF1cHRiYWhuaG9mIiwiVmlhSWQiOiIzNTAwIiwiVmlhVGV4dCI6Im9obmUgVW13ZWciLCJUWkNvZGVEZXN0UmVxIjoiNDAwMSIsIlRaQ29kZURlc3RSZXMiOiI0MDAxIiwiVFpOYW1lRGVzdCI6IkRhcm1zdGFkdCBIYXVwdGJhaG5ob2YiLCJUeXBlS2V5IjoiMzU1MCIsIlN1YnZlbnRpb24iOiIwIiwiVGFyaWZmVmVyc2lvbiI6IjQ1IiwiS2FydGVudHlwIjoiS1RZUC1FaW56ZWxmYWhya2FydGUiLCJLYXJ0ZW50eXBBbnplaWdlbmFtZSI6IkVpbnplbGZhaHJ0IiwiS0FQcm9kdWt0bnVtbWVyIjoiMTEyNjYiLCJLQUluZm9UZXh0IjoiRWluemVsZmFocnQgRXJ3YWNoc2VuZSB6dW0gUk1WLVNwYXJQYXNzIiwiVmVyYW50d29ydGxpY2hlciI6IlJNViIsIlZlcmJ1ZW5kZSI6IlJNViIsIkV4cG9ydEF0dHJpYnV0ZSI6IkFUVFItVlRSQi1yZXBsU29ydGVuPTIxNTAgMjM1MCAyNzUwIDM3NTB8QVRUUi1LVFlQLWJpbGxpZ1RyPTEiLCJGcmVpZ2FiZUlkIjoiMjY5NCIsIkZyZWlnYWJlIjoiMjY0NSwgMzUwMCwgMzY3MCwgMzY3NSwgMzcwMCwgMzgwMCwgMzkzMiwgNDAwMCwgNTAwMCwgNTA5MCwgNjU2NywgNjU5MywgNjY0OSwgNjY2NCIsIkZyZWlnYWJlT3ZlcnZpZXciOiJGcmFua2Z1cnQgYS5NLiBtaXQgRmx1Z2hhZmVuO0Rhcm1zdGFkdDtSw7xzc2Vsc2hlaW07RHJlaWVpY2g7TGFuZ2VuIChIZXNzZW4pIn19",
+           "contentType": "LIB_TARIFF"
+          },
+          "name": "Einzelfahrkarte SparPass nur mit RMV-SparPass",
+          "desc": "Erwachsene",
+          "price": 865,
+          "cur": "EUR",
+          "shpCtx": "{\"RMVTicket\":{\"TextLong\":\"Einzelfahrt Erw. SparPass\",\"TextMiddle\":\"Einzelfahrt Erw. SparPass\",\"TextShort\":\"Einzelfahrt Erw. SP\",\"Remark\":\"nur mit RMV-SparPass\",\"ValidFrom\":\"28.11.2026\",\"TariffLevelPrint\":\"5\",\"TariffLevelIntern\":\"68\",\"Price\":\"865\",\"TZCodeStartReq\":\"5001\",\"TZCodeStartRes\":\"5000\",\"TZNameStart\":\"Frankfurt (Main) Hauptbahnhof\",\"ViaId\":\"3500\",\"ViaText\":\"ohne Umweg\",\"TZCodeDestReq\":\"4001\",\"TZCodeDestRes\":\"4001\",\"TZNameDest\":\"Darmstadt Hauptbahnhof\",\"TypeKey\":\"3550\",\"Subvention\":\"0\",\"TariffVersion\":\"45\",\"Kartentyp\":\"KTYP-Einzelfahrkarte\",\"KartentypAnzeigename\":\"Einzelfahrt\",\"KAProduktnummer\":\"11266\",\"KAInfoText\":\"Einzelfahrt Erwachsene zum RMV-SparPass\",\"Verantwortlicher\":\"RMV\",\"Verbuende\":\"RMV\",\"ExportAttribute\":\"ATTR-VTRB-replSorten=2150 2350 2750 3750|ATTR-KTYP-billigTr=1\",\"FreigabeId\":\"2694\",\"Freigabe\":\"2645, 3500, 3670, 3675, 3700, 3800, 3932, 4000, 5000, 5090, 6567, 6593, 6649, 6664\",\"FreigabeOverview\":\"Frankfurt a.M. mit Flughafen;Darmstadt;Rüsselsheim;Dreieich;Langen (Hessen)\"}}"
+         },
+         {
+          "externalContent": {
+           "content": "eyJSTVZUaWNrZXQiOnsiVGV4dExvbmciOiJBbnNjaGx1c3NmYWhydCBLaW5kIHp1ciBaSyBQUzA2IiwiVGV4dE1pZGRsZSI6IkFuc2NobHVzc2ZhaHJ0IEtpbmQgenVyIFpLIFBTMDYiLCJUZXh0U2hvcnQiOiJBbnNjaGx1c3MgS2luZCB6LlpLIFBTMDYiLCJWYWxpZEZyb20iOiIyOC4xMS4yMDI2IiwiVGFyaWZmTGV2ZWxQcmludCI6IjUiLCJUYXJpZmZMZXZlbEludGVybiI6IjY4IiwiUHJpY2UiOiIyMDAiLCJUWkNvZGVTdGFydFJlcSI6IjUwMDEiLCJUWkNvZGVTdGFydFJlcyI6IjUwMDAiLCJUWk5hbWVTdGFydCI6IkZyYW5rZnVydCAoTWFpbikgSGF1cHRiYWhuaG9mIiwiVmlhSWQiOiIzNTAwIiwiVmlhVGV4dCI6Im9obmUgVW13ZWciLCJUWkNvZGVEZXN0UmVxIjoiNDAwMSIsIlRaQ29kZURlc3RSZXMiOiI0MDAxIiwiVFpOYW1lRGVzdCI6IkRhcm1zdGFkdCBIYXVwdGJhaG5ob2YiLCJUeXBlS2V5IjoiMTIxNiIsIlN1YnZlbnRpb24iOiIwIiwiVGFyaWZmVmVyc2lvbiI6IjQ1IiwiS2FydGVudHlwIjoiS1RZUC1FaW56ZWxmYWhya2FydGUiLCJLYXJ0ZW50eXBBbnplaWdlbmFtZSI6IkVpbnplbGZhaHJ0IiwiS0FQcm9kdWt0bnVtbWVyIjoiMTAxMjEiLCJLQUluZm9UZXh0IjoiQW5zY2hsdXNzIEtpbmQgUFMwNiIsIlZlcmFudHdvcnRsaWNoZXIiOiJSTVYiLCJWZXJidWVuZGUiOiJSTVYiLCJFeHBvcnRBdHRyaWJ1dGUiOiJBVFRSLVZUUkItcmVwbFNvcnRlbj0zMzAwfEFUVFItS1RZUC1iaWxsaWdUcj0xIiwiRnJlaWdhYmVJZCI6IjI2OTQiLCJGcmVpZ2FiZSI6IjI2NDUsIDM1MDAsIDM2NzAsIDM2NzUsIDM3MDAsIDM4MDAsIDM5MzIsIDQwMDAsIDUwMDAsIDUwOTAsIDY1NjcsIDY1OTMsIDY2NDksIDY2NjQiLCJGcmVpZ2FiZU92ZXJ2aWV3IjoiRnJhbmtmdXJ0IGEuTS4gbWl0IEZsdWdoYWZlbjtEYXJtc3RhZHQ7UsO8c3NlbHNoZWltO0RyZWllaWNoO0xhbmdlbiAoSGVzc2VuKSJ9fQ==",
+           "contentType": "LIB_TARIFF"
+          },
+          "name": "Anschlussfahrkarte zur Zeitkarte der PS 06",
+          "desc": "Kinder",
+          "price": 200,
+          "cur": "EUR",
+          "shpCtx": "{\"RMVTicket\":{\"TextLong\":\"Anschlussfahrt Kind zur ZK PS06\",\"TextMiddle\":\"Anschlussfahrt Kind zur ZK PS06\",\"TextShort\":\"Anschluss Kind z.ZK PS06\",\"ValidFrom\":\"28.11.2026\",\"TariffLevelPrint\":\"5\",\"TariffLevelIntern\":\"68\",\"Price\":\"200\",\"TZCodeStartReq\":\"5001\",\"TZCodeStartRes\":\"5000\",\"TZNameStart\":\"Frankfurt (Main) Hauptbahnhof\",\"ViaId\":\"3500\",\"ViaText\":\"ohne Umweg\",\"TZCodeDestReq\":\"4001\",\"TZCodeDestRes\":\"4001\",\"TZNameDest\":\"Darmstadt Hauptbahnhof\",\"TypeKey\":\"1216\",\"Subvention\":\"0\",\"TariffVersion\":\"45\",\"Kartentyp\":\"KTYP-Einzelfahrkarte\",\"KartentypAnzeigename\":\"Einzelfahrt\",\"KAProduktnummer\":\"10121\",\"KAInfoText\":\"Anschluss Kind PS06\",\"Verantwortlicher\":\"RMV\",\"Verbuende\":\"RMV\",\"ExportAttribute\":\"ATTR-VTRB-replSorten=3300|ATTR-KTYP-billigTr=1\",\"FreigabeId\":\"2694\",\"Freigabe\":\"2645, 3500, 3670, 3675, 3700, 3800, 3932, 4000, 5000, 5090, 6567, 6593, 6649, 6664\",\"FreigabeOverview\":\"Frankfurt a.M. mit Flughafen;Darmstadt;Rüsselsheim;Dreieich;Langen (Hessen)\"}}"
+         }
+        ],
+        "name": "3500",
+        "desc": "ohne Umweg"
+       }
+      ],
+      "name": "Einzelfahrt"
+     },
+     {
+      "fareItem": [
+       {
+        "ticket": [
+         {
+          "externalContent": {
+           "content": "eyJSTVZUaWNrZXQiOnsiVGV4dExvbmciOiJUYWdlc2thcnRlIEVyd2FjaHNlbmUiLCJUZXh0TWlkZGxlIjoiVGFnZXNrYXJ0ZSBFcndhY2hzZW5lIiwiVGV4dFNob3J0IjoiVGFnZXNrYXJ0ZSBFcndhY2hzZW5lIiwiVmFsaWRGcm9tIjoiMjguMTEuMjAyNiIsIlRhcmlmZkxldmVsUHJpbnQiOiI1IiwiVGFyaWZmTGV2ZWxJbnRlcm4iOiI2OCIsIlByaWNlIjoiMjI0MCIsIlRaQ29kZVN0YXJ0UmVxIjoiNTAwMSIsIlRaQ29kZVN0YXJ0UmVzIjoiNTAwMCIsIlRaTmFtZVN0YXJ0IjoiRnJhbmtmdXJ0IChNYWluKSBIYXVwdGJhaG5ob2YiLCJWaWFJZCI6IjM1MDAiLCJWaWFUZXh0Ijoib2huZSBVbXdlZyIsIlRaQ29kZURlc3RSZXEiOiI0MDAxIiwiVFpDb2RlRGVzdFJlcyI6IjQwMDEiLCJUWk5hbWVEZXN0IjoiRGFybXN0YWR0IEhhdXB0YmFobmhvZiIsIlR5cGVLZXkiOiIxODAwIiwiU3VidmVudGlvbiI6IjAiLCJUYXJpZmZWZXJzaW9uIjoiNDUiLCJLYXJ0ZW50eXAiOiJLVFlQLVRhZ2Vza2FydGUiLCJLYXJ0ZW50eXBBbnplaWdlbmFtZSI6IlRhZ2Vza2FydGVuIiwiS0FQcm9kdWt0bnVtbWVyIjoiMTAxODIiLCJLQUluZm9UZXh0IjoiVGFnZXNrYXJ0ZSBFcndhY2hzZW5lIiwiVmVyYW50d29ydGxpY2hlciI6IlJNViIsIlZlcmJ1ZW5kZSI6IlJNViIsIkV4cG9ydEF0dHJpYnV0ZSI6IkFUVFItVlRSQi1BdXNnYWJlYXJ0PVBhcGllcl8xfEFUVFItVlRSQi1Gcmc9MyIsIkZyZWlnYWJlSWQiOiIyNjk0IiwiRnJlaWdhYmUiOiIyNjQ1LCAzNTAwLCAzNjcwLCAzNjc1LCAzNzAwLCAzODAwLCAzOTMyLCA0MDAwLCA1MDAwLCA1MDkwLCA2NTY3LCA2NTkzLCA2NjQ5LCA2NjY0IiwiRnJlaWdhYmVPdmVydmlldyI6IkZyYW5rZnVydCBhLk0uIG1pdCBGbHVnaGFmZW47RGFybXN0YWR0O1LDvHNzZWxzaGVpbTtEcmVpZWljaDtMYW5nZW4gKEhlc3NlbikifX0=",
+           "contentType": "LIB_TARIFF"
+          },
+          "name": "Tageskarte",
+          "desc": "Erwachsene",
+          "price": 2240,
+          "cur": "EUR",
+          "shpCtx": "{\"RMVTicket\":{\"TextLong\":\"Tageskarte Erwachsene\",\"TextMiddle\":\"Tageskarte Erwachsene\",\"TextShort\":\"Tageskarte Erwachsene\",\"ValidFrom\":\"28.11.2026\",\"TariffLevelPrint\":\"5\",\"TariffLevelIntern\":\"68\",\"Price\":\"2240\",\"TZCodeStartReq\":\"5001\",\"TZCodeStartRes\":\"5000\",\"TZNameStart\":\"Frankfurt (Main) Hauptbahnhof\",\"ViaId\":\"3500\",\"ViaText\":\"ohne Umweg\",\"TZCodeDestReq\":\"4001\",\"TZCodeDestRes\":\"4001\",\"TZNameDest\":\"Darmstadt Hauptbahnhof\",\"TypeKey\":\"1800\",\"Subvention\":\"0\",\"TariffVersion\":\"45\",\"Kartentyp\":\"KTYP-Tageskarte\",\"KartentypAnzeigename\":\"Tageskarten\",\"KAProduktnummer\":\"10182\",\"KAInfoText\":\"Tageskarte Erwachsene\",\"Verantwortlicher\":\"RMV\",\"Verbuende\":\"RMV\",\"ExportAttribute\":\"ATTR-VTRB-Ausgabeart=Papier_1|ATTR-VTRB-Frg=3\",\"FreigabeId\":\"2694\",\"Freigabe\":\"2645, 3500, 3670, 3675, 3700, 3800, 3932, 4000, 5000, 5090, 6567, 6593, 6649, 6664\",\"FreigabeOverview\":\"Frankfurt a.M. mit Flughafen;Darmstadt;Rüsselsheim;Dreieich;Langen (Hessen)\"}}"
+         },
+         {
+          "externalContent": {
+           "content": "eyJSTVZUaWNrZXQiOnsiVGV4dExvbmciOiJUYWdlc2thcnRlIEVydy4gU3BhclBhc3MiLCJUZXh0TWlkZGxlIjoiVGFnZXNrYXJ0ZSBFcncuIFNwYXJQYXNzIiwiVGV4dFNob3J0IjoiVGFnZXNrYXJ0ZSBFcncuIFNQIiwiUmVtYXJrIjoibnVyIG1pdCBSTVYtU3BhclBhc3MiLCJWYWxpZEZyb20iOiIyOC4xMS4yMDI2IiwiVGFyaWZmTGV2ZWxQcmludCI6IjUiLCJUYXJpZmZMZXZlbEludGVybiI6IjY4IiwiUHJpY2UiOiIxNjgwIiwiVFpDb2RlU3RhcnRSZXEiOiI1MDAxIiwiVFpDb2RlU3RhcnRSZXMiOiI1MDAwIiwiVFpOYW1lU3RhcnQiOiJGcmFua2Z1cnQgKE1haW4pIEhhdXB0YmFobmhvZiIsIlZpYUlkIjoiMzUwMCIsIlZpYVRleHQiOiJvaG5lIFVtd2VnIiwiVFpDb2RlRGVzdFJlcSI6IjQwMDEiLCJUWkNvZGVEZXN0UmVzIjoiNDAwMSIsIlRaTmFtZURlc3QiOiJEYXJtc3RhZHQgSGF1cHRiYWhuaG9mIiwiVHlwZUtleSI6IjE4NTAiLCJTdWJ2ZW50aW9uIjoiMCIsIlRhcmlmZlZlcnNpb24iOiI0NSIsIkthcnRlbnR5cCI6IktUWVAtVGFnZXNrYXJ0ZSIsIkthcnRlbnR5cEFuemVpZ2VuYW1lIjoiVGFnZXNrYXJ0ZW4iLCJLQVByb2R1a3RudW1tZXIiOiIxMTI2NyIsIktBSW5mb1RleHQiOiJUYWdlc2thcnRlIEVyd2FjaHNlbmUgenVtIFJNVi1TcGFyUGFzcyIsIlZlcmFudHdvcnRsaWNoZXIiOiJSTVYiLCJWZXJidWVuZGUiOiJSTVYiLCJFeHBvcnRBdHRyaWJ1dGUiOiJBVFRSLVZUUkItQXVzZ2FiZWFydD1QYXBpZXJfMXxBVFRSLVZUUkItRnJnPTMiLCJGcmVpZ2FiZUlkIjoiMjY5NCIsIkZyZWlnYWJlIjoiMjY0NSwgMzUwMCwgMzY3MCwgMzY3NSwgMzcwMCwgMzgwMCwgMzkzMiwgNDAwMCwgNTAwMCwgNTA5MCwgNjU2NywgNjU5MywgNjY0OSwgNjY2NCIsIkZyZWlnYWJlT3ZlcnZpZXciOiJGcmFua2Z1cnQgYS5NLiBtaXQgRmx1Z2hhZmVuO0Rhcm1zdGFkdDtSw7xzc2Vsc2hlaW07RHJlaWVpY2g7TGFuZ2VuIChIZXNzZW4pIn19",
+           "contentType": "LIB_TARIFF"
+          },
+          "name": "Tageskarte SparPass nur mit RMV-SparPass",
+          "desc": "Erwachsene",
+          "price": 1680,
+          "cur": "EUR",
+          "shpCtx": "{\"RMVTicket\":{\"TextLong\":\"Tageskarte Erw. SparPass\",\"TextMiddle\":\"Tageskarte Erw. SparPass\",\"TextShort\":\"Tageskarte Erw. SP\",\"Remark\":\"nur mit RMV-SparPass\",\"ValidFrom\":\"28.11.2026\",\"TariffLevelPrint\":\"5\",\"TariffLevelIntern\":\"68\",\"Price\":\"1680\",\"TZCodeStartReq\":\"5001\",\"TZCodeStartRes\":\"5000\",\"TZNameStart\":\"Frankfurt (Main) Hauptbahnhof\",\"ViaId\":\"3500\",\"ViaText\":\"ohne Umweg\",\"TZCodeDestReq\":\"4001\",\"TZCodeDestRes\":\"4001\",\"TZNameDest\":\"Darmstadt Hauptbahnhof\",\"TypeKey\":\"1850\",\"Subvention\":\"0\",\"TariffVersion\":\"45\",\"Kartentyp\":\"KTYP-Tageskarte\",\"KartentypAnzeigename\":\"Tageskarten\",\"KAProduktnummer\":\"11267\",\"KAInfoText\":\"Tageskarte Erwachsene zum RMV-SparPass\",\"Verantwortlicher\":\"RMV\",\"Verbuende\":\"RMV\",\"ExportAttribute\":\"ATTR-VTRB-Ausgabeart=Papier_1|ATTR-VTRB-Frg=3\",\"FreigabeId\":\"2694\",\"Freigabe\":\"2645, 3500, 3670, 3675, 3700, 3800, 3932, 4000, 5000, 5090, 6567, 6593, 6649, 6664\",\"FreigabeOverview\":\"Frankfurt a.M. mit Flughafen;Darmstadt;Rüsselsheim;Dreieich;Langen (Hessen)\"}}"
+         },
+         {
+          "externalContent": {
+           "content": "eyJSTVZUaWNrZXQiOnsiVGV4dExvbmciOiJIZXNzZW50aWNrZXQgYmlzIHp1IDUgUGVyc29uZW4iLCJUZXh0TWlkZGxlIjoiSGVzc2VudGlja2V0IGJpcyB6dSA1IFBlcnNvbmVuIiwiVGV4dFNob3J0IjoiSGVzc2VudGlja2V0IGJpcyA1IFBlcnMuIiwiVmFsaWRGcm9tIjoiMjguMTEuMjAyNiIsIlRhcmlmZkxldmVsUHJpbnQiOiI1MCIsIlRhcmlmZkxldmVsSW50ZXJuIjoiOTUiLCJQcmljZSI6IjQzNTAiLCJUWkNvZGVTdGFydFJlcSI6IjUwMDEiLCJUWkNvZGVTdGFydFJlcyI6Ijk5OTAiLCJUWk5hbWVTdGFydCI6IkZyYW5rZnVydCAoTWFpbikgSGF1cHRiYWhuaG9mIiwiVmlhSWQiOiIzNTAwIiwiVmlhVGV4dCI6Im9obmUgVW13ZWciLCJUWkNvZGVEZXN0UmVxIjoiNDAwMSIsIlRaQ29kZURlc3RSZXMiOiI5OTkwIiwiVFpOYW1lRGVzdCI6IkRhcm1zdGFkdCBIYXVwdGJhaG5ob2YiLCJUeXBlS2V5IjoiMTc1MCIsIlN1YnZlbnRpb24iOiIwIiwiVGFyaWZmVmVyc2lvbiI6IjQ1IiwiS2FydGVudHlwIjoiS1RZUC1UYWdlc2thcnRlIiwiS2FydGVudHlwQW56ZWlnZW5hbWUiOiJUYWdlc2thcnRlbiIsIktBUHJvZHVrdG51bW1lciI6IjEwMTgxIiwiS0FJbmZvVGV4dCI6Ikhlc3NlbnRpY2tldCBiaXMgNSBQZXJzb25lbiIsIlZlcmFudHdvcnRsaWNoZXIiOiJSTVYiLCJWZXJidWVuZGUiOiJSTVYiLCJFeHBvcnRBdHRyaWJ1dGUiOiJBVFRSLVZUUkItQXVzZ2FiZWFydD1QYXBpZXJfMXxBVFRSLVZUUkItRnJnPTIiLCJGcmVpZ2FiZUlkIjoiMjAyNzIiLCJGcmVpZ2FiZSI6IiQoQWxsZVRHKSIsIkZyZWlnYWJlT3ZlcnZpZXciOiJOZXR6d2lya3VuZyJ9fQ==",
+           "contentType": "LIB_TARIFF"
+          },
+          "name": "Hessenticket bis 5 Personen",
+          "desc": "Erw. und Kinder",
+          "price": 4350,
+          "cur": "EUR",
+          "shpCtx": "{\"RMVTicket\":{\"TextLong\":\"Hessenticket bis zu 5 Personen\",\"TextMiddle\":\"Hessenticket bis zu 5 Personen\",\"TextShort\":\"Hessenticket bis 5 Pers.\",\"ValidFrom\":\"28.11.2026\",\"TariffLevelPrint\":\"50\",\"TariffLevelIntern\":\"95\",\"Price\":\"4350\",\"TZCodeStartReq\":\"5001\",\"TZCodeStartRes\":\"9990\",\"TZNameStart\":\"Frankfurt (Main) Hauptbahnhof\",\"ViaId\":\"3500\",\"ViaText\":\"ohne Umweg\",\"TZCodeDestReq\":\"4001\",\"TZCodeDestRes\":\"9990\",\"TZNameDest\":\"Darmstadt Hauptbahnhof\",\"TypeKey\":\"1750\",\"Subvention\":\"0\",\"TariffVersion\":\"45\",\"Kartentyp\":\"KTYP-Tageskarte\",\"KartentypAnzeigename\":\"Tageskarten\",\"KAProduktnummer\":\"10181\",\"KAInfoText\":\"Hessenticket bis 5 Personen\",\"Verantwortlicher\":\"RMV\",\"Verbuende\":\"RMV\",\"ExportAttribute\":\"ATTR-VTRB-Ausgabeart=Papier_1|ATTR-VTRB-Frg=2\",\"FreigabeId\":\"20272\",\"Freigabe\":\"$(AlleTG)\",\"FreigabeOverview\":\"Netzwirkung\"}}"
+         }
+        ],
+        "name": "3500",
+        "desc": "ohne Umweg"
+       }
+      ],
+      "name": "Tageskarten"
+     },
+     {
+      "fareItem": [
+       {
+        "ticket": [
+         {
+          "externalContent": {
+           "content": "eyJSTVZUaWNrZXQiOnsiVGV4dExvbmciOiJEZXV0c2NobGFuZC1UaWNrZXQiLCJUZXh0TWlkZGxlIjoiRGV1dHNjaGxhbmQtVGlja2V0IiwiVGV4dFNob3J0IjoiRGV1dHNjaGxhbmQtVGlja2V0IiwiUmVtYXJrIjoiMTItZmFjaGUgQWJidWNodW5nIiwiVmFsaWRGcm9tIjoiMjguMTEuMjAyNiIsIlRhcmlmZkxldmVsUHJpbnQiOiI5OSIsIlRhcmlmZkxldmVsSW50ZXJuIjoiMTAwIiwiUHJpY2UiOiI3NTYwMCIsIlRaQ29kZVN0YXJ0UmVxIjoiNTAwMSIsIlRaQ29kZVN0YXJ0UmVzIjoiOTkwMCIsIlRaTmFtZVN0YXJ0IjoiRnJhbmtmdXJ0IChNYWluKSBIYXVwdGJhaG5ob2YiLCJWaWFJZCI6IjM1MDAiLCJWaWFUZXh0Ijoib2huZSBVbXdlZyIsIlRaQ29kZURlc3RSZXEiOiI0MDAxIiwiVFpDb2RlRGVzdFJlcyI6Ijk5MDAiLCJUWk5hbWVEZXN0IjoiRGFybXN0YWR0IEhhdXB0YmFobmhvZiIsIlR5cGVLZXkiOiIxMjYwIiwiU3VidmVudGlvbiI6IjAiLCJUYXJpZmZWZXJzaW9uIjoiNDUiLCJtaW5WVkYiOiIwMS4wMS4yMDI3IiwibWluTktGIjoiMDEuMDEuMjAyNyIsIkthcnRlbnR5cCI6IktUWVAtRGV1dHNjaGxhbmR0aWNrZXQiLCJLYXJ0ZW50eXBBbnplaWdlbmFtZSI6IkRldXRzY2hsYW5kLVRpY2tldHMiLCJLQVByb2R1a3RudW1tZXIiOiI4OTg5IiwiS0FJbmZvVGV4dCI6IkRldXRzY2hsYW5kLVRpY2tldCIsIlZlcmFudHdvcnRsaWNoZXIiOiJSTVYiLCJWZXJidWVuZGUiOiJSTVYiLCJFeHBvcnRBdHRyaWJ1dGUiOiJBVFRSLVZUUkItQXVzZ2FiZWFydD1lVGlja2V0fEFUVFItVlRSQi1taW5OS0Y9MnxBVFRSLVZUUkItbWluVlZGPTUiLCJGcmVpZ2FiZUlkIjoiMjIyMzQiLCJGcmVpZ2FiZSI6IiQoQWxsZVRHKSIsIkZyZWlnYWJlT3ZlcnZpZXciOiJOZXR6d2lya3VuZyJ9fQ==",
+           "contentType": "LIB_TARIFF"
+          },
+          "name": "Deutschland-Ticket 12-fache Abbuchung",
+          "desc": "Erwachsene",
+          "price": 75600,
+          "cur": "EUR",
+          "shpCtx": "{\"RMVTicket\":{\"TextLong\":\"Deutschland-Ticket\",\"TextMiddle\":\"Deutschland-Ticket\",\"TextShort\":\"Deutschland-Ticket\",\"Remark\":\"12-fache Abbuchung\",\"ValidFrom\":\"28.11.2026\",\"TariffLevelPrint\":\"99\",\"TariffLevelIntern\":\"100\",\"Price\":\"75600\",\"TZCodeStartReq\":\"5001\",\"TZCodeStartRes\":\"9900\",\"TZNameStart\":\"Frankfurt (Main) Hauptbahnhof\",\"ViaId\":\"3500\",\"ViaText\":\"ohne Umweg\",\"TZCodeDestReq\":\"4001\",\"TZCodeDestRes\":\"9900\",\"TZNameDest\":\"Darmstadt Hauptbahnhof\",\"TypeKey\":\"1260\",\"Subvention\":\"0\",\"TariffVersion\":\"45\",\"minVVF\":\"01.01.2027\",\"minNKF\":\"01.01.2027\",\"Kartentyp\":\"KTYP-Deutschlandticket\",\"KartentypAnzeigename\":\"Deutschland-Tickets\",\"KAProduktnummer\":\"8989\",\"KAInfoText\":\"Deutschland-Ticket\",\"Verantwortlicher\":\"RMV\",\"Verbuende\":\"RMV\",\"ExportAttribute\":\"ATTR-VTRB-Ausgabeart=eTicket|ATTR-VTRB-minNKF=2|ATTR-VTRB-minVVF=5\",\"FreigabeId\":\"22234\",\"Freigabe\":\"$(AlleTG)\",\"FreigabeOverview\":\"Netzwirkung\"}}"
+         },
+         {
+          "externalContent": {
+           "content": "eyJSTVZUaWNrZXQiOnsiVGV4dExvbmciOiJIZXNzZW5wYXNzIG1vYmlsIiwiVGV4dE1pZGRsZSI6Ikhlc3NlbnBhc3MgbW9iaWwiLCJUZXh0U2hvcnQiOiJIZXNzZW5wYXNzIG1vYmlsIiwiUmVtYXJrIjoiQmV6dWdzYmVyZWNodGlndW5nIDEyLWZhY2hlIEFiYnVjaHVuZyIsIlZhbGlkRnJvbSI6IjI4LjExLjIwMjYiLCJUYXJpZmZMZXZlbFByaW50IjoiOTkiLCJUYXJpZmZMZXZlbEludGVybiI6IjEwMCIsIlByaWNlIjoiNTI4MDAiLCJUWkNvZGVTdGFydFJlcSI6IjUwMDEiLCJUWkNvZGVTdGFydFJlcyI6Ijk5MDAiLCJUWk5hbWVTdGFydCI6IkZyYW5rZnVydCAoTWFpbikgSGF1cHRiYWhuaG9mIiwiVmlhSWQiOiIzNTAwIiwiVmlhVGV4dCI6Im9obmUgVW13ZWciLCJUWkNvZGVEZXN0UmVxIjoiNDAwMSIsIlRaQ29kZURlc3RSZXMiOiI5OTAwIiwiVFpOYW1lRGVzdCI6IkRhcm1zdGFkdCBIYXVwdGJhaG5ob2YiLCJUeXBlS2V5IjoiMTM2MCIsIlN1YnZlbnRpb24iOiIyMjgwMCIsIlRhcmlmZlZlcnNpb24iOiI0NSIsIm1pblZWRiI6IjAxLjAxLjIwMjciLCJtaW5OS0YiOiIwMS4wMS4yMDI3IiwiS2FydGVudHlwIjoiS1RZUC1EZXV0c2NobGFuZHRpY2tldCIsIkthcnRlbnR5cEFuemVpZ2VuYW1lIjoiRGV1dHNjaGxhbmQtVGlja2V0cyIsIktBUHJvZHVrdG51bW1lciI6IjExMzkwIiwiS0FJbmZvVGV4dCI6IkRldXRzY2hsYW5kLVRpY2tldCIsIlZlcmFudHdvcnRsaWNoZXIiOiJSTVYiLCJWZXJidWVuZGUiOiJSTVYiLCJFeHBvcnRBdHRyaWJ1dGUiOiJBVFRSLVNSVEUtTkFDSFdFSVMtU09aSUFMPVNvemlhbHBhc3NfSGVzc2VuXzk5OTl8QVRUUi1WVFJCLUF1c2dhYmVhcnQ9ZVRpY2tldHxBVFRSLVZUUkItbWluTktGPTJ8QVRUUi1WVFJCLW1pblZWRj01IiwiRnJlaWdhYmVJZCI6IjIyMjM0IiwiRnJlaWdhYmUiOiIkKEFsbGVURykiLCJGcmVpZ2FiZU92ZXJ2aWV3IjoiTmV0endpcmt1bmcifX0=",
+           "contentType": "LIB_TARIFF"
+          },
+          "name": "Hessenpass mobil Bezugsberechtigung 12-fache Abbuchung",
+          "desc": "Erwachsene",
+          "price": 52800,
+          "cur": "EUR",
+          "shpCtx": "{\"RMVTicket\":{\"TextLong\":\"Hessenpass mobil\",\"TextMiddle\":\"Hessenpass mobil\",\"TextShort\":\"Hessenpass mobil\",\"Remark\":\"Bezugsberechtigung 12-fache Abbuchung\",\"ValidFrom\":\"28.11.2026\",\"TariffLevelPrint\":\"99\",\"TariffLevelIntern\":\"100\",\"Price\":\"52800\",\"TZCodeStartReq\":\"5001\",\"TZCodeStartRes\":\"9900\",\"TZNameStart\":\"Frankfurt (Main) Hauptbahnhof\",\"ViaId\":\"3500\",\"ViaText\":\"ohne Umweg\",\"TZCodeDestReq\":\"4001\",\"TZCodeDestRes\":\"9900\",\"TZNameDest\":\"Darmstadt Hauptbahnhof\",\"TypeKey\":\"1360\",\"Subvention\":\"22800\",\"TariffVersion\":\"45\",\"minVVF\":\"01.01.2027\",\"minNKF\":\"01.01.2027\",\"Kartentyp\":\"KTYP-Deutschlandticket\",\"KartentypAnzeigename\":\"Deutschland-Tickets\",\"KAProduktnummer\":\"11390\",\"KAInfoText\":\"Deutschland-Ticket\",\"Verantwortlicher\":\"RMV\",\"Verbuende\":\"RMV\",\"ExportAttribute\":\"ATTR-SRTE-NACHWEIS-SOZIAL=Sozialpass_Hessen_9999|ATTR-VTRB-Ausgabeart=eTicket|ATTR-VTRB-minNKF=2|ATTR-VTRB-minVVF=5\",\"FreigabeId\":\"22234\",\"Freigabe\":\"$(AlleTG)\",\"FreigabeOverview\":\"Netzwirkung\"}}"
+         }
+        ],
+        "name": "3500",
+        "desc": "ohne Umweg"
+       }
+      ],
+      "name": "Deutschland-Tickets"
+     }
+    ]
+   },
+   "calculation": "INITIAL",
+   "Occupancy": [
+    {
+     "name": "SECOND",
+     "raw": 13
+    }
+   ],
+   "TripStatus": {
+    "hintCode": 0
+   },
+   "idx": 0,
+   "tripId": "DirectConReq-0",
+   "ctxRecon": "¶HKI¶T$A=1@O=Frankfurt (Main) Hauptbahnhof@L=3000010@a=128@$A=1@O=Darmstadt Hauptbahnhof@L=3004734@a=128@$202611280906$202611280925$    RB68$$1$$$$$$¶KC¶#VE#2#CF#100#CA#0#CM#0#SICT#0#AM#81#AM2#0#RT#15#¶KRCC¶#VE#1#",
+   "duration": "PT19M",
+   "rtDuration": "PT19M",
+   "checksum": "b24f55dd_3"
+  }
+ ],
+ "TechnicalMessages": {
+  "TechnicalMessage": [
+   {
+    "value": "2026-11-28 08:49:12",
+    "key": "requestTime"
+   },
+   {
+    "value": "ttp=17044#17421 pplanid0=1795783910 plancode0=zf50o pplanid1=1716290195 pplanid2=1795789432 pplanid3=1794462841 planid=1795783910 planid0=1795783910 planid_adr=1716290195 plancode_adr=n4b9x planid_poi=1795789432 plancode_poi=zf992 planid_lmk=1794462841 plancode_lmk=ynuob srvv=5.45.RMV.X.I.JPL.7.2.1.00 (customer/hcurmv/release/26.3.0.0) [2026-08-13] tlibv=TRFVER: rel/hessen/4.00.2 2026-08-13 11:01:35 +0200 RMV/NVV_TARIF | RMV-TRK: 4.5.1 + NVV_TARIF v2 + Relay_EnrichmentProxy v1 tdatv=45|46 tdatsv=4502-20260424_1556|4601-20261111_1707 tarttp0=16785#17148 tarttp1=17149#17512 jno=1",
+    "key": "backendInfo"
+   }
+  ]
+ },
+ "serverVersion": "2.39.1",
+ "dialectVersion": "2.39",
+ "planRtTs": "2026-11-28T08:49:03.000+01:00",
+ "requestId": "fwke5qig4wg8pmcs"
+}

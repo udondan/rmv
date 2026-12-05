@@ -1,0 +1,821 @@
+{
+ "Arrival": [
+  {
+   "JourneyDetailRef": {
+    "ref": "2|#VN#1#ST#1795783910#PI#0#ZI#179619#TA#3#DA#281126#1S#3006101#1T#803#LS#3004647#LT#912#PU#80#RT#1#CA#S42#ZE#S2#ZB#      S2#PC#3#FR#3006101#FT#803#TO#3004647#TT#912#"
+   },
+   "JourneyStatus": "P",
+   "ProductAtStop": {
+    "icon": {
+     "foregroundColor": {
+      "r": 255,
+      "g": 255,
+      "b": 255,
+      "hex": "#FFFFFF"
+     },
+     "backgroundColor": {
+      "r": 0,
+      "g": 151,
+      "b": 87,
+      "hex": "#009757"
+     },
+     "res": "prod_comm_t"
+    },
+    "operatorInfo": {
+     "name": "DB Regio AG S-Bahn Rhein-Main",
+     "nameS": "DBR",
+     "nameN": "DBRSBRM",
+     "nameL": "DB Regio AG S-Bahn Rhein-Main",
+     "id": "2251"
+    },
+    "name": "S2",
+    "internalName": "      S2",
+    "displayNumber": "S2",
+    "num": "745",
+    "line": "S2",
+    "lineId": "de:rmv:00001315:",
+    "catOut": "S",
+    "catIn": "S42",
+    "catCode": "3",
+    "cls": "8",
+    "catOutS": "S42",
+    "catOutL": "S-Bahn",
+    "operatorCode": "DBR",
+    "operator": "DB Regio AG S-Bahn Rhein-Main",
+    "admin": "800528",
+    "matchId": "35221"
+   },
+   "Product": [
+    {
+     "icon": {
+      "foregroundColor": {
+       "r": 255,
+       "g": 255,
+       "b": 255,
+       "hex": "#FFFFFF"
+      },
+      "backgroundColor": {
+       "r": 0,
+       "g": 151,
+       "b": 87,
+       "hex": "#009757"
+      },
+      "res": "prod_comm_t"
+     },
+     "operatorInfo": {
+      "name": "DB Regio AG S-Bahn Rhein-Main",
+      "nameS": "DBR",
+      "nameN": "DBRSBRM",
+      "nameL": "DB Regio AG S-Bahn Rhein-Main",
+      "id": "2251"
+     },
+     "name": "S2",
+     "internalName": "      S2",
+     "displayNumber": "S2",
+     "num": "745",
+     "line": "S2",
+     "lineId": "de:rmv:00001315:",
+     "catOut": "S",
+     "catIn": "S42",
+     "catCode": "3",
+     "cls": "8",
+     "catOutS": "S42",
+     "catOutL": "S-Bahn",
+     "operatorCode": "DBR",
+     "operator": "DB Regio AG S-Bahn Rhein-Main",
+     "admin": "800528",
+     "routeIdxFrom": 10,
+     "routeIdxTo": 11,
+     "matchId": "35221"
+    }
+   ],
+   "Notes": {
+    "Note": [
+     {
+      "value": "Fahrzeuggebundene Einstiegshilfe vorhanden",
+      "key": "EH",
+      "type": "A",
+      "priority": 560,
+      "routeIdxFrom": 0,
+      "routeIdxTo": 11,
+      "txtN": "Fahrzeuggebundene Einstiegshilfe vorhanden"
+     },
+     {
+      "value": "Klimaanlage",
+      "key": "KL",
+      "type": "A",
+      "priority": 610,
+      "routeIdxFrom": 0,
+      "routeIdxTo": 11,
+      "txtN": "Klimaanlage"
+     },
+     {
+      "value": "06412000",
+      "key": "GK",
+      "type": "I",
+      "txtN": "06412000"
+     }
+    ]
+   },
+   "Messages": {
+    "Message": [
+     {
+      "affectedStops": {
+       "StopLocation": [
+        {
+         "altId": [
+          "de:06439:6101"
+         ],
+         "id": "A=1@O=Niedernhausen Bahnhof@X=8312316@Y=50159997@U=80@L=3006101@",
+         "extId": "3006101",
+         "name": "Niedernhausen Bahnhof",
+         "lon": 8.312316,
+         "lat": 50.159997,
+         "products": 204
+        },
+        {
+         "LocationNotes": {
+          "LocationNote": [
+           {
+            "value": "",
+            "key": "WS",
+            "type": "A",
+            "txtN": ""
+           },
+           {
+            "value": "",
+            "key": "IS",
+            "type": "A",
+            "txtN": ""
+           },
+           {
+            "value": "06438001",
+            "key": "GK",
+            "type": "I",
+            "txtN": "06438001"
+           }
+          ]
+         },
+         "altId": [
+          "de:06438:4647"
+         ],
+         "id": "A=1@O=Dietzenbach Bahnhof@X=8785059@Y=50008043@U=80@L=3004647@",
+         "extId": "3004647",
+         "name": "Dietzenbach Bahnhof",
+         "lon": 8.785059,
+         "lat": 50.008043,
+         "products": 72
+        }
+       ]
+      },
+      "validFromStop": {
+       "altId": [
+        "de:06439:6101"
+       ],
+       "name": "Niedernhausen Bahnhof",
+       "id": "A=1@O=Niedernhausen Bahnhof@X=8312316@Y=50159997@U=80@L=3006101@",
+       "extId": "3006101",
+       "routeIdx": 0,
+       "lon": 8.312316,
+       "lat": 50.159997
+      },
+      "validToStop": {
+       "altId": [
+        "de:06438:4647"
+       ],
+       "name": "Dietzenbach Bahnhof",
+       "id": "A=1@O=Dietzenbach Bahnhof@X=8785059@Y=50008043@U=80@L=3004647@",
+       "extId": "3004647",
+       "routeIdx": 25,
+       "lon": 8.785059,
+       "lat": 50.008043
+      },
+      "channel": [
+       {
+        "name": "TIMETABLE",
+        "validFromTime": "10:42:00",
+        "validFromDate": "2026-11-27",
+        "validToTime": "23:59:00",
+        "validToDate": "2026-12-13"
+       },
+       {
+        "name": "RSS",
+        "validFromTime": "10:42:00",
+        "validFromDate": "2026-11-27",
+        "validToTime": "23:59:00",
+        "validToDate": "2026-12-13"
+       },
+       {
+        "name": "MAP_CUSTOMER",
+        "validFromTime": "10:42:00",
+        "validFromDate": "2026-11-27",
+        "validToTime": "23:59:00",
+        "validToDate": "2026-12-13"
+       }
+      ],
+      "messageCategory": [
+       {
+        "id": 1,
+        "name": "Baumaßnahme"
+       }
+      ],
+      "id": "2165758",
+      "act": true,
+      "head": "S1, S2: Halt entfällt und Teilausfälle bis 13.12.",
+      "lead": "S1, S2: Halt entfällt und Teilausfälle bis 13.12.",
+      "text": "<b>Haltausfälle:</b><ul><li> S1, S2: Die Haupttakte halten in \"Frankfurt Griesheim Bahnhof\" nur stadtauswärts.</li><li> S1: Die Zwischentakte halten in \"Frankfurt Griesheim Bahnhof\" in beiden Richtungen (stadteinwärts an Gleis 3).</li></ul><b>Teilausfälle:</b><ul><li> S2: Die Zwischentakte verkehren nur zwischen \"Frankfurt-Höchst Bahnhof\" und \"Hofheim\".</li></ul><b>Grund:</b><ul><li> Bauarbeiten und Sperrung von Gleis 1 in Frankfurt-Griesheim.</li></ul>",
+      "company": "RMVU",
+      "category": "1",
+      "priority": 80,
+      "products": 8,
+      "icon": "him_gen_constr",
+      "routeIdxFrom": 0,
+      "routeIdxTo": 25,
+      "sTime": "10:30:00",
+      "sDate": "2026-11-27",
+      "eTime": "23:59:00",
+      "eDate": "2026-12-13",
+      "modTime": "10:42:58",
+      "modDate": "2026-11-27",
+      "dailyStartingAt": "00:00:00",
+      "dailyDuration": "PT23H59M0S"
+     }
+    ]
+   },
+   "altId": [
+    "de:06412:7010"
+   ],
+   "platform": {
+    "type": "PL",
+    "text": "102"
+   },
+   "rtPlatform": {
+    "type": "PL",
+    "text": "102"
+   },
+   "name": "S2",
+   "type": "ST",
+   "stop": "Frankfurt (Main) Hauptbahnhof tief",
+   "stopid": "A=1@O=Frankfurt (Main) Hauptbahnhof tief@X=8662509@Y=50107167@U=80@L=3007010@",
+   "stopExtId": "3007010",
+   "lon": 8.662383,
+   "lat": 50.107275,
+   "prognosisType": "PROGNOSED",
+   "time": "08:39:00",
+   "date": "2026-11-28",
+   "track": "102",
+   "rtTime": "08:54:00",
+   "rtDate": "2026-11-28",
+   "rtTrack": "102",
+   "reachable": true,
+   "origin": "Niedernhausen Bahnhof"
+  },
+  {
+   "JourneyDetailRef": {
+    "ref": "2|#VN#1#ST#1795783910#PI#0#ZI#182399#TA#4#DA#281126#1S#3006907#1T#748#LS#3002601#LT#902#PU#80#RT#1#CA#S30#ZE#S8#ZB#      S8#PC#3#FR#3006907#FT#748#TO#3002601#TT#902#"
+   },
+   "JourneyStatus": "P",
+   "ProductAtStop": {
+    "icon": {
+     "foregroundColor": {
+      "r": 255,
+      "g": 255,
+      "b": 255,
+      "hex": "#FFFFFF"
+     },
+     "backgroundColor": {
+      "r": 0,
+      "g": 151,
+      "b": 87,
+      "hex": "#009757"
+     },
+     "res": "prod_comm_t"
+    },
+    "operatorInfo": {
+     "name": "DB Regio AG S-Bahn Rhein-Main",
+     "nameS": "DBR",
+     "nameN": "DBRSBRM",
+     "nameL": "DB Regio AG S-Bahn Rhein-Main",
+     "id": "2251"
+    },
+    "name": "S8",
+    "internalName": "      S8",
+    "displayNumber": "S8",
+    "num": "2669",
+    "line": "S8",
+    "lineId": "de:rmv:00001323:",
+    "catOut": "S",
+    "catIn": "S30",
+    "catCode": "3",
+    "cls": "8",
+    "catOutS": "S30",
+    "catOutL": "S-Bahn",
+    "operatorCode": "DBR",
+    "operator": "DB Regio AG S-Bahn Rhein-Main",
+    "admin": "800528",
+    "matchId": "35819"
+   },
+   "Product": [
+    {
+     "icon": {
+      "foregroundColor": {
+       "r": 255,
+       "g": 255,
+       "b": 255,
+       "hex": "#FFFFFF"
+      },
+      "backgroundColor": {
+       "r": 0,
+       "g": 151,
+       "b": 87,
+       "hex": "#009757"
+      },
+      "res": "prod_comm_t"
+     },
+     "operatorInfo": {
+      "name": "DB Regio AG S-Bahn Rhein-Main",
+      "nameS": "DBR",
+      "nameN": "DBRSBRM",
+      "nameL": "DB Regio AG S-Bahn Rhein-Main",
+      "id": "2251"
+     },
+     "name": "S8",
+     "internalName": "      S8",
+     "displayNumber": "S8",
+     "num": "2669",
+     "line": "S8",
+     "lineId": "de:rmv:00001323:",
+     "catOut": "S",
+     "catIn": "S30",
+     "catCode": "3",
+     "cls": "8",
+     "catOutS": "S30",
+     "catOutL": "S-Bahn",
+     "operatorCode": "DBR",
+     "operator": "DB Regio AG S-Bahn Rhein-Main",
+     "admin": "800528",
+     "routeIdxFrom": 14,
+     "routeIdxTo": 15,
+     "matchId": "35819"
+    }
+   ],
+   "Notes": {
+    "Note": [
+     {
+      "value": "Fahrzeuggebundene Einstiegshilfe vorhanden",
+      "key": "EH",
+      "type": "A",
+      "priority": 560,
+      "routeIdxFrom": 0,
+      "routeIdxTo": 15,
+      "txtN": "Fahrzeuggebundene Einstiegshilfe vorhanden"
+     },
+     {
+      "value": "Klimaanlage",
+      "key": "KL",
+      "type": "A",
+      "priority": 610,
+      "routeIdxFrom": 0,
+      "routeIdxTo": 15,
+      "txtN": "Klimaanlage"
+     },
+     {
+      "value": "06412000",
+      "key": "GK",
+      "type": "I",
+      "txtN": "06412000"
+     }
+    ]
+   },
+   "Messages": {
+    "Message": [
+     {
+      "affectedStops": {
+       "StopLocation": [
+        {
+         "altId": [
+          "de:06414:6907"
+         ],
+         "id": "A=1@O=Wiesbaden Hauptbahnhof@X=8244636@Y=50069485@U=80@L=3006907@",
+         "extId": "3006907",
+         "name": "Wiesbaden Hauptbahnhof",
+         "lon": 8.244636,
+         "lat": 50.069485,
+         "products": 207
+        },
+        {
+         "LocationNotes": {
+          "LocationNote": [
+           {
+            "value": "",
+            "key": "WS",
+            "type": "A",
+            "txtN": ""
+           },
+           {
+            "value": "",
+            "key": "IS",
+            "type": "A",
+            "txtN": ""
+           },
+           {
+            "value": "06413000",
+            "key": "GK",
+            "type": "I",
+            "txtN": "06413000"
+           }
+          ]
+         },
+         "altId": [
+          "de:06413:2601"
+         ],
+         "id": "A=1@O=Offenbach (Main)-Offenbach Ost Ostbahnhof@X=8784385@Y=50102448@U=80@L=3002601@",
+         "extId": "3002601",
+         "name": "Offenbach (Main)-Offenbach Ost Ostbahnhof",
+         "lon": 8.784385,
+         "lat": 50.102448,
+         "products": 72
+        }
+       ]
+      },
+      "validFromStop": {
+       "altId": [
+        "de:06414:6907"
+       ],
+       "name": "Wiesbaden Hauptbahnhof",
+       "id": "A=1@O=Wiesbaden Hauptbahnhof@X=8244636@Y=50069485@U=80@L=3006907@",
+       "extId": "3006907",
+       "routeIdx": 0,
+       "lon": 8.244636,
+       "lat": 50.069485
+      },
+      "validToStop": {
+       "altId": [
+        "de:06413:2601"
+       ],
+       "name": "Offenbach (Main)-Offenbach Ost Ostbahnhof",
+       "id": "A=1@O=Offenbach (Main)-Offenbach Ost Ostbahnhof@X=8784385@Y=50102448@U=80@L=3002601@",
+       "extId": "3002601",
+       "routeIdx": 24,
+       "lon": 8.784385,
+       "lat": 50.102448
+      },
+      "channel": [
+       {
+        "name": "TIMETABLE",
+        "url": [
+         {
+          "name": "- Weitere Informationen (Link)",
+          "url": "https://www.rmv.de/c/de/ueber-uns/der-rmv/rmv-aktuell/bauarbeiten-knoten-mainz"
+         }
+        ],
+        "validFromTime": "20:56:00",
+        "validFromDate": "2026-11-09",
+        "validToTime": "23:59:00",
+        "validToDate": "2026-12-13"
+       },
+       {
+        "name": "MAP_CUSTOMER",
+        "validFromTime": "20:56:00",
+        "validFromDate": "2026-11-09",
+        "validToTime": "23:59:00",
+        "validToDate": "2026-12-13"
+       }
+      ],
+      "messageCategory": [
+       {
+        "id": 1,
+        "name": "Baumaßnahme"
+       }
+      ],
+      "id": "2160063",
+      "act": true,
+      "head": "S8, S9 / Regionalbahnen: Fahrplanänderungen anlässlich der Bauarbeiten am Knoten Mainz",
+      "lead": "Es kommt 2026 in mehreren Phasen zeitweise zu umfangreichen Fahrplanänderungen rund um Mainz wegen Erneuerungsarbeiten am Bahnknoten Mainz.",
+      "text": "Es kommt 2026 in mehreren Phasen zeitweise zu umfangreichen Fahrplanänderungen rund um Mainz wegen Erneuerungsarbeiten am Bahnknoten Mainz und wegen Bauarbeiten für die Regionaltangente West in Frankfurt.<br>Die Änderungen sind jeweils einige Wochen oder Monate zuvor in die RMV-Fahrplanauskunft eingepflegt.<br>Weitere aktuelle Informationen in der verlinkten Fahrgastinfo und in den beigefügten Dokumenten.<br>",
+      "company": "RMVU",
+      "category": "1",
+      "priority": 70,
+      "products": 12,
+      "icon": "him_gen_constr",
+      "routeIdxFrom": 0,
+      "routeIdxTo": 24,
+      "sTime": "04:00:00",
+      "sDate": "2026-01-05",
+      "eTime": "23:59:00",
+      "eDate": "2026-12-13",
+      "altEnd": "- bis auf Weiteres",
+      "modTime": "20:57:42",
+      "modDate": "2026-11-09",
+      "dailyStartingAt": "00:00:00",
+      "dailyDuration": "PT23H59M0S"
+     },
+     {
+      "affectedStops": {
+       "StopLocation": [
+        {
+         "altId": [
+          "de:06414:6907"
+         ],
+         "id": "A=1@O=Wiesbaden Hauptbahnhof@X=8244636@Y=50069485@U=80@L=3006907@",
+         "extId": "3006907",
+         "name": "Wiesbaden Hauptbahnhof",
+         "lon": 8.244636,
+         "lat": 50.069485,
+         "products": 207
+        },
+        {
+         "LocationNotes": {
+          "LocationNote": [
+           {
+            "value": "",
+            "key": "WS",
+            "type": "A",
+            "txtN": ""
+           },
+           {
+            "value": "",
+            "key": "IS",
+            "type": "A",
+            "txtN": ""
+           },
+           {
+            "value": "06413000",
+            "key": "GK",
+            "type": "I",
+            "txtN": "06413000"
+           }
+          ]
+         },
+         "altId": [
+          "de:06413:2601"
+         ],
+         "id": "A=1@O=Offenbach (Main)-Offenbach Ost Ostbahnhof@X=8784385@Y=50102448@U=80@L=3002601@",
+         "extId": "3002601",
+         "name": "Offenbach (Main)-Offenbach Ost Ostbahnhof",
+         "lon": 8.784385,
+         "lat": 50.102448,
+         "products": 72
+        }
+       ]
+      },
+      "validFromStop": {
+       "altId": [
+        "de:06414:6907"
+       ],
+       "name": "Wiesbaden Hauptbahnhof",
+       "id": "A=1@O=Wiesbaden Hauptbahnhof@X=8244636@Y=50069485@U=80@L=3006907@",
+       "extId": "3006907",
+       "routeIdx": 0,
+       "lon": 8.244636,
+       "lat": 50.069485
+      },
+      "validToStop": {
+       "altId": [
+        "de:06413:2601"
+       ],
+       "name": "Offenbach (Main)-Offenbach Ost Ostbahnhof",
+       "id": "A=1@O=Offenbach (Main)-Offenbach Ost Ostbahnhof@X=8784385@Y=50102448@U=80@L=3002601@",
+       "extId": "3002601",
+       "routeIdx": 24,
+       "lon": 8.784385,
+       "lat": 50.102448
+      },
+      "channel": [
+       {
+        "name": "TIMETABLE",
+        "url": [
+         {
+          "name": "S8, S9: Teilausfälle/SEV 9.11.-11.12.",
+          "url": "https://www.rmv.de/c/de/ueber-uns/der-rmv/rmv-aktuell/baustellen-im-bahnverkehr/s8-s9-teilausfaelle/sev-1"
+         }
+        ],
+        "validFromTime": "11:44:00",
+        "validFromDate": "2026-11-04",
+        "validToTime": "06:45:00",
+        "validToDate": "2026-12-11"
+       },
+       {
+        "name": "RSS",
+        "validFromTime": "11:44:00",
+        "validFromDate": "2026-11-04",
+        "validToTime": "06:45:00",
+        "validToDate": "2026-12-11"
+       },
+       {
+        "name": "MAP_CUSTOMER",
+        "validFromTime": "11:44:00",
+        "validFromDate": "2026-11-04",
+        "validToTime": "06:45:00",
+        "validToDate": "2026-12-11"
+       }
+      ],
+      "messageCategory": [
+       {
+        "id": 1,
+        "name": "Baumaßnahme"
+       }
+      ],
+      "id": "2165351",
+      "act": true,
+      "head": "S8, S9: nächtliche Teilausfälle, Umleitungen und Ersatzverkehr",
+      "lead": "S8, S9: nächtliche Teilausfälle, Umleitungen und Ersatzverkehr",
+      "text": "<b>Streckenabschnitt:</b><br><ul><li>S9 (09./10. bis 13./14.11., 16./17. bis 17./18.11., 19./20.11., 23./24.11., 25./26.11., 01./02.12., 04./05.12. und 09./10. bis 10./11.12., jeweils 19:30 bis 04:30 Uhr) - Ausfälle zwischen \"Wiesbaden Hauptbahnhof\" und \"Frankfurt Stadion\"</li><li>S8 (09./10. bis 11./12.11., jeweils 19:30 bis 04:30 Uhr) - \"Kelsterbach Bahnhof\", \"Frankfurt Flughafen Regionalbahnhof\" und \"Frankfurt Gateway Gardens\" entfallen</li><li>S8  (09./10. und 11./12.11., jeweils 22:00 bis 04:30 Uhr) - \"Mainz Nordbahnhof\", \"Mainz Hauptbahnhof\", \"Mainz Bahnhof Römisches Theater\" und \"Mainz-Gustavsburg Bahnhof\" entfallen</li><li>S8, S9 (12./13.11., 13./14.11., 23./24.11. und 10./11.12., jeweils 19:30 bis 04:30 Uhr) - Ausfälle zwischen \"Wiesbaden Hauptbahnhof\" und \"Frankfurt Flughafen Regionalbahnhof\"</li><li>S8 (16./17. bis 19./20.11. und 30.11./01.12. bis 02./03.12., jeweils 23:45 bis 01:30 Uhr) - Ausfälle zwischen \"Frankfurt Hauptbahnhof\" und \"Offenbach Ostbahnhof\"<br></li></ul><b>Ersatzverkehr:</b><br><ul><li>09./10. bis 11./12.11. - Ersatzbusse für die entfallenden Halte der S8 im Bereich Flughafen</li><li>12./13.11., 13./14.11., 23./24.11. und 10./11.12. - zwischen \"Wiesbaden Hauptbahnhof\" und \"Frankfurt Flughafen Regionalbahnhof\"</li><li>keine Fahrradmitnahme in den Ersatzbussen</li><li>Positionen der Bushaltestellen unter bahnhof.de oder im beigefügten Baustellenfahrplan</li></ul><b>Grund:</b><br><ul><li>Bauarbeiten</li></ul>",
+      "company": "RMVU",
+      "category": "1",
+      "priority": 31,
+      "products": 8,
+      "icon": "him_gen_constr",
+      "routeIdxFrom": 0,
+      "routeIdxTo": 24,
+      "sTime": "19:30:00",
+      "sDate": "2026-11-09",
+      "eTime": "06:45:00",
+      "eDate": "2026-12-11",
+      "modTime": "12:49:58",
+      "modDate": "2026-11-04",
+      "dailyStartingAt": "00:00:00",
+      "dailyDuration": "PT23H59M0S"
+     }
+    ]
+   },
+   "altId": [
+    "de:06412:7010"
+   ],
+   "platform": {
+    "type": "PL",
+    "text": "102"
+   },
+   "rtPlatform": {
+    "type": "PL",
+    "text": "102"
+   },
+   "name": "S8",
+   "type": "ST",
+   "stop": "Frankfurt (Main) Hauptbahnhof tief",
+   "stopid": "A=1@O=Frankfurt (Main) Hauptbahnhof tief@X=8662509@Y=50107167@U=80@L=3007010@",
+   "stopExtId": "3007010",
+   "lon": 8.662383,
+   "lat": 50.107275,
+   "prognosisType": "PROGNOSED",
+   "time": "08:43:00",
+   "date": "2026-11-28",
+   "track": "102",
+   "rtTime": "08:44:00",
+   "rtDate": "2026-11-28",
+   "rtTrack": "102",
+   "reachable": true,
+   "origin": "Wiesbaden Hauptbahnhof"
+  },
+  {
+   "JourneyDetailRef": {
+    "ref": "2|#VN#1#ST#1795783910#PI#0#ZI#36459#TA#0#DA#281126#1S#3001937#1T#830#LS#3001979#LT#859#PU#80#RT#1#CA#BTS#ZE#17#ZB#Tram 17 #PC#5#FR#3001937#FT#830#TO#3001979#TT#859#"
+   },
+   "JourneyStatus": "P",
+   "ProductAtStop": {
+    "icon": {
+     "foregroundColor": {
+      "r": 255,
+      "g": 255,
+      "b": 255,
+      "hex": "#FFFFFF"
+     },
+     "backgroundColor": {
+      "r": 224,
+      "g": 116,
+      "b": 0,
+      "hex": "#E07400"
+     },
+     "res": "prod_tram"
+    },
+    "operatorInfo": {
+     "name": "Stadtwerke Verkehrsgesellschaft Frankfurt",
+     "nameS": "VGF",
+     "nameN": "VGF",
+     "nameL": "Stadtwerke Verkehrsgesellschaft Frankfurt",
+     "id": "112"
+    },
+    "name": "Tram 17",
+    "internalName": "Tram 17 ",
+    "displayNumber": "17",
+    "num": "3868",
+    "line": "17",
+    "lineId": "de:rmv:00000820:",
+    "catOut": "Tram",
+    "catIn": "BTS",
+    "catCode": "5",
+    "cls": "32",
+    "catOutS": "BTS",
+    "catOutL": "Niederflurstraßenbahn",
+    "operatorCode": "VGF",
+    "operator": "Stadtwerke Verkehrsgesellschaft Frankfurt",
+    "admin": "TRAFBT",
+    "matchId": "170004"
+   },
+   "Product": [
+    {
+     "icon": {
+      "foregroundColor": {
+       "r": 255,
+       "g": 255,
+       "b": 255,
+       "hex": "#FFFFFF"
+      },
+      "backgroundColor": {
+       "r": 224,
+       "g": 116,
+       "b": 0,
+       "hex": "#E07400"
+      },
+      "res": "prod_tram"
+     },
+     "operatorInfo": {
+      "name": "Stadtwerke Verkehrsgesellschaft Frankfurt",
+      "nameS": "VGF",
+      "nameN": "VGF",
+      "nameL": "Stadtwerke Verkehrsgesellschaft Frankfurt",
+      "id": "112"
+     },
+     "name": "Tram 17",
+     "internalName": "Tram 17 ",
+     "displayNumber": "17",
+     "num": "3868",
+     "line": "17",
+     "lineId": "de:rmv:00000820:",
+     "catOut": "Tram",
+     "catIn": "BTS",
+     "catCode": "5",
+     "cls": "32",
+     "catOutS": "BTS",
+     "catOutL": "Niederflurstraßenbahn",
+     "operatorCode": "VGF",
+     "operator": "Stadtwerke Verkehrsgesellschaft Frankfurt",
+     "admin": "TRAFBT",
+     "routeIdxFrom": 6,
+     "routeIdxTo": 7,
+     "matchId": "170004"
+    }
+   ],
+   "Notes": {
+    "Note": [
+     {
+      "value": "Türen mit Mehrzweckfläche sind mit gelbem Balken über der Tür gekennzeichnet",
+      "key": "ql",
+      "type": "A",
+      "priority": 350,
+      "routeIdxFrom": 0,
+      "routeIdxTo": 7,
+      "txtN": "Türen mit Mehrzweckfläche sind mit gelbem Balken über der Tür gekennzeichnet"
+     },
+     {
+      "value": "170004",
+      "key": "FD",
+      "type": "I",
+      "routeIdxFrom": 0,
+      "routeIdxTo": 7,
+      "txtN": "170004"
+     },
+     {
+      "value": "06412000",
+      "key": "GK",
+      "type": "I",
+      "txtN": "06412000"
+     }
+    ]
+   },
+   "altId": [
+    "de:06412:10"
+   ],
+   "name": "Tram 17",
+   "type": "ST",
+   "stop": "Frankfurt (Main) Hauptbahnhof",
+   "stopid": "A=1@O=Frankfurt (Main) Hauptbahnhof@X=8663767@Y=50107158@U=80@L=3000010@",
+   "stopExtId": "3000010",
+   "lon": 8.663767,
+   "lat": 50.107158,
+   "prognosisType": "PROGNOSED",
+   "time": "08:44:00",
+   "date": "2026-11-28",
+   "rtTime": "08:46:00",
+   "rtDate": "2026-11-28",
+   "reachable": true,
+   "origin": "Frankfurt (Main) Neu-Isenburg Stadtgrenze"
+  }
+ ],
+ "TechnicalMessages": {
+  "TechnicalMessage": [
+   {
+    "value": "2026-11-28 08:44:26",
+    "key": "requestTime"
+   },
+   {
+    "value": "ttp=17044#17421 pplanid0=1795783910 plancode0=zf50o pplanid1=1716290195 pplanid2=1795789432 pplanid3=1794462841 planid=1795783910 planid0=1795783910 planid_adr=1716290195 plancode_adr=n4b9x planid_poi=1795789432 plancode_poi=zf992 planid_lmk=1794462841 plancode_lmk=ynuob srvv=5.45.RMV.X.I.JPL.7.2.1.00 (customer/hcurmv/release/26.3.0.0) [2026-08-13] tlibv=TRFVER: rel/hessen/4.00.2 2026-08-13 11:01:35 +0200 RMV/NVV_TARIF | RMV-TRK: 4.5.1 + NVV_TARIF v2 + Relay_EnrichmentProxy v1 tdatv=45|46 tdatsv=4502-20260424_1556|4601-20261111_1707 tarttp0=16785#17148 tarttp1=17149#17512 jno=1",
+    "key": "backendInfo"
+   }
+  ]
+ },
+ "serverVersion": "2.39.1",
+ "dialectVersion": "2.39",
+ "planRtTs": "2026-11-28T08:44:05.000+01:00",
+ "requestId": "9n6a5qwq6wwy964k"
+}

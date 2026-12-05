@@ -1,0 +1,113 @@
+{
+  "$schema": "https://raw.githubusercontent.com/googleapis/release-please/main/schemas/config.json",
+  "release-type": "rust",
+  "draft": true,
+  "force-tag-creation": true,
+  "prerelease": false,
+  "changelog-sections": [
+    {
+      "type": "feat",
+      "section": "Features"
+    },
+    {
+      "type": "feature",
+      "section": "Features"
+    },
+    {
+      "type": "fix",
+      "section": "Bug Fixes"
+    },
+    {
+      "type": "perf",
+      "section": "Performance Improvements"
+    },
+    {
+      "type": "revert",
+      "section": "Reverts"
+    },
+    {
+      "type": "build",
+      "scope": "deps",
+      "section": "Dependencies"
+    },
+    {
+      "type": "deps",
+      "section": "Dependencies",
+      "hidden": true
+    },
+    {
+      "type": "docs",
+      "section": "Documentation",
+      "hidden": true
+    },
+    {
+      "type": "chore",
+      "section": "Miscellaneous Chores",
+      "hidden": true
+    },
+    {
+      "type": "style",
+      "section": "Styles",
+      "hidden": true
+    },
+    {
+      "type": "refactor",
+      "section": "Code Refactoring",
+      "hidden": true
+    },
+    {
+      "type": "test",
+      "section": "Tests",
+      "hidden": true
+    },
+    {
+      "type": "build",
+      "section": "Build System",
+      "hidden": true
+    },
+    {
+      "type": "ci",
+      "section": "Continuous Integration",
+      "hidden": true
+    }
+  ],
+  "plugins": [
+    {
+      "type": "cargo-workspace",
+      "merge": true
+    }
+  ],
+  "packages": {
+    "crates/hafas": {
+      "component": "hafas",
+      "exclude-paths": [
+        "crates/hafas/tests"
+      ]
+    },
+    "crates/hafas-sim": {
+      "component": "hafas-sim",
+      "exclude-paths": [
+        "crates/hafas-sim/tests"
+      ]
+    },
+    "crates/rmv-core": {
+      "component": "rmv-core",
+      "exclude-paths": [
+        "crates/rmv-core/tests"
+      ]
+    },
+    "crates/rmv": {
+      "component": "rmv",
+      "exclude-paths": [
+        "crates/rmv/tests"
+      ],
+      "extra-files": [
+        {
+          "type": "json",
+          "path": "server.json",
+          "jsonpath": "$.version"
+        }
+      ]
+    }
+  }
+}

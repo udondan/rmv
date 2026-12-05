@@ -1,0 +1,2 @@
+# The image runs a stdio server, so it has no HEALTHCHECK.
+DS-0026
