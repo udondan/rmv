@@ -29,7 +29,7 @@ COPY dist/${TARGETARCH}/rmv /usr/local/bin/rmv
 FROM ${BINARY} AS binary
 
 
-FROM alpine:3.24
+FROM alpine:3.25
 
 # The dotted com.docker.* keys are what Docker Desktop reads.
 # hadolint ignore=DL3048
