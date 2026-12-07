@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.1.0](https://github.com/udondan/rmv/compare/rmv-v1.0.0...rmv-v1.1.0) (2026-12-07)
+
+
+### Features
+
+* offer post-quantum key exchange (X25519MLKEM768) on HTTPS connections ([f54d39d](https://github.com/udondan/rmv/commit/f54d39dcda95ba455a7115604f49ac7d98009837))
+
 ## 1.0.0 (2026-11-28)
 
 

@@ -1,6 +1,6 @@
 [package]
 name = "rmv"
-version = "1.0.0"
+version = "1.1.0"
 description = "CLI and MCP server for connections and departures of the Rhein-Main-Verkehrsverbund (RMV), with realtime status (unofficial, not affiliated with Rhein-Main-Verkehrsverbund GmbH)"
 keywords = ["rmv", "transit", "public-transport", "mcp", "cli"]
 categories = ["command-line-utilities"]

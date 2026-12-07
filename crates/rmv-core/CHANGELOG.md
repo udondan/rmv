@@ -1,5 +1,7 @@
 # Changelog
 
+## [1.0.1](https://github.com/udondan/rmv/compare/rmv-core-v1.0.0...rmv-core-v1.0.1) (2026-12-07)
+
 ## 1.0.0 (2026-11-28)
 
 
