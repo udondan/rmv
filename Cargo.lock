@@ -732,7 +732,7 @@ dependencies = [
 
 [[package]]
 name = "hafas"
-version = "1.0.0"
+version = "1.1.0"
 dependencies = [
  "axum",
  "jiff",
@@ -749,7 +749,7 @@ dependencies = [
 
 [[package]]
 name = "hafas-sim"
-version = "1.0.0"
+version = "1.0.1"
 dependencies = [
  "axum",
  "form_urlencoded",
@@ -1559,7 +1559,7 @@ dependencies = [
 
 [[package]]
 name = "rmv"
-version = "1.0.0"
+version = "1.1.0"
 dependencies = [
  "anyhow",
  "axum",
@@ -1582,7 +1582,7 @@ dependencies = [
 
 [[package]]
 name = "rmv-core"
-version = "1.0.0"
+version = "1.0.1"
 dependencies = [
  "directories",
  "hafas",
