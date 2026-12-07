@@ -36,7 +36,7 @@ tracing-subscriber = { version = "=0.3.23", default-features = false, features =
 hafas-sim.workspace = true
 rmcp = { version = "=3.12.1", default-features = false, features = ["client", "transport-child-process", "transport-streamable-http-client-reqwest"] }
 # The HTTP client of rmcp needs a crypto provider, also for plain HTTP.
-rustls = { version = "=0.23.48", default-features = false, features = ["ring", "std"] }
+rustls = { version = "=0.23.48", default-features = false, features = ["aws_lc_rs", "std"] }
 serde-saphyr = { version = "=2.2.0", default-features = false, features = ["deserialize"] }
 tempfile = "=3.27.0"
 tokio = { version = "=1.54.1", features = ["macros", "rt-multi-thread"] }

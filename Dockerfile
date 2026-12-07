@@ -7,7 +7,7 @@ ARG BINARY=source
 
 FROM rust:1.100-alpine AS source
 
-# ring needs a C compiler and the musl headers. Alpine packages are not pinned.
+# aws-lc-rs needs a C compiler and the musl headers. Alpine packages are not pinned.
 # hadolint ignore=DL3018
 RUN apk add --no-cache musl-dev
 
