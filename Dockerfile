@@ -5,7 +5,7 @@
 # time.
 ARG BINARY=source
 
-FROM rust:1.100-alpine AS source
+FROM rust:1.100-alpine@sha256:18f976945a72e7862f00f6aa3b3c96e4abb0db4316dbb098498b0eb1b936c915 AS source
 
 # aws-lc-rs needs a C compiler and the musl headers. Alpine packages are not pinned.
 # hadolint ignore=DL3018
@@ -29,7 +29,7 @@ COPY dist/${TARGETARCH}/rmv /usr/local/bin/rmv
 FROM ${BINARY} AS binary
 
 
-FROM alpine:3.25
+FROM alpine:3.25@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc
 
 # The dotted com.docker.* keys are what Docker Desktop reads.
 # hadolint ignore=DL3048
