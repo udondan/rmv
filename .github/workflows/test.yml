@@ -474,7 +474,7 @@ jobs:
             www.rmv.de:443
             ${{ secrets.RELAY_HOST }}:443
 
-      # A rerun of failed jobs (smoke-rerun.yml) doesn't run the job Queue
+      # A rerun of failed jobs ("Re-run failed jobs") doesn't run the job Queue
       # again, it keeps its result from the first attempt. Meanwhile another
       # run can hold the turn, so a rerun waits for its turn here. Weights as
       # in the reusable workflow, so all runs agree on the order.
@@ -503,8 +503,7 @@ jobs:
       # minute up to many hours. These steps show the connection and wait about
       # a minute until it answers (four attempts of at most 10 seconds, 30
       # seconds of pauses), all without the key. If it doesn't, the job goes
-      # through the relay. If that fails too, smoke-rerun.yml runs the job once
-      # more on a new runner.
+      # through the relay.
       - name: Check the connection
         run: scripts/net-check.sh
 
