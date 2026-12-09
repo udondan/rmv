@@ -492,6 +492,7 @@ jobs:
           timeout-minutes: 60
 
       - name: Checkout code
+        id: checkout
         uses: actions/checkout@v7
         with:
           persist-credentials: false
@@ -529,8 +530,10 @@ jobs:
           BASE_URL: ${{ matrix.base_url }}
         run: scripts/live-smoke.sh target/debug/rmv "$BASE_URL"
 
+      # Needs the script from the checkout: a job that failed before it, for
+      # example in the queue of a rerun, has nothing to check.
       - name: Check the connection again
-        if: failure()
+        if: failure() && steps.checkout.outcome == 'success'
         run: scripts/net-check.sh
 
   # Each analysis only runs if its files changed. Skipped if boarding-gate or changes failed or was
