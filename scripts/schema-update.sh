@@ -14,9 +14,9 @@ services=(arrivalBoard departureBoard journeyDetail location.name location.nearb
 fetch() {
 	local name=$1 base=$2 xsd=$3
 	mkdir -p "$work/$name"
-	curl -sSf --retry 2 -A "$agent" -o "$work/$name/rest.xsd" "$base/xsd/$xsd"
+	curl -sSf --retry 2 --connect-timeout 15 -A "$agent" -o "$work/$name/rest.xsd" "$base/xsd/$xsd"
 	for service in "${services[@]}"; do
-		curl -sSf --retry 2 -A "$agent" -o "$work/$name/$service.wadl" "$base/$service?wadl"
+		curl -sSf --retry 2 --connect-timeout 15 -A "$agent" -o "$work/$name/$service.wadl" "$base/$service?wadl"
 	done
 	python3 -I "$root/scripts/schema-extract.py" "$work/$name" >"$root/crates/hafas/schema/$name.json"
 }

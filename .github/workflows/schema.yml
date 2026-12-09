@@ -33,7 +33,8 @@ jobs:
           persist-credentials: false
 
       # www.rmv.de sometimes accepts no connections from GitHub runners. Wait
-      # about a minute for it as the smoke test does, then go through the relay.
+      # about a minute for it as the smoke test does. If it doesn't answer, or
+      # stops answering during the download, fetch the schema through the relay.
       - name: Wait for www.rmv.de
         id: direct
         continue-on-error: true
@@ -42,15 +43,23 @@ jobs:
           NET_WAIT_TIMEOUT: 10
         run: scripts/net-wait.sh
 
+      - name: Fetch the schema
+        id: fetch
+        if: steps.direct.outcome == 'success'
+        continue-on-error: true
+        run: scripts/schema-update.sh
+
       - name: Use the relay
-        if: steps.direct.outcome == 'failure'
+        id: relay
+        if: steps.direct.outcome == 'failure' || steps.fetch.outcome == 'failure'
         env:
           RELAY_HOST: ${{ secrets.RELAY_HOST }}
           RELAY_ID: ${{ secrets.RELAY_ID }}
           RELAY_SECRET: ${{ secrets.RELAY_SECRET }}
         run: scripts/relay.sh
 
-      - name: Fetch the schema
+      - name: Fetch the schema through the relay
+        if: steps.relay.outcome == 'success'
         run: scripts/schema-update.sh
 
       # With github.token the pull request would not start the tests.
