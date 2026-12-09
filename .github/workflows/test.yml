@@ -105,6 +105,7 @@ jobs:
             actions:
               - .github/**
               - mise.toml
+              - scripts/relay.sh
             docker:
               - crates/**
               - Cargo.toml
@@ -298,6 +299,12 @@ jobs:
         run: zizmor .
         env:
           GH_TOKEN: ${{ github.token }} # zizmor checks the actions online
+
+      # Renovate updates the version of cloudflared in scripts/relay.sh but
+      # not its checksum. The live job only uses it when www.rmv.de doesn't
+      # answer, so check it here.
+      - name: cloudflared checksum
+        run: scripts/relay.sh --check
 
   # Scores the MCP tool definitions that clients see, from the golden file
   # that the MCP tests keep up to date. Warnings fail the job.
