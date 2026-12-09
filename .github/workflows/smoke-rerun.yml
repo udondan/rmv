@@ -4,10 +4,11 @@ name: Smoke rerun
 # Some GitHub runners can't reach www.rmv.de for minutes, while other runners
 # reach it at the same time. Waiting longer on such a runner doesn't help, a
 # new runner does. If a run of Test failed only because a smoke job didn't get
-# through to www.rmv.de, this workflow runs its failed jobs once more, on new
-# runners. The wait sends no API request and no key, so the rerun keeps the
-# smoke test at six requests per API version. The rerun waits in the queue
-# again (step "Queue the rerun" of the job live in test.yml).
+# through to www.rmv.de, neither directly nor through the relay, this workflow
+# runs its failed jobs once more, on new runners. The wait and the relay send
+# no API request and no key, so the rerun keeps the smoke test at six requests
+# per API version. The rerun waits in the queue again (step "Queue the rerun"
+# of the job live in test.yml).
 
 on:
   # Doesn't check out or run code of the run, only reads its jobs and reruns
@@ -28,7 +29,10 @@ jobs:
     permissions:
       actions: write # read the jobs of the run and rerun them
     steps:
-      - name: Rerun if only the wait for www.rmv.de failed
+      # The step "Wait for www.rmv.de" may fail without failing the job, then
+      # "Use the relay" runs. The wait stays in the list for runs from before
+      # the relay.
+      - name: Rerun if only the connection to www.rmv.de failed
         env:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
@@ -39,9 +43,9 @@ jobs:
              | {name, step: ([.steps[] | select(.conclusion == "failure") | .name] | first)}]')
           echo "Failed jobs: $failed"
           if jq -e 'length > 0 and all(.name | startswith("Smoke ("))
-                    and all(.step == "Wait for www.rmv.de")' <<<"$failed" >/dev/null; then
+                    and all(.step == "Wait for www.rmv.de" or .step == "Use the relay")' <<<"$failed" >/dev/null; then
             gh run rerun "$RUN_ID" --failed -R "$REPO"
             echo "Reran the failed smoke jobs of run $RUN_ID."
           else
-            echo "Not only the wait for www.rmv.de failed, no rerun."
+            echo "Not only the connection to www.rmv.de failed, no rerun."
           fi

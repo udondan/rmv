@@ -501,9 +501,10 @@ jobs:
 
       # www.rmv.de sometimes accepts no connections from GitHub runners, for a
       # minute up to many hours. These steps show the connection and wait about
-      # a minute until it answers, all without the key. If it doesn't, the job
-      # goes through the relay. If that fails too, smoke-rerun.yml runs the job
-      # once more on a new runner.
+      # a minute until it answers (four attempts of at most 10 seconds, 30
+      # seconds of pauses), all without the key. If it doesn't, the job goes
+      # through the relay. If that fails too, smoke-rerun.yml runs the job once
+      # more on a new runner.
       - name: Check the connection
         run: scripts/net-check.sh
 
@@ -511,7 +512,8 @@ jobs:
         id: direct
         continue-on-error: true
         env:
-          NET_WAIT_DELAYS: 0 15 45
+          NET_WAIT_DELAYS: 0 10 20
+          NET_WAIT_TIMEOUT: 10
         run: scripts/net-wait.sh
 
       - name: Use the relay
