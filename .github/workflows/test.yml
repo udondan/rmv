@@ -105,6 +105,7 @@ jobs:
             actions:
               - .github/**
               - mise.toml
+              - scripts/relay.sh
             docker:
               - crates/**
               - Cargo.toml
@@ -128,6 +129,7 @@ jobs:
               - scripts/live-smoke.sh
               - scripts/net-check.sh
               - scripts/net-wait.sh
+              - scripts/relay.sh
               - .github/workflows/test.yml
 
   build:
@@ -298,6 +300,12 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }} # zizmor checks the actions online
 
+      # Renovate updates the version of cloudflared in scripts/relay.sh but
+      # not its checksum. The live job only uses it when www.rmv.de doesn't
+      # answer, so check it here.
+      - name: cloudflared checksum
+        run: scripts/relay.sh --check
+
   # Scores the MCP tool definitions that clients see, from the golden file
   # that the MCP tests keep up to date. Warnings fail the job.
   tdqs:
@@ -415,9 +423,13 @@ jobs:
   #
   # The access key is the secret RMV_ACCESS_ID of the environment rmv-live. Only
   # the smoke step gets it, never the build. Pull requests from forks get no
-  # secrets and are skipped. The runner may only reach the RMV API and what the
-  # checkout and the build need. The log only shows the checks and counts, no
-  # data of the API, and the script fails if an output holds the key.
+  # secrets and are skipped. The runner may only reach the RMV API, the relay
+  # and what the checkout and the build need. The log only shows the checks and
+  # counts, no data of the API, and the script fails if an output holds the key.
+  #
+  # The relay (scripts/relay.sh) is a fallback for when the runner can't reach
+  # www.rmv.de. Its address and token are secrets of rmv-live, and Harden-Runner
+  # sends no telemetry for this job, so they don't show up anywhere.
   live:
     name: Smoke (${{ matrix.api }})
     needs: [boarding-gate, changes, build]
@@ -452,14 +464,17 @@ jobs:
         uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
         with:
           egress-policy: block
+          disable-telemetry: true
           allowed-endpoints: >
             api.github.com:443
             github.com:443
             index.crates.io:443
             static.crates.io:443
+            release-assets.githubusercontent.com:443
             www.rmv.de:443
+            ${{ secrets.RELAY_HOST }}:443
 
-      # A rerun of failed jobs (smoke-rerun.yml) doesn't run the job Queue
+      # A rerun of failed jobs ("Re-run failed jobs") doesn't run the job Queue
       # again, it keeps its result from the first attempt. Meanwhile another
       # run can hold the turn, so a rerun waits for its turn here. Weights as
       # in the reusable workflow, so all runs agree on the order.
@@ -484,15 +499,29 @@ jobs:
       - name: Build
         run: cargo build --locked -p rmv
 
-      # www.rmv.de sometimes accepts no connections from GitHub runners for a
-      # minute or more. These steps show the connection and wait until it
-      # answers, both without the key. If the wait fails, smoke-rerun.yml runs
-      # the job once more on a new runner.
+      # www.rmv.de sometimes accepts no connections from GitHub runners, for a
+      # minute up to many hours. These steps show the connection and wait about
+      # a minute until it answers (four attempts of at most 10 seconds, 30
+      # seconds of pauses), all without the key. If it doesn't, the job goes
+      # through the relay.
       - name: Check the connection
         run: scripts/net-check.sh
 
       - name: Wait for www.rmv.de
+        id: direct
+        continue-on-error: true
+        env:
+          NET_WAIT_DELAYS: 0 10 20
+          NET_WAIT_TIMEOUT: 10
         run: scripts/net-wait.sh
+
+      - name: Use the relay
+        if: steps.direct.outcome == 'failure'
+        env:
+          RELAY_HOST: ${{ secrets.RELAY_HOST }}
+          RELAY_ID: ${{ secrets.RELAY_ID }}
+          RELAY_SECRET: ${{ secrets.RELAY_SECRET }}
+        run: scripts/relay.sh
 
       - name: Smoke test
         env:
