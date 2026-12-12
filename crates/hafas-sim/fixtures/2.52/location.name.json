@@ -1,0 +1,230 @@
+{
+ "stopLocationOrCoordLocation": [
+  {
+   "StopLocation": {
+    "LocationNotes": {
+     "LocationNote": [
+      {
+       "value": "",
+       "key": "WS",
+       "type": "A",
+       "txtN": ""
+      },
+      {
+       "value": "",
+       "key": "V0",
+       "type": "A",
+       "txtN": ""
+      },
+      {
+       "value": "06412000",
+       "key": "GK",
+       "type": "I",
+       "txtN": "06412000"
+      }
+     ]
+    },
+    "productAtStop": [
+     {
+      "icon": {
+       "foregroundColor": {
+        "r": 255,
+        "g": 255,
+        "b": 255,
+        "hex": "#FFFFFF"
+       },
+       "backgroundColor": {
+        "r": 0,
+        "g": 151,
+        "b": 87,
+        "hex": "#009757"
+       },
+       "res": "prod_comm_t"
+      },
+      "name": "S1",
+      "internalName": "S1",
+      "line": "S1",
+      "lineId": "de:rmv:00001314:",
+      "catOut": "S",
+      "catIn": "S30",
+      "catCode": "3",
+      "cls": "8",
+      "catOutS": "S30",
+      "catOutL": "S-Bahn"
+     },
+     {
+      "icon": {
+       "foregroundColor": {
+        "r": 255,
+        "g": 255,
+        "b": 255,
+        "hex": "#FFFFFF"
+       },
+       "backgroundColor": {
+        "r": 0,
+        "g": 151,
+        "b": 87,
+        "hex": "#009757"
+       },
+       "res": "prod_comm_t"
+      },
+      "name": "S2",
+      "internalName": "S2",
+      "line": "S2",
+      "lineId": "de:rmv:00001315:",
+      "catOut": "S",
+      "catIn": "S42",
+      "catCode": "3",
+      "cls": "8",
+      "catOutS": "S42",
+      "catOutL": "S-Bahn"
+     },
+     {
+      "icon": {
+       "foregroundColor": {
+        "r": 255,
+        "g": 255,
+        "b": 255,
+        "hex": "#FFFFFF"
+       },
+       "backgroundColor": {
+        "r": 0,
+        "g": 101,
+        "b": 174,
+        "hex": "#0065AE"
+       },
+       "res": "prod_sub_t"
+      },
+      "name": "U8",
+      "internalName": "U8",
+      "line": "U8",
+      "lineId": "de:rmv:00000904:",
+      "catOut": "U-Bahn",
+      "catIn": "BU5",
+      "catCode": "4",
+      "cls": "16",
+      "catOutS": "BU5",
+      "catOutL": "U-Bahn"
+     }
+    ],
+    "altId": [
+     "A×de:06412:1"
+    ],
+    "timezoneOffset": 60,
+    "id": "A=1@O=Frankfurt (Main) Hauptwache@X=8679292@Y=50113963@U=80@L=3000001@p=1795783910@",
+    "extId": "3000001",
+    "name": "Frankfurt (Main) Hauptwache",
+    "lon": 8.679292,
+    "lat": 50.113963,
+    "weight": 16630,
+    "products": 24,
+    "minimumChangeDuration": "PT5M"
+   }
+  },
+  {
+   "StopLocation": {
+    "LocationNotes": {
+     "LocationNote": [
+      {
+       "value": "",
+       "key": "WS",
+       "type": "A",
+       "txtN": ""
+      },
+      {
+       "value": "",
+       "key": "IS",
+       "type": "A",
+       "txtN": ""
+      },
+      {
+       "value": "06412000",
+       "key": "GK",
+       "type": "I",
+       "txtN": "06412000"
+      }
+     ]
+    },
+    "productAtStop": [
+     {
+      "icon": {
+       "foregroundColor": {
+        "r": 255,
+        "g": 255,
+        "b": 255,
+        "hex": "#FFFFFF"
+       },
+       "backgroundColor": {
+        "r": 167,
+        "g": 22,
+        "b": 128,
+        "hex": "#A71680"
+       },
+       "res": "prod_bus"
+      },
+      "name": "Bus N8",
+      "internalName": "Bus N8",
+      "line": "N8",
+      "lineId": "de:rmv:00001477:",
+      "catOut": "Bus",
+      "catIn": "1aE",
+      "catCode": "6",
+      "cls": "64",
+      "catOutS": "1aE",
+      "catOutL": "Niederflurbus"
+     }
+    ],
+    "altId": [
+     "A×de:06412:60854"
+    ],
+    "timezoneOffset": 60,
+    "id": "A=1@O=Frankfurt (Main) Freßgass/Hauptwache@X=8676550@Y=50114062@U=80@L=3060854@p=1795783910@",
+    "extId": "3060854",
+    "name": "Frankfurt (Main) Freßgass/Hauptwache",
+    "lon": 8.676469,
+    "lat": 50.113981,
+    "weight": 18,
+    "products": 64,
+    "minimumChangeDuration": "PT5M"
+   }
+  },
+  {
+   "CoordLocation": {
+    "LocationNotes": {
+     "LocationNote": [
+      {
+       "value": "Sehenswürdigkeiten",
+       "key": "aa",
+       "type": "A",
+       "txtN": "Sehenswürdigkeiten"
+      }
+     ]
+    },
+    "icon": {
+     "res": "loc_poi"
+    },
+    "id": "A=4@O=Frankfurt (Main) Hauptwache@X=8679247@Y=50113658@U=104@L=9000929@p=1795789432@",
+    "extId": "9000929",
+    "name": "Frankfurt (Main) Hauptwache",
+    "type": "POI",
+    "lon": 8.679247,
+    "lat": 50.113658
+   }
+  }
+ ],
+ "TechnicalMessages": {
+  "TechnicalMessage": [
+   {
+    "value": "2026-11-28 12:36:26",
+    "key": "requestTime"
+   },
+   {
+    "value": "ttp=17044#17421 pplanid0=1795783910 plancode0=zf50o pplanid1=1716290195 pplanid2=1795789432 pplanid3=1794462841 planid=1795783910 planid0=1795783910 planid_adr=1716290195 plancode_adr=n4b9x planid_poi=1795789432 plancode_poi=zf992 planid_lmk=1794462841 plancode_lmk=ynuob srvv=5.45.RMV.X.I.JPL.7.2.1.00 (customer/hcurmv/release/26.3.0.0) [2026-08-13] tlibv=TRFVER: rel/hessen/4.00.2 2026-08-13 11:01:35 +0200 RMV/NVV_TARIF | RMV-TRK: 4.5.1 + NVV_TARIF v2 + Relay_EnrichmentProxy v1 tdatv=45|46 tdatsv=4502-20260424_1556|4601-20261111_1707 tarttp0=16785#17148 tarttp1=17149#17512 jno=1",
+    "key": "backendInfo"
+   }
+  ]
+ },
+ "serverVersion": "2.52.0",
+ "dialectVersion": "2.52",
+ "requestId": "wwmmnqwgk8xhxkwg"
+}

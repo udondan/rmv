@@ -1,0 +1,8367 @@
+{
+ "version": "2.52",
+ "elements": {
+  "Arrival": "Arrival",
+  "ArrivalBoard": "ArrivalBoard",
+  "DataInfo": "DataInfo",
+  "Departure": "Departure",
+  "DepartureBoard": "DepartureBoard",
+  "Destination": "OriginDestType",
+  "Direction": "Direction",
+  "Directions": "Directions",
+  "Error": "Error",
+  "GeoFeatureList": "GeoFeatureList",
+  "GisRef": "GisRef",
+  "HimMessages": "HimMessages",
+  "JourneyDetail": "JourneyDetail",
+  "JourneyDetailGroup": "JourneyDetailGroup",
+  "JourneyDetailGroupList": "JourneyDetailGroupList",
+  "JourneyDetailList": "JourneyDetailList",
+  "JourneyDetailRef": "JourneyDetailRef",
+  "JourneyList": "JourneyList",
+  "JourneyStatus": "JourneyStatus",
+  "JourneyTrackMatch": "JourneyTrackMatch",
+  "JourneyValidation": "JourneyValidation",
+  "Leg": "Leg",
+  "LegList": "LegList",
+  "LineList": "LineList",
+  "LocationDetails": "LocationDetails",
+  "LocationList": "LocationList",
+  "LocationNote": "LocationNote",
+  "LocationNotes": "LocationNotes",
+  "LocationPreselectionRequest": "LocationPreselectionRequest",
+  "LocationPreselectionResponse": "LocationPreselectionResponse",
+  "ManyToManyConnectionRequest": "ManyToManyConnectionRequest",
+  "Message": "Message",
+  "Messages": "Messages",
+  "MultiBoard": "MultiBoard",
+  "Name": "Name",
+  "Names": "Names",
+  "NoteInfo": "NoteInfo",
+  "Notes": "Notes",
+  "Origin": "OriginDestType",
+  "PartialTripSearchRequest": "PartialTripSearchRequest",
+  "QrCodeMatchResult": "QrCodeMatchResult",
+  "ReconstructionConvertRequest": "ReconstructionConvertRequest",
+  "ReconstructionConvertResponse": "ReconstructionConvertResponse",
+  "ReconstructionMatchRequest": "ReconstructionMatchRequest",
+  "ServiceDays": "ServiceDays",
+  "Stops": "Stops",
+  "TariffResult": "TariffResult",
+  "TariffValidation": "TariffValidation",
+  "TechnicalMessage": "TechnicalMessage",
+  "TechnicalMessages": "TechnicalMessages",
+  "TimetableInfoList": "TimetableInfoList",
+  "TrackData": "TrackData",
+  "TrackMatchJourneyDetail": "TrackMatchJourneyDetail",
+  "Trip": "TripType",
+  "TripList": "TripList",
+  "WalkingLinks": "WalkingLinks",
+  "Warning": "Warning",
+  "Warnings": "Warnings",
+  "fareItem": "fareItem",
+  "fareSetItem": "fareSetItem",
+  "ticket": "ticket"
+ },
+ "types": {
+  "AffectedStopType": {
+   "base": null,
+   "elements": {
+    "StopLocation": {
+     "type": "StopLocation",
+     "min": 1,
+     "max": "unbounded"
+    }
+   },
+   "attributes": {}
+  },
+  "Arrival": {
+   "base": null,
+   "elements": {
+    "OriginStop": {
+     "type": "StopType",
+     "min": 0,
+     "max": 1
+    },
+    "DestinationStop": {
+     "type": "StopType",
+     "min": 0,
+     "max": 1
+    },
+    "JourneyDetailRef": {
+     "type": "JourneyDetailRef",
+     "min": 1,
+     "max": 1
+    },
+    "JourneyStatus": {
+     "type": "JourneyStatusType",
+     "min": 0,
+     "max": 1
+    },
+    "ProductAtStop": {
+     "type": "ProductType",
+     "min": 0,
+     "max": 1
+    },
+    "Product": {
+     "type": "ProductType",
+     "min": 0,
+     "max": "unbounded"
+    },
+    "Notes": {
+     "type": "Notes",
+     "min": 0,
+     "max": 1
+    },
+    "Messages": {
+     "type": "Messages",
+     "min": 0,
+     "max": 1
+    },
+    "Directions": {
+     "type": "Directions",
+     "min": 0,
+     "max": 1
+    },
+    "altId": {
+     "type": "string",
+     "min": 0,
+     "max": "unbounded"
+    },
+    "mainMastAltId": {
+     "type": "string",
+     "min": 0,
+     "max": "unbounded"
+    },
+    "Stops": {
+     "type": "Stops",
+     "min": 0,
+     "max": 1
+    },
+    "Occupancy": {
+     "type": "OccupancyType",
+     "min": 0,
+     "max": "unbounded"
+    },
+    "referencedJourney": {
+     "type": "ReferencedJourneyType",
+     "min": 0,
+     "max": "unbounded"
+    },
+    "platform": {
+     "type": "PlatformType",
+     "min": 0,
+     "max": 1
+    },
+    "rtPlatform": {
+     "type": "PlatformType",
+     "min": 0,
+     "max": 1
+    },
+    "mainMast": {
+     "type": "StopLocation",
+     "min": 0,
+     "max": 1
+    },
+    "globalId": {
+     "type": "JourneyGlobalIdType",
+     "min": 0,
+     "max": "unbounded"
+    }
+   },
+   "attributes": {
+    "name": {
+     "type": "string",
+     "required": true
+    },
+    "type": {
+     "type": "Arrival@type",
+     "required": true
+    },
+    "stop": {
+     "type": "string",
+     "required": true
+    },
+    "stopid": {
+     "type": "string",
+     "required": true
+    },
+    "stopExtId": {
+     "type": "string",
+     "required": false
+    },
+    "lon": {
+     "type": "decimal",
+     "required": false
+    },
+    "lat": {
+     "type": "decimal",
+     "required": false
+    },
+    "alt": {
+     "type": "int",
+     "required": false
+    },
+    "isMainMast": {
+     "type": "boolean",
+     "required": false
+    },
+    "hasMainMast": {
+     "type": "boolean",
+     "required": false
+    },
+    "mainMastId": {
+     "type": "string",
+     "required": false
+    },
+    "mainMastExtId": {
+     "type": "string",
+     "required": false
+    },
+    "mainMastLon": {
+     "type": "decimal",
+     "required": false
+    },
+    "mainMastLat": {
+     "type": "decimal",
+     "required": false
+    },
+    "mainMastAlt": {
+     "type": "int",
+     "required": false
+    },
+    "prognosisType": {
+     "type": "PrognosisType",
+     "required": false
+    },
+    "time": {
+     "type": "string",
+     "required": true
+    },
+    "date": {
+     "type": "string",
+     "required": true
+    },
+    "scheduledTimeChanged": {
+     "type": "boolean",
+     "required": false,
+     "default": "false"
+    },
+    "tz": {
+     "type": "int",
+     "required": false,
+     "default": "0"
+    },
+    "track": {
+     "type": "string",
+     "required": false
+    },
+    "trackHidden": {
+     "type": "boolean",
+     "required": false,
+     "default": "false"
+    },
+    "rtTime": {
+     "type": "string",
+     "required": false
+    },
+    "rtDate": {
+     "type": "string",
+     "required": false
+    },
+    "rtTz": {
+     "type": "int",
+     "required": false,
+     "default": "0"
+    },
+    "rtTrack": {
+     "type": "string",
+     "required": false
+    },
+    "rtTrackHidden": {
+     "type": "boolean",
+     "required": false,
+     "default": "false"
+    },
+    "cancelled": {
+     "type": "boolean",
+     "required": false,
+     "default": "false"
+    },
+    "partCancelled": {
+     "type": "boolean",
+     "required": false,
+     "default": "false"
+    },
+    "reachable": {
+     "type": "boolean",
+     "required": false,
+     "default": "true"
+    },
+    "redirected": {
+     "type": "boolean",
+     "required": false,
+     "default": "false"
+    },
+    "uncertainDelay": {
+     "type": "boolean",
+     "required": false,
+     "default": "false"
+    },
+    "origin": {
+     "type": "string",
+     "required": false
+    },
+    "directionFlag": {
+     "type": "string",
+     "required": false
+    },
+    "isBorderStop": {
+     "type": "boolean",
+     "required": false,
+     "default": "false"
+    },
+    "isTurningPoint": {
+     "type": "boolean",
+     "required": false,
+     "default": "false"
+    },
+    "entry": {
+     "type": "boolean",
+     "required": false
+    },
+    "rtCnclDataSourceType": {
+     "type": "RealtimeDataSourceType",
+     "required": false
+    }
+   }
+  },
+  "ArrivalBoard": {
+   "base": "CommonResponseType",
+   "elements": {
+    "Arrival": {
+     "type": "Arrival",
+     "min": 0,
+     "max": "unbounded"
+    },
+    "Message": {
+     "type": "Message",
+     "min": 0,
+     "max": "unbounded"
+    }
+   },
+   "attributes": {
+    "stopid": {
+     "type": "string",
+     "required": false
+    },
+    "stopExtId": {
+     "type": "string",
+     "required": false
+    }
+   }
+  },
+  "AvoidType": {
+   "base": null,
+   "elements": {
+    "location": {
+     "type": "Location",
+     "min": 1,
+     "max": 1
+    }
+   },
+   "attributes": {
+    "status": {
+     "type": "AvoidStatusType",
+     "required": false
+    },
+    "products": {
+     "type": "integer",
+     "required": false
+    }
+   }
+  },
+  "BooleanKVType": {
+   "base": null,
+   "elements": {},
+   "attributes": {
+    "name": {
+     "type": "string",
+     "required": false
+    },
+    "value": {
+     "type": "boolean",
+     "required": false
+    }
+   }
+  },
+  "CombinedProductType": {
+   "base": null,
+   "elements": {
+    "Product": {
+     "type": "ProductType",
+     "min": 1,
+     "max": "unbounded"
+    }
+   },
+   "attributes": {}
+  },
+  "CommonResponseType": {
+   "base": null,
+   "elements": {
+    "TechnicalMessages": {
+     "type": "TechnicalMessages",
+     "min": 0,
+     "max": 1
+    },
+    "Warnings": {
+     "type": "Warnings",
+     "min": 0,
+     "max": 1
+    }
+   },
+   "attributes": {
+    "serverVersion": {
+     "type": "string",
+     "required": false
+    },
+    "dialectVersion": {
+     "type": "string",
+     "required": false
+    },
+    "version": {
+     "type": "string",
+     "required": false
+    },
+    "planRtTs": {
+     "type": "dateTime",
+     "required": false
+    },
+    "errorCode": {
+     "type": "string",
+     "required": false
+    },
+    "errorText": {
+     "type": "string",
+     "required": false
+    },
+    "internalErrorCode": {
+     "type": "string",
+     "required": false
+    },
+    "internalErrorText": {
+     "type": "string",
+     "required": false
+    },
+    "internalErrorTextOut": {
+     "type": "string",
+     "required": false
+    },
+    "requestId": {
+     "type": "string",
+     "required": false
+    }
+   }
+  },
+  "ConnectionReliabilityType": {
+   "base": null,
+   "elements": {},
+   "attributes": {
+    "original": {
+     "type": "ConnectionReliabilityValueType",
+     "required": false
+    },
+    "alternative": {
+     "type": "ConnectionReliabilityValueType",
+     "required": false
+    }
+   }
+  },
+  "CoordLocation": {
+   "base": null,
+   "elements": {
+    "LocationNotes": {
+     "type": "LocationNotes",
+     "min": 0,
+     "max": 1
+    },
+    "links": {
+     "type": "ResourceLinks",
+     "min": 0,
+     "max": "unbounded"
+    },
+    "icon": {
+     "type": "IconType",
+     "min": 0,
+     "max": 1
+    },
+    "entryLocation": {
+     "type": "CoordLocation",
+     "min": 0,
+     "max": "unbounded"
+    },
+    "childLocation": {
+     "type": "CoordLocation",
+     "min": 0,
+     "max": "unbounded"
+    },
+    "mcpInformation": {
+     "type": "McpInformationType",
+     "min": 0,
+     "max": 1
+    },
+    "weatherInformation": {
+     "type": "WeatherInformationType",
+     "min": 0,
+     "max": "unbounded"
+    }
+   },
+   "attributes": {
+    "id": {
+     "type": "string",
+     "required": false
+    },
+    "extId": {
+     "type": "string",
+     "required": false
+    },
+    "name": {
+     "type": "string",
+     "required": true
+    },
+    "description": {
+     "type": "string",
+     "required": false
+    },
+    "type": {
+     "type": "CoordLocation@type",
+     "required": true
+    },
+    "lon": {
+     "type": "decimal",
+     "required": false
+    },
+    "lat": {
+     "type": "decimal",
+     "required": false
+    },
+    "alt": {
+     "type": "int",
+     "required": false
+    },
+    "dist": {
+     "type": "int",
+     "required": false
+    },
+    "refinable": {
+     "type": "boolean",
+     "required": false,
+     "default": "false"
+    },
+    "matchValue": {
+     "type": "int",
+     "required": false
+    }
+   }
+  },
+  "Coordinate": {
+   "base": null,
+   "elements": {},
+   "attributes": {
+    "lon": {
+     "type": "decimal",
+     "required": true
+    },
+    "lat": {
+     "type": "decimal",
+     "required": true
+    },
+    "alt": {
+     "type": "int",
+     "required": false
+    }
+   }
+  },
+  "DataInfo": {
+   "base": "CommonResponseType",
+   "elements": {
+    "Operator": {
+     "type": "OperatorType",
+     "min": 0,
+     "max": "unbounded"
+    },
+    "Product": {
+     "type": "ProductType",
+     "min": 0,
+     "max": "unbounded"
+    },
+    "ProductCategory": {
+     "type": "ProductCategoryType",
+     "min": 0,
+     "max": "unbounded"
+    },
+    "Region": {
+     "type": "RegionType",
+     "min": 0,
+     "max": "unbounded"
+    },
+    "MapInfo": {
+     "type": "MapInfoType",
+     "min": 0,
+     "max": "unbounded"
+    },
+    "MobilityServiceProviderInfo": {
+     "type": "MobilityServiceProviderInfoType",
+     "min": 0,
+     "max": "unbounded"
+    }
+   },
+   "attributes": {
+    "begin": {
+     "type": "string",
+     "required": false
+    },
+    "end": {
+     "type": "string",
+     "required": false
+    }
+   }
+  },
+  "DateTimeIntervalType": {
+   "base": null,
+   "elements": {},
+   "attributes": {
+    "sTime": {
+     "type": "string",
+     "required": false
+    },
+    "sDate": {
+     "type": "string",
+     "required": false
+    },
+    "eTime": {
+     "type": "string",
+     "required": false
+    },
+    "eDate": {
+     "type": "string",
+     "required": false
+    }
+   }
+  },
+  "Departure": {
+   "base": null,
+   "elements": {
+    "OriginStop": {
+     "type": "StopType",
+     "min": 0,
+     "max": 1
+    },
+    "DestinationStop": {
+     "type": "StopType",
+     "min": 0,
+     "max": 1
+    },
+    "JourneyDetailRef": {
+     "type": "JourneyDetailRef",
+     "min": 1,
+     "max": 1
+    },
+    "JourneyStatus": {
+     "type": "JourneyStatusType",
+     "min": 0,
+     "max": 1
+    },
+    "ProductAtStop": {
+     "type": "ProductType",
+     "min": 0,
+     "max": 1
+    },
+    "Product": {
+     "type": "ProductType",
+     "min": 0,
+     "max": "unbounded"
+    },
+    "Notes": {
+     "type": "Notes",
+     "min": 0,
+     "max": 1
+    },
+    "Messages": {
+     "type": "Messages",
+     "min": 0,
+     "max": 1
+    },
+    "Directions": {
+     "type": "Directions",
+     "min": 0,
+     "max": 1
+    },
+    "altId": {
+     "type": "string",
+     "min": 0,
+     "max": "unbounded"
+    },
+    "mainMastAltId": {
+     "type": "string",
+     "min": 0,
+     "max": "unbounded"
+    },
+    "Stops": {
+     "type": "Stops",
+     "min": 0,
+     "max": 1
+    },
+    "Occupancy": {
+     "type": "OccupancyType",
+     "min": 0,
+     "max": "unbounded"
+    },
+    "ParallelJourneyRef": {
+     "type": "ParallelJourneyRefType",
+     "min": 0,
+     "max": "unbounded"
+    },
+    "referencedJourney": {
+     "type": "ReferencedJourneyType",
+     "min": 0,
+     "max": "unbounded"
+    },
+    "platform": {
+     "type": "PlatformType",
+     "min": 0,
+     "max": 1
+    },
+    "rtPlatform": {
+     "type": "PlatformType",
+     "min": 0,
+     "max": 1
+    },
+    "mainMast": {
+     "type": "StopLocation",
+     "min": 0,
+     "max": 1
+    },
+    "globalId": {
+     "type": "JourneyGlobalIdType",
+     "min": 0,
+     "max": "unbounded"
+    }
+   },
+   "attributes": {
+    "name": {
+     "type": "string",
+     "required": true
+    },
+    "type": {
+     "type": "Departure@type",
+     "required": true
+    },
+    "stop": {
+     "type": "string",
+     "required": true
+    },
+    "stopid": {
+     "type": "string",
+     "required": true
+    },
+    "stopExtId": {
+     "type": "string",
+     "required": false
+    },
+    "lon": {
+     "type": "decimal",
+     "required": false
+    },
+    "lat": {
+     "type": "decimal",
+     "required": false
+    },
+    "alt": {
+     "type": "int",
+     "required": false
+    },
+    "isMainMast": {
+     "type": "boolean",
+     "required": false
+    },
+    "hasMainMast": {
+     "type": "boolean",
+     "required": false
+    },
+    "mainMastId": {
+     "type": "string",
+     "required": false
+    },
+    "mainMastExtId": {
+     "type": "string",
+     "required": false
+    },
+    "mainMastLon": {
+     "type": "decimal",
+     "required": false
+    },
+    "mainMastLat": {
+     "type": "decimal",
+     "required": false
+    },
+    "mainMastAlt": {
+     "type": "int",
+     "required": false
+    },
+    "prognosisType": {
+     "type": "PrognosisType",
+     "required": false
+    },
+    "time": {
+     "type": "string",
+     "required": true
+    },
+    "scheduledTimeChanged": {
+     "type": "boolean",
+     "required": false,
+     "default": "false"
+    },
+    "date": {
+     "type": "string",
+     "required": true
+    },
+    "tz": {
+     "type": "int",
+     "required": false,
+     "default": "0"
+    },
+    "track": {
+     "type": "string",
+     "required": false
+    },
+    "trackHidden": {
+     "type": "boolean",
+     "required": false,
+     "default": "false"
+    },
+    "rtTime": {
+     "type": "string",
+     "required": false
+    },
+    "rtDate": {
+     "type": "string",
+     "required": false
+    },
+    "rtTz": {
+     "type": "int",
+     "required": false,
+     "default": "0"
+    },
+    "rtTrack": {
+     "type": "string",
+     "required": false
+    },
+    "rtTrackHidden": {
+     "type": "boolean",
+     "required": false,
+     "default": "false"
+    },
+    "cancelled": {
+     "type": "boolean",
+     "required": false,
+     "default": "false"
+    },
+    "partCancelled": {
+     "type": "boolean",
+     "required": false,
+     "default": "false"
+    },
+    "reachable": {
+     "type": "boolean",
+     "required": false,
+     "default": "true"
+    },
+    "redirected": {
+     "type": "boolean",
+     "required": false,
+     "default": "false"
+    },
+    "direction": {
+     "type": "string",
+     "required": false
+    },
+    "directionFlag": {
+     "type": "string",
+     "required": false
+    },
+    "directionExtId": {
+     "type": "string",
+     "required": false
+    },
+    "timeAtArrival": {
+     "type": "string",
+     "required": false
+    },
+    "dateAtArrival": {
+     "type": "string",
+     "required": false
+    },
+    "rtTimeAtArrival": {
+     "type": "string",
+     "required": false
+    },
+    "rtDateAtArrival": {
+     "type": "string",
+     "required": false
+    },
+    "isFastest": {
+     "type": "boolean",
+     "required": false
+    },
+    "isBorderStop": {
+     "type": "boolean",
+     "required": false,
+     "default": "false"
+    },
+    "isTurningPoint": {
+     "type": "boolean",
+     "required": false,
+     "default": "false"
+    },
+    "entry": {
+     "type": "boolean",
+     "required": false
+    },
+    "rtCnclDataSourceType": {
+     "type": "RealtimeDataSourceType",
+     "required": false
+    },
+    "uncertainDelay": {
+     "type": "boolean",
+     "required": false,
+     "default": "false"
+    }
+   }
+  },
+  "DepartureBoard": {
+   "base": "CommonResponseType",
+   "elements": {
+    "Departure": {
+     "type": "Departure",
+     "min": 0,
+     "max": "unbounded"
+    },
+    "Message": {
+     "type": "Message",
+     "min": 0,
+     "max": "unbounded"
+    }
+   },
+   "attributes": {
+    "stopid": {
+     "type": "string",
+     "required": false
+    },
+    "stopExtId": {
+     "type": "string",
+     "required": false
+    }
+   }
+  },
+  "Direction": {
+   "base": "string",
+   "elements": {},
+   "attributes": {
+    "flag": {
+     "type": "string",
+     "required": false
+    },
+    "routeIdxFrom": {
+     "type": "int",
+     "required": false,
+     "default": "-1"
+    },
+    "routeIdxTo": {
+     "type": "int",
+     "required": false,
+     "default": "-1"
+    }
+   },
+   "text": true
+  },
+  "Directions": {
+   "base": null,
+   "elements": {
+    "Direction": {
+     "type": "Direction",
+     "min": 1,
+     "max": "unbounded"
+    }
+   },
+   "attributes": {}
+  },
+  "EcoType": {
+   "base": null,
+   "elements": {
+    "notableLocation": {
+     "type": "StopLocation",
+     "min": 0,
+     "max": "unbounded"
+    }
+   },
+   "attributes": {
+    "co2": {
+     "type": "double",
+     "required": false
+    },
+    "co2f": {
+     "type": "double",
+     "required": false
+    },
+    "part": {
+     "type": "double",
+     "required": false
+    },
+    "part10": {
+     "type": "double",
+     "required": false
+    },
+    "partV": {
+     "type": "double",
+     "required": false
+    },
+    "nmhc": {
+     "type": "double",
+     "required": false
+    },
+    "nox": {
+     "type": "double",
+     "required": false
+    },
+    "prime": {
+     "type": "double",
+     "required": false
+    },
+    "primef": {
+     "type": "double",
+     "required": false
+    },
+    "so2": {
+     "type": "double",
+     "required": false
+    },
+    "ubp": {
+     "type": "double",
+     "required": false
+    },
+    "dist": {
+     "type": "int",
+     "required": false,
+     "default": "-1"
+    },
+    "type": {
+     "type": "EcoTypeType",
+     "required": false,
+     "default": "PUT"
+    },
+    "nmvoc": {
+     "type": "double",
+     "required": false
+    },
+    "ubp13": {
+     "type": "double",
+     "required": false
+    },
+    "co2el": {
+     "type": "double",
+     "required": false
+    },
+    "primeEnergy": {
+     "type": "double",
+     "required": false
+    },
+    "rating": {
+     "type": "int",
+     "required": false
+    },
+    "dur": {
+     "type": "string",
+     "required": false
+    }
+   }
+  },
+  "Error": {
+   "base": "CommonResponseType",
+   "elements": {},
+   "attributes": {}
+  },
+  "ExternalContentType": {
+   "base": null,
+   "elements": {
+    "content": {
+     "type": "anyType",
+     "min": 0,
+     "max": 1
+    },
+    "icon": {
+     "type": "IconType",
+     "min": 0,
+     "max": 1
+    }
+   },
+   "attributes": {
+    "provider": {
+     "type": "string",
+     "required": false
+    },
+    "providerName": {
+     "type": "string",
+     "required": false
+    },
+    "text": {
+     "type": "string",
+     "required": false
+    },
+    "contentType": {
+     "type": "string",
+     "required": false
+    }
+   }
+  },
+  "ExternalMessageInformationType": {
+   "base": null,
+   "elements": {},
+   "attributes": {
+    "extId": {
+     "type": "string",
+     "required": false
+    },
+    "extIdSrc": {
+     "type": "string",
+     "required": false
+    }
+   }
+  },
+  "FreqType": {
+   "base": null,
+   "elements": {
+    "journey": {
+     "type": "JourneyType",
+     "min": 0,
+     "max": "unbounded"
+    }
+   },
+   "attributes": {
+    "waitMinimum": {
+     "type": "int",
+     "required": false
+    },
+    "waitMaximum": {
+     "type": "int",
+     "required": false
+    },
+    "alternativeCount": {
+     "type": "int",
+     "required": false
+    }
+   }
+  },
+  "GeoDataType": {
+   "base": null,
+   "elements": {},
+   "attributes": {
+    "id": {
+     "type": "string",
+     "required": false
+    },
+    "type": {
+     "type": "GeoDataTypeType",
+     "required": true
+    },
+    "data": {
+     "type": "string",
+     "required": true
+    },
+    "minZoom": {
+     "type": "int",
+     "required": false
+    },
+    "maxZoom": {
+     "type": "int",
+     "required": false
+    }
+   }
+  },
+  "GeoFeatureList": {
+   "base": "CommonResponseType",
+   "elements": {
+    "GeoFeature": {
+     "type": "GeoFeatureType",
+     "min": 0,
+     "max": "unbounded"
+    }
+   },
+   "attributes": {}
+  },
+  "GeoFeatureType": {
+   "base": null,
+   "elements": {
+    "provider": {
+     "type": "ProviderType",
+     "min": 0,
+     "max": 1
+    },
+    "icon": {
+     "type": "IconType",
+     "min": 0,
+     "max": 1
+    },
+    "coordinate": {
+     "type": "Coordinate",
+     "min": 0,
+     "max": "unbounded"
+    },
+    "lines": {
+     "type": "Polyline",
+     "min": 0,
+     "max": "unbounded"
+    },
+    "geoData": {
+     "type": "GeoDataType",
+     "min": 0,
+     "max": "unbounded"
+    },
+    "validity": {
+     "type": "DateTimeIntervalType",
+     "min": 0,
+     "max": "unbounded"
+    },
+    "Note": {
+     "type": "Note",
+     "min": 0,
+     "max": "unbounded"
+    }
+   },
+   "attributes": {
+    "id": {
+     "type": "string",
+     "required": true
+    },
+    "extId": {
+     "type": "string",
+     "required": false
+    },
+    "type": {
+     "type": "GeoFeatureTypeType",
+     "required": true
+    },
+    "subType": {
+     "type": "string",
+     "required": false
+    },
+    "title": {
+     "type": "string",
+     "required": false
+    }
+   }
+  },
+  "GisEdgeType": {
+   "base": null,
+   "elements": {},
+   "attributes": {
+    "edgeId": {
+     "type": "string",
+     "required": false
+    },
+    "graphId": {
+     "type": "string",
+     "required": false
+    }
+   }
+  },
+  "GisProfile": {
+   "base": null,
+   "elements": {
+    "routerOption": {
+     "type": "KVType",
+     "min": 0,
+     "max": "unbounded"
+    },
+    "attribute": {
+     "type": "string",
+     "min": 0,
+     "max": "unbounded"
+    }
+   },
+   "attributes": {
+    "type": {
+     "type": "GisProfileType",
+     "required": true
+    },
+    "appliesTo": {
+     "type": "ApplyToType",
+     "required": true
+    },
+    "minDist": {
+     "type": "integer",
+     "required": false
+    },
+    "maxDist": {
+     "type": "integer",
+     "required": false
+    },
+    "speed": {
+     "type": "integer",
+     "required": false
+    },
+    "beeline": {
+     "type": "boolean",
+     "required": false,
+     "default": "false"
+    },
+    "meta": {
+     "type": "string",
+     "required": false
+    }
+   }
+  },
+  "GisRef": {
+   "base": null,
+   "elements": {},
+   "attributes": {
+    "ref": {
+     "type": "string",
+     "required": true
+    }
+   }
+  },
+  "GisRouteSegment": {
+   "base": null,
+   "elements": {
+    "Notes": {
+     "type": "Notes",
+     "min": 0,
+     "max": 1
+    },
+    "Edge": {
+     "type": "GisEdgeType",
+     "min": 0,
+     "max": "unbounded"
+    },
+    "TrafficMessage": {
+     "type": "TrafficMessageType",
+     "min": 0,
+     "max": "unbounded"
+    },
+    "Messages": {
+     "type": "Messages",
+     "min": 0,
+     "max": 1
+    }
+   },
+   "attributes": {
+    "name": {
+     "type": "string",
+     "required": false
+    },
+    "rType": {
+     "type": "GisRouteRoadType",
+     "required": false
+    },
+    "rNum": {
+     "type": "string",
+     "required": false
+    },
+    "man": {
+     "type": "GisRouteManoeuvre",
+     "required": false
+    },
+    "manTx": {
+     "type": "string",
+     "required": false
+    },
+    "manTargetName": {
+     "type": "string",
+     "required": false
+    },
+    "dirTx": {
+     "type": "string",
+     "required": false
+    },
+    "ori": {
+     "type": "GisRouteOrientation",
+     "required": false
+    },
+    "polyS": {
+     "type": "int",
+     "required": false
+    },
+    "polyE": {
+     "type": "int",
+     "required": false
+    },
+    "dist": {
+     "type": "int",
+     "required": false
+    },
+    "durS": {
+     "type": "duration",
+     "required": false
+    }
+   }
+  },
+  "GisRouteType": {
+   "base": null,
+   "elements": {
+    "seg": {
+     "type": "GisRouteSegment",
+     "min": 0,
+     "max": "unbounded"
+    },
+    "Notes": {
+     "type": "Notes",
+     "min": 0,
+     "max": 1
+    },
+    "polyline": {
+     "type": "Polyline",
+     "min": 0,
+     "max": 1
+    },
+    "polylineGroup": {
+     "type": "PolylineGroup",
+     "min": 0,
+     "max": 1
+    },
+    "altPolyline": {
+     "type": "Polyline",
+     "min": 0,
+     "max": "unbounded"
+    },
+    "altPolylineGroup": {
+     "type": "PolylineGroup",
+     "min": 0,
+     "max": "unbounded"
+    }
+   },
+   "attributes": {
+    "dist": {
+     "type": "int",
+     "required": false
+    },
+    "durS": {
+     "type": "duration",
+     "required": false
+    },
+    "durR": {
+     "type": "duration",
+     "required": false
+    },
+    "durST": {
+     "type": "duration",
+     "required": false
+    },
+    "durW2C": {
+     "type": "duration",
+     "required": false
+    },
+    "durW2D": {
+     "type": "duration",
+     "required": false
+    },
+    "dirTxt": {
+     "type": "string",
+     "required": false
+    },
+    "dirGeo": {
+     "type": "int",
+     "required": false
+    },
+    "edgeHashS": {
+     "type": "string",
+     "required": false
+    },
+    "edgeHashR": {
+     "type": "string",
+     "required": false
+    },
+    "totUphill": {
+     "type": "double",
+     "required": false
+    },
+    "totDownhill": {
+     "type": "double",
+     "required": false
+    }
+   }
+  },
+  "GlobalIdType": {
+   "base": null,
+   "elements": {},
+   "attributes": {
+    "id": {
+     "type": "string",
+     "required": true
+    },
+    "type": {
+     "type": "string",
+     "required": false
+    }
+   }
+  },
+  "HimMessages": {
+   "base": "CommonResponseType",
+   "elements": {
+    "Message": {
+     "type": "Message",
+     "min": 0,
+     "max": "unbounded"
+    }
+   },
+   "attributes": {}
+  },
+  "IconType": {
+   "base": null,
+   "elements": {
+    "foregroundColor": {
+     "type": "RGBAColorType",
+     "min": 0,
+     "max": 1
+    },
+    "backgroundColor": {
+     "type": "RGBAColorType",
+     "min": 0,
+     "max": 1
+    },
+    "borderColor": {
+     "type": "RGBAColorType",
+     "min": 0,
+     "max": 1
+    }
+   },
+   "attributes": {
+    "res": {
+     "type": "string",
+     "required": false
+    },
+    "txt": {
+     "type": "string",
+     "required": false
+    },
+    "txtS": {
+     "type": "string",
+     "required": false
+    },
+    "style": {
+     "type": "IconStyleType",
+     "required": false,
+     "default": "U"
+    },
+    "shape": {
+     "type": "IconShapeType",
+     "required": false,
+     "default": "U"
+    },
+    "shapeRes": {
+     "type": "string",
+     "required": false
+    }
+   }
+  },
+  "JourneyDetail": {
+   "base": "CommonResponseType",
+   "elements": {
+    "Stops": {
+     "type": "Stops",
+     "min": 0,
+     "max": 1
+    },
+    "Names": {
+     "type": "Names",
+     "min": 0,
+     "max": 1
+    },
+    "Product": {
+     "type": "ProductType",
+     "min": 0,
+     "max": "unbounded"
+    },
+    "Directions": {
+     "type": "Directions",
+     "min": 0,
+     "max": 1
+    },
+    "Notes": {
+     "type": "Notes",
+     "min": 0,
+     "max": 1
+    },
+    "Messages": {
+     "type": "Messages",
+     "min": 0,
+     "max": 1
+    },
+    "JourneyStatus": {
+     "type": "JourneyStatusType",
+     "min": 0,
+     "max": 1
+    },
+    "Polyline": {
+     "type": "Polyline",
+     "min": 0,
+     "max": 1
+    },
+    "PolylineGroup": {
+     "type": "PolylineGroup",
+     "min": 0,
+     "max": 1
+    },
+    "ServiceDays": {
+     "type": "ServiceDays",
+     "min": 0,
+     "max": "unbounded"
+    },
+    "referencedJourney": {
+     "type": "ReferencedJourneyType",
+     "min": 0,
+     "max": "unbounded"
+    },
+    "lastPos": {
+     "type": "Coordinate",
+     "min": 0,
+     "max": 1
+    },
+    "lastPosReported": {
+     "type": "dateTime",
+     "min": 0,
+     "max": 1
+    },
+    "lastPassRouteIdx": {
+     "type": "int",
+     "min": 0,
+     "max": 1
+    },
+    "lastPassStopRef": {
+     "type": "int",
+     "min": 0,
+     "max": 1
+    },
+    "rtLastPassRouteIdx": {
+     "type": "int",
+     "min": 0,
+     "max": 1
+    },
+    "rtLastPassStopRef": {
+     "type": "int",
+     "min": 0,
+     "max": 1
+    },
+    "ParallelJourneyRef": {
+     "type": "ParallelJourneyRefType",
+     "min": 0,
+     "max": "unbounded"
+    },
+    "globalId": {
+     "type": "JourneyGlobalIdType",
+     "min": 0,
+     "max": "unbounded"
+    }
+   },
+   "attributes": {
+    "cancelled": {
+     "type": "boolean",
+     "required": false,
+     "default": "false"
+    },
+    "partCancelled": {
+     "type": "boolean",
+     "required": false,
+     "default": "false"
+    },
+    "reachable": {
+     "type": "boolean",
+     "required": false,
+     "default": "true"
+    },
+    "redirected": {
+     "type": "boolean",
+     "required": false,
+     "default": "false"
+    },
+    "uncertainDelay": {
+     "type": "boolean",
+     "required": false,
+     "default": "false"
+    },
+    "dayOfOperation": {
+     "type": "string",
+     "required": true
+    },
+    "parallelJourneyLinkType": {
+     "type": "ParallelJourneyLinkTypeType",
+     "required": false
+    },
+    "ref": {
+     "type": "string",
+     "required": true
+    }
+   }
+  },
+  "JourneyDetailGroup": {
+   "base": null,
+   "elements": {
+    "JourneyDetail": {
+     "type": "JourneyDetail",
+     "min": 0,
+     "max": "unbounded"
+    }
+   },
+   "attributes": {
+    "name": {
+     "type": "string",
+     "required": false
+    },
+    "nameS": {
+     "type": "string",
+     "required": false
+    }
+   }
+  },
+  "JourneyDetailGroupList": {
+   "base": "CommonResponseType",
+   "elements": {
+    "JourneyDetailGroup": {
+     "type": "JourneyDetailGroup",
+     "min": 0,
+     "max": "unbounded"
+    }
+   },
+   "attributes": {}
+  },
+  "JourneyDetailList": {
+   "base": "CommonResponseType",
+   "elements": {
+    "JourneyDetail": {
+     "type": "JourneyDetail",
+     "min": 0,
+     "max": "unbounded"
+    }
+   },
+   "attributes": {}
+  },
+  "JourneyDetailRef": {
+   "base": null,
+   "elements": {},
+   "attributes": {
+    "ref": {
+     "type": "string",
+     "required": true
+    }
+   }
+  },
+  "JourneyGlobalIdType": {
+   "base": null,
+   "elements": {},
+   "attributes": {
+    "id": {
+     "type": "string",
+     "required": true
+    },
+    "type": {
+     "type": "string",
+     "required": false
+    },
+    "date": {
+     "type": "string",
+     "required": true
+    },
+    "routeIdxFrom": {
+     "type": "int",
+     "required": false
+    },
+    "routeIdxTo": {
+     "type": "int",
+     "required": false
+    }
+   }
+  },
+  "JourneyList": {
+   "base": "CommonResponseType",
+   "elements": {
+    "Journey": {
+     "type": "JourneyType",
+     "min": 0,
+     "max": "unbounded"
+    }
+   },
+   "attributes": {
+    "planningPeriodBegin": {
+     "type": "string",
+     "required": false
+    },
+    "planningPeriodEnd": {
+     "type": "string",
+     "required": false
+    }
+   }
+  },
+  "JourneyPathItemType": {
+   "base": null,
+   "elements": {},
+   "attributes": {
+    "progressInTime": {
+     "type": "int",
+     "required": false
+    },
+    "progressInPercent": {
+     "type": "int",
+     "required": false
+    },
+    "progressAbs": {
+     "type": "int",
+     "required": false
+    },
+    "fromLocationId": {
+     "type": "string",
+     "required": false
+    },
+    "toLocationId": {
+     "type": "string",
+     "required": false
+    },
+    "dirGeo": {
+     "type": "int",
+     "required": false
+    },
+    "state": {
+     "type": "JourneyPathItemStateType",
+     "required": false,
+     "default": "U"
+    }
+   }
+  },
+  "JourneyPathType": {
+   "base": null,
+   "elements": {
+    "JourneyPathItem": {
+     "type": "JourneyPathItemType",
+     "min": 1,
+     "max": "unbounded"
+    },
+    "Location": {
+     "type": "StopType",
+     "min": 0,
+     "max": "unbounded"
+    },
+    "PolylineGroup": {
+     "type": "PolylineGroup",
+     "min": 0,
+     "max": 1
+    }
+   },
+   "attributes": {}
+  },
+  "JourneyTrackMatch": {
+   "base": "CommonResponseType",
+   "elements": {
+    "MatchResult": {
+     "type": "JourneyTrackMatchResult",
+     "min": 0,
+     "max": "unbounded"
+    },
+    "Diagnostics": {
+     "type": "KVType",
+     "min": 0,
+     "max": "unbounded"
+    }
+   },
+   "attributes": {}
+  },
+  "JourneyTrackMatchResult": {
+   "base": null,
+   "elements": {
+    "MatchQuality": {
+     "type": "MatchQualityType",
+     "min": 0,
+     "max": 1
+    },
+    "TrackMatchJourneyDetail": {
+     "type": "TrackMatchJourneyDetail",
+     "min": 0,
+     "max": "unbounded"
+    },
+    "Diagnostics": {
+     "type": "KVType",
+     "min": 0,
+     "max": "unbounded"
+    }
+   },
+   "attributes": {
+    "algorithm": {
+     "type": "MatchAlgorithmType",
+     "required": false
+    },
+    "deviation": {
+     "type": "long",
+     "required": false
+    }
+   }
+  },
+  "JourneyType": {
+   "base": null,
+   "elements": {
+    "JourneyOrigin": {
+     "type": "OriginDestType",
+     "min": 0,
+     "max": 1
+    },
+    "JourneyDestination": {
+     "type": "OriginDestType",
+     "min": 0,
+     "max": 1
+    },
+    "Stops": {
+     "type": "Stops",
+     "min": 0,
+     "max": 1
+    },
+    "JourneyDetailRef": {
+     "type": "JourneyDetailRef",
+     "min": 0,
+     "max": 1
+    },
+    "Product": {
+     "type": "ProductType",
+     "min": 0,
+     "max": 1
+    },
+    "Notes": {
+     "type": "Notes",
+     "min": 0,
+     "max": 1
+    },
+    "Messages": {
+     "type": "Messages",
+     "min": 0,
+     "max": 1
+    },
+    "Occupancy": {
+     "type": "OccupancyType",
+     "min": 0,
+     "max": "unbounded"
+    },
+    "referencedJourney": {
+     "type": "ReferencedJourneyType",
+     "min": 0,
+     "max": "unbounded"
+    },
+    "JourneyPath": {
+     "type": "JourneyPathType",
+     "min": 0,
+     "max": 1
+    },
+    "ParallelJourneyRef": {
+     "type": "ParallelJourneyRefType",
+     "min": 0,
+     "max": "unbounded"
+    },
+    "globalId": {
+     "type": "JourneyGlobalIdType",
+     "min": 0,
+     "max": "unbounded"
+    }
+   },
+   "attributes": {
+    "name": {
+     "type": "string",
+     "required": true
+    },
+    "addName": {
+     "type": "string",
+     "required": false
+    },
+    "direction": {
+     "type": "string",
+     "required": false
+    },
+    "directionFlag": {
+     "type": "string",
+     "required": false
+    },
+    "lon": {
+     "type": "decimal",
+     "required": false
+    },
+    "lat": {
+     "type": "decimal",
+     "required": false
+    },
+    "alt": {
+     "type": "int",
+     "required": false
+    },
+    "trainNumber": {
+     "type": "string",
+     "required": false
+    },
+    "trainCategory": {
+     "type": "string",
+     "required": false
+    },
+    "parallelJourneyLinkType": {
+     "type": "ParallelJourneyLinkTypeType",
+     "required": false
+    }
+   }
+  },
+  "JourneyValidation": {
+   "base": null,
+   "elements": {
+    "item": {
+     "type": "BooleanKVType",
+     "min": 0,
+     "max": "unbounded"
+    }
+   },
+   "attributes": {}
+  },
+  "KVType": {
+   "base": null,
+   "elements": {},
+   "attributes": {
+    "name": {
+     "type": "string",
+     "required": false
+    },
+    "value": {
+     "type": "string",
+     "required": false
+    }
+   }
+  },
+  "Leg": {
+   "base": null,
+   "elements": {
+    "Origin": {
+     "type": "OriginDestType",
+     "min": 1,
+     "max": 1
+    },
+    "Destination": {
+     "type": "OriginDestType",
+     "min": 1,
+     "max": 1
+    },
+    "JourneyOrigin": {
+     "type": "OriginDestType",
+     "min": 0,
+     "max": 1
+    },
+    "JourneyDestination": {
+     "type": "OriginDestType",
+     "min": 0,
+     "max": 1
+    },
+    "Notes": {
+     "type": "Notes",
+     "min": 0,
+     "max": 1
+    },
+    "Eco": {
+     "type": "EcoType",
+     "min": 0,
+     "max": 1
+    },
+    "JourneyDetailRef": {
+     "type": "JourneyDetailRef",
+     "min": 0,
+     "max": 1
+    },
+    "Freq": {
+     "type": "FreqType",
+     "min": 0,
+     "max": 1
+    },
+    "GisRef": {
+     "type": "GisRef",
+     "min": 0,
+     "max": 1
+    },
+    "GisRoute": {
+     "type": "GisRouteType",
+     "min": 0,
+     "max": 1
+    },
+    "Messages": {
+     "type": "Messages",
+     "min": 0,
+     "max": 1
+    },
+    "TrafficMessage": {
+     "type": "TrafficMessageType",
+     "min": 0,
+     "max": "unbounded"
+    },
+    "JourneyStatus": {
+     "type": "JourneyStatusType",
+     "min": 0,
+     "max": 1
+    },
+    "Product": {
+     "type": "ProductType",
+     "min": 0,
+     "max": "unbounded"
+    },
+    "CombinedProduct": {
+     "type": "CombinedProductType",
+     "min": 0,
+     "max": "unbounded"
+    },
+    "Polyline": {
+     "type": "Polyline",
+     "min": 0,
+     "max": 1
+    },
+    "PolylineGroup": {
+     "type": "PolylineGroup",
+     "min": 0,
+     "max": 1
+    },
+    "Stops": {
+     "type": "Stops",
+     "min": 0,
+     "max": 1
+    },
+    "ServiceDays": {
+     "type": "ServiceDays",
+     "min": 0,
+     "max": "unbounded"
+    },
+    "JourneyDetail": {
+     "type": "JourneyDetail",
+     "min": 0,
+     "max": 1
+    },
+    "ParallelJourney": {
+     "type": "JourneyType",
+     "min": 0,
+     "max": "unbounded"
+    },
+    "Occupancy": {
+     "type": "OccupancyType",
+     "min": 0,
+     "max": "unbounded"
+    },
+    "referencedJourney": {
+     "type": "ReferencedJourneyType",
+     "min": 0,
+     "max": "unbounded"
+    },
+    "ParallelJourneyRef": {
+     "type": "ParallelJourneyRefType",
+     "min": 0,
+     "max": "unbounded"
+    },
+    "globalId": {
+     "type": "JourneyGlobalIdType",
+     "min": 0,
+     "max": "unbounded"
+    }
+   },
+   "attributes": {
+    "id": {
+     "type": "string",
+     "required": true
+    },
+    "idx": {
+     "type": "int",
+     "required": true
+    },
+    "name": {
+     "type": "string",
+     "required": false
+    },
+    "addName": {
+     "type": "string",
+     "required": false
+    },
+    "number": {
+     "type": "string",
+     "required": false
+    },
+    "category": {
+     "type": "string",
+     "required": false
+    },
+    "type": {
+     "type": "string",
+     "required": true
+    },
+    "cancelled": {
+     "type": "boolean",
+     "required": false,
+     "default": "false"
+    },
+    "partCancelled": {
+     "type": "boolean",
+     "required": false,
+     "default": "false"
+    },
+    "reachable": {
+     "type": "boolean",
+     "required": false,
+     "default": "true"
+    },
+    "waiting": {
+     "type": "boolean",
+     "required": false,
+     "default": "false"
+    },
+    "waitingState": {
+     "type": "WaitingStateType",
+     "required": false
+    },
+    "redirected": {
+     "type": "boolean",
+     "required": false,
+     "default": "false"
+    },
+    "direction": {
+     "type": "string",
+     "required": false
+    },
+    "directionFlag": {
+     "type": "string",
+     "required": false
+    },
+    "duration": {
+     "type": "duration",
+     "required": false
+    },
+    "dist": {
+     "type": "int",
+     "required": false
+    },
+    "hide": {
+     "type": "boolean",
+     "required": false,
+     "default": "false"
+    },
+    "psCtxArriveEarlier": {
+     "type": "string",
+     "required": false
+    },
+    "psCtxDepartLater": {
+     "type": "string",
+     "required": false
+    },
+    "recState": {
+     "type": "ReconstructionStateType",
+     "required": false
+    },
+    "changeAssured": {
+     "type": "boolean",
+     "required": false
+    },
+    "uncertainDelay": {
+     "type": "boolean",
+     "required": false,
+     "default": "false"
+    },
+    "changeRequired": {
+     "type": "boolean",
+     "required": false,
+     "default": "true"
+    },
+    "minimumChangeDuration": {
+     "type": "duration",
+     "required": false
+    }
+   }
+  },
+  "LegList": {
+   "base": null,
+   "elements": {
+    "Leg": {
+     "type": "Leg",
+     "min": 0,
+     "max": "unbounded"
+    }
+   },
+   "attributes": {}
+  },
+  "LineList": {
+   "base": "CommonResponseType",
+   "elements": {
+    "Line": {
+     "type": "LineType",
+     "min": 0,
+     "max": "unbounded"
+    }
+   },
+   "attributes": {}
+  },
+  "LineType": {
+   "base": null,
+   "elements": {
+    "Product": {
+     "type": "ProductType",
+     "min": 0,
+     "max": 1
+    },
+    "Journey": {
+     "type": "JourneyType",
+     "min": 0,
+     "max": "unbounded"
+    },
+    "Messages": {
+     "type": "Messages",
+     "min": 1,
+     "max": 1
+    },
+    "Direction": {
+     "type": "Direction",
+     "min": 0,
+     "max": "unbounded"
+    },
+    "GlobalIds": {
+     "type": "GlobalIdType",
+     "min": 0,
+     "max": "unbounded"
+    }
+   },
+   "attributes": {
+    "lineId": {
+     "type": "string",
+     "required": true
+    },
+    "lineName": {
+     "type": "string",
+     "required": false
+    },
+    "lineNameShort": {
+     "type": "string",
+     "required": false
+    }
+   }
+  },
+  "LocalizedNotesType": {
+   "base": null,
+   "elements": {
+    "Note": {
+     "type": "Note",
+     "min": 0,
+     "max": "unbounded"
+    }
+   },
+   "attributes": {
+    "lang": {
+     "type": "string",
+     "required": false
+    }
+   }
+  },
+  "Location": {
+   "base": null,
+   "elements": {
+    "Note": {
+     "type": "LocationNote",
+     "min": 0,
+     "max": "unbounded"
+    }
+   },
+   "attributes": {
+    "id": {
+     "type": "string",
+     "required": false
+    },
+    "extId": {
+     "type": "string",
+     "required": false
+    },
+    "name": {
+     "type": "string",
+     "required": false
+    },
+    "lon": {
+     "type": "decimal",
+     "required": false
+    },
+    "lat": {
+     "type": "decimal",
+     "required": false
+    },
+    "alt": {
+     "type": "int",
+     "required": false
+    },
+    "type": {
+     "type": "Location@type",
+     "required": false
+    }
+   }
+  },
+  "LocationDetails": {
+   "base": "CommonResponseType",
+   "elements": {
+    "StopLocation": {
+     "type": "StopLocation",
+     "min": 0,
+     "max": 1
+    },
+    "CoordLocation": {
+     "type": "CoordLocation",
+     "min": 0,
+     "max": 1
+    }
+   },
+   "attributes": {}
+  },
+  "LocationList": {
+   "base": "CommonResponseType",
+   "elements": {
+    "StopLocation": {
+     "type": "StopLocation",
+     "min": 0,
+     "max": "unbounded"
+    },
+    "CoordLocation": {
+     "type": "CoordLocation",
+     "min": 0,
+     "max": "unbounded"
+    },
+    "scrollCtx": {
+     "type": "string",
+     "min": 0,
+     "max": "unbounded"
+    }
+   },
+   "attributes": {}
+  },
+  "LocationNote": {
+   "base": "string",
+   "elements": {},
+   "attributes": {
+    "key": {
+     "type": "string",
+     "required": false
+    },
+    "type": {
+     "type": "NoteType",
+     "required": false,
+     "default": "U"
+    },
+    "txtN": {
+     "type": "string",
+     "required": false
+    },
+    "txtL": {
+     "type": "string",
+     "required": false
+    },
+    "txtS": {
+     "type": "string",
+     "required": false
+    },
+    "rtActivated": {
+     "type": "boolean",
+     "required": false
+    },
+    "rtDeactivated": {
+     "type": "boolean",
+     "required": false
+    },
+    "url": {
+     "type": "string",
+     "required": false
+    }
+   },
+   "text": true
+  },
+  "LocationNotes": {
+   "base": null,
+   "elements": {
+    "LocationNote": {
+     "type": "LocationNote",
+     "min": 1,
+     "max": "unbounded"
+    }
+   },
+   "attributes": {}
+  },
+  "LocationPreselectionRequest": {
+   "base": null,
+   "elements": {
+    "referenceLocation": {
+     "type": "Location",
+     "min": 1,
+     "max": 1
+    },
+    "gisProfile": {
+     "type": "GisProfile",
+     "min": 0,
+     "max": "unbounded"
+    }
+   },
+   "attributes": {
+    "mode": {
+     "type": "LocationPreselectionModeType",
+     "required": false,
+     "default": "ESTIMATE"
+    },
+    "strategy": {
+     "type": "LocationPreselectionStrategyType",
+     "required": false,
+     "default": "ONE_TO_N_SELECTION"
+    },
+    "datetime": {
+     "type": "dateTime",
+     "required": false
+    }
+   }
+  },
+  "LocationPreselectionResponse": {
+   "base": "CommonResponseType",
+   "elements": {
+    "referenceLocation": {
+     "type": "Location",
+     "min": 0,
+     "max": 1
+    },
+    "preselection": {
+     "type": "PreselectionType",
+     "min": 0,
+     "max": "unbounded"
+    }
+   },
+   "attributes": {}
+  },
+  "ManyToManyConnectionRequest": {
+   "base": null,
+   "elements": {
+    "origin": {
+     "type": "Location",
+     "min": 1,
+     "max": 1
+    },
+    "destination": {
+     "type": "Location",
+     "min": 1,
+     "max": 1
+    },
+    "via": {
+     "type": "ViaType",
+     "min": 0,
+     "max": "unbounded"
+    },
+    "avoid": {
+     "type": "AvoidType",
+     "min": 0,
+     "max": "unbounded"
+    },
+    "frontPreselection": {
+     "type": "RoutingPreselectionType",
+     "min": 0,
+     "max": "unbounded"
+    },
+    "backPreselection": {
+     "type": "RoutingPreselectionType",
+     "min": 0,
+     "max": "unbounded"
+    },
+    "gisProfile": {
+     "type": "GisProfile",
+     "min": 0,
+     "max": "unbounded"
+    },
+    "filters": {
+     "type": "TripSearchFilterType",
+     "min": 1,
+     "max": 1
+    },
+    "searchOptions": {
+     "type": "SearchOptionsType",
+     "min": 1,
+     "max": 1
+    },
+    "outputControl": {
+     "type": "OutputControlType",
+     "min": 1,
+     "max": 1
+    }
+   },
+   "attributes": {
+    "datetime": {
+     "type": "dateTime",
+     "required": false
+    }
+   }
+  },
+  "MapInfoType": {
+   "base": null,
+   "elements": {
+    "BaseMap": {
+     "type": "MapLayerType",
+     "min": 0,
+     "max": "unbounded"
+    },
+    "OverlayMap": {
+     "type": "MapLayerType",
+     "min": 0,
+     "max": "unbounded"
+    }
+   },
+   "attributes": {}
+  },
+  "MapLayerType": {
+   "base": null,
+   "elements": {
+    "extend": {
+     "type": "Rect",
+     "min": 0,
+     "max": 1
+    },
+    "initialBoundingBox": {
+     "type": "Rect",
+     "min": 0,
+     "max": 1
+    },
+    "subdomain": {
+     "type": "string",
+     "min": 0,
+     "max": "unbounded"
+    }
+   },
+   "attributes": {
+    "id": {
+     "type": "string",
+     "required": true
+    },
+    "url": {
+     "type": "string",
+     "required": false
+    },
+    "zoomMin": {
+     "type": "int",
+     "required": false,
+     "default": "-1"
+    },
+    "zoomMax": {
+     "type": "int",
+     "required": false,
+     "default": "-1"
+    },
+    "opacity": {
+     "type": "int",
+     "required": false,
+     "default": "100"
+    },
+    "type": {
+     "type": "string",
+     "required": false
+    },
+    "projection": {
+     "type": "MapLayerType@projection",
+     "required": false
+    },
+    "attribute": {
+     "type": "string",
+     "required": false
+    },
+    "label": {
+     "type": "string",
+     "required": false
+    },
+    "show": {
+     "type": "boolean",
+     "required": false,
+     "default": "false"
+    },
+    "selectable": {
+     "type": "boolean",
+     "required": false,
+     "default": "true"
+    }
+   }
+  },
+  "MatchQualityType": {
+   "base": null,
+   "elements": {},
+   "attributes": {
+    "avgGraphDistance": {
+     "type": "long",
+     "required": false
+    },
+    "maxGraphDistance": {
+     "type": "long",
+     "required": false
+    },
+    "avgGraphTimeDistance": {
+     "type": "long",
+     "required": false
+    },
+    "percentCoverage": {
+     "type": "int",
+     "required": false
+    },
+    "percentTrackCoverage": {
+     "type": "int",
+     "required": false
+    },
+    "percentRealtime": {
+     "type": "int",
+     "required": false
+    },
+    "checkInQuality": {
+     "type": "int",
+     "required": false
+    },
+    "checkOutQuality": {
+     "type": "int",
+     "required": false
+    },
+    "spatialMatch": {
+     "type": "int",
+     "required": false
+    },
+    "timeSpatialMatch": {
+     "type": "int",
+     "required": false
+    },
+    "overallRating": {
+     "type": "int",
+     "required": false
+    },
+    "activityMatch": {
+     "type": "int",
+     "required": false
+    },
+    "vehicleBeaconMatch": {
+     "type": "int",
+     "required": false
+    },
+    "spatialStationBeaconMatch": {
+     "type": "int",
+     "required": false
+    }
+   }
+  },
+  "McpAvailabilityType": {
+   "base": null,
+   "elements": {
+    "timeInterval": {
+     "type": "DateTimeIntervalType",
+     "min": 0,
+     "max": 1
+    }
+   },
+   "attributes": {
+    "startBoundaryType": {
+     "type": "IntervalBoundaryType",
+     "required": false,
+     "default": "INCLUSIVE"
+    },
+    "endBoundaryType": {
+     "type": "IntervalBoundaryType",
+     "required": false,
+     "default": "EXCLUSIVE"
+    },
+    "intervalLimitation": {
+     "type": "TimeIntervalLimitationType",
+     "required": false,
+     "default": "NONE"
+    }
+   }
+  },
+  "McpInformationType": {
+   "base": null,
+   "elements": {
+    "modalities": {
+     "type": "McpModalityType",
+     "min": 0,
+     "max": "unbounded"
+    },
+    "availabilities": {
+     "type": "McpAvailabilityType",
+     "min": 0,
+     "max": "unbounded"
+    },
+    "externalContent": {
+     "type": "ExternalContentType",
+     "min": 0,
+     "max": 1
+    }
+   },
+   "attributes": {
+    "type": {
+     "type": "McpTypeType",
+     "required": false,
+     "default": "U"
+    },
+    "occupancy": {
+     "type": "McpOccupancyType",
+     "required": false,
+     "default": "N"
+    },
+    "id": {
+     "type": "string",
+     "required": false
+    },
+    "externalId": {
+     "type": "string",
+     "required": false
+    },
+    "provider": {
+     "type": "string",
+     "required": false
+    },
+    "providerName": {
+     "type": "string",
+     "required": false
+    },
+    "details": {
+     "type": "string",
+     "required": false
+    },
+    "physicalAccessType": {
+     "type": "McpPhysicalAccessTypeType",
+     "required": false,
+     "default": "UNDEF"
+    },
+    "lastUpdateTime": {
+     "type": "string",
+     "required": true
+    },
+    "lastUpdateDate": {
+     "type": "string",
+     "required": true
+    }
+   }
+  },
+  "McpModalityType": {
+   "base": null,
+   "elements": {},
+   "attributes": {
+    "transportMode": {
+     "type": "McpTransportModeType",
+     "required": false,
+     "default": "UNDEF"
+    },
+    "usageType": {
+     "type": "McpUsageType",
+     "required": false,
+     "default": "U"
+    },
+    "placeType": {
+     "type": "McpPlaceType",
+     "required": false,
+     "default": "UNDEF"
+    }
+   }
+  },
+  "Message": {
+   "base": null,
+   "elements": {
+    "affectedProduct": {
+     "type": "ProductType",
+     "min": 0,
+     "max": "unbounded"
+    },
+    "affectedJourney": {
+     "type": "JourneyType",
+     "min": 0,
+     "max": "unbounded"
+    },
+    "edge": {
+     "type": "MessageEdgeType",
+     "min": 0,
+     "max": "unbounded"
+    },
+    "region": {
+     "type": "MessageRegionType",
+     "min": 0,
+     "max": "unbounded"
+    },
+    "event": {
+     "type": "MessageEventType",
+     "min": 0,
+     "max": "unbounded"
+    },
+    "affectedStops": {
+     "type": "AffectedStopType",
+     "min": 0,
+     "max": 1
+    },
+    "validFromStop": {
+     "type": "StopType",
+     "min": 0,
+     "max": 1
+    },
+    "validToStop": {
+     "type": "StopType",
+     "min": 0,
+     "max": 1
+    },
+    "tags": {
+     "type": "TagsType",
+     "min": 0,
+     "max": 1
+    },
+    "channel": {
+     "type": "MessageChannelType",
+     "min": 0,
+     "max": "unbounded"
+    },
+    "messageCategory": {
+     "type": "MessageCategoryType",
+     "min": 0,
+     "max": "unbounded"
+    },
+    "messageText": {
+     "type": "MessageTextType",
+     "min": 0,
+     "max": "unbounded"
+    },
+    "validityDays": {
+     "type": "ServiceDays",
+     "min": 0,
+     "max": 1
+    },
+    "extInfo": {
+     "type": "ExternalMessageInformationType",
+     "min": 0,
+     "max": 1
+    },
+    "Note": {
+     "type": "Note",
+     "min": 0,
+     "max": "unbounded"
+    },
+    "message": {
+     "type": "Message",
+     "min": 0,
+     "max": "unbounded"
+    }
+   },
+   "attributes": {
+    "id": {
+     "type": "string",
+     "required": true
+    },
+    "externalId": {
+     "type": "string",
+     "required": false
+    },
+    "act": {
+     "type": "boolean",
+     "required": false,
+     "default": "true"
+    },
+    "head": {
+     "type": "string",
+     "required": false
+    },
+    "lead": {
+     "type": "string",
+     "required": false
+    },
+    "text": {
+     "type": "string",
+     "required": false
+    },
+    "textInternal": {
+     "type": "string",
+     "required": false
+    },
+    "customText": {
+     "type": "string",
+     "required": false
+    },
+    "tckr": {
+     "type": "string",
+     "required": false
+    },
+    "company": {
+     "type": "string",
+     "required": false
+    },
+    "category": {
+     "type": "string",
+     "required": false
+    },
+    "priority": {
+     "type": "int",
+     "required": false,
+     "default": "100"
+    },
+    "products": {
+     "type": "int",
+     "required": false
+    },
+    "icon": {
+     "type": "string",
+     "required": false
+    },
+    "routeIdxFrom": {
+     "type": "int",
+     "required": false
+    },
+    "routeIdxTo": {
+     "type": "int",
+     "required": false
+    },
+    "sTime": {
+     "type": "string",
+     "required": false
+    },
+    "sDate": {
+     "type": "string",
+     "required": false
+    },
+    "eTime": {
+     "type": "string",
+     "required": false
+    },
+    "eDate": {
+     "type": "string",
+     "required": false
+    },
+    "altStart": {
+     "type": "string",
+     "required": false
+    },
+    "altEnd": {
+     "type": "string",
+     "required": false
+    },
+    "modTime": {
+     "type": "string",
+     "required": false
+    },
+    "modDate": {
+     "type": "string",
+     "required": false
+    },
+    "dailyStartingAt": {
+     "type": "string",
+     "required": false
+    },
+    "dailyDuration": {
+     "type": "duration",
+     "required": false
+    },
+    "baseType": {
+     "type": "MessageBaseType",
+     "required": false,
+     "default": "UNDEF"
+    },
+    "altSection": {
+     "type": "string",
+     "required": false
+    }
+   }
+  },
+  "MessageCategoryType": {
+   "base": null,
+   "elements": {},
+   "attributes": {
+    "id": {
+     "type": "int",
+     "required": true
+    },
+    "name": {
+     "type": "string",
+     "required": false
+    }
+   }
+  },
+  "MessageChannelType": {
+   "base": null,
+   "elements": {
+    "name": {
+     "type": "string",
+     "min": 0,
+     "max": 1
+    },
+    "url": {
+     "type": "UrlLinkType",
+     "min": 0,
+     "max": "unbounded"
+    }
+   },
+   "attributes": {
+    "validFromTime": {
+     "type": "string",
+     "required": false
+    },
+    "validFromDate": {
+     "type": "string",
+     "required": false
+    },
+    "validToTime": {
+     "type": "string",
+     "required": false
+    },
+    "validToDate": {
+     "type": "string",
+     "required": false
+    }
+   }
+  },
+  "MessageEdgeType": {
+   "base": null,
+   "elements": {
+    "sStop": {
+     "type": "StopType",
+     "min": 0,
+     "max": 1
+    },
+    "eStop": {
+     "type": "StopType",
+     "min": 0,
+     "max": 1
+    },
+    "polyline": {
+     "type": "Polyline",
+     "min": 0,
+     "max": "unbounded"
+    },
+    "polylineGroup": {
+     "type": "PolylineGroup",
+     "min": 0,
+     "max": 1
+    },
+    "iconCoordinate": {
+     "type": "Coordinate",
+     "min": 0,
+     "max": 1
+    },
+    "messageRef": {
+     "type": "int",
+     "min": 0,
+     "max": "unbounded"
+    }
+   },
+   "attributes": {
+    "direction": {
+     "type": "int",
+     "required": false,
+     "default": "0"
+    }
+   }
+  },
+  "MessageEventType": {
+   "base": null,
+   "elements": {
+    "sStop": {
+     "type": "StopType",
+     "min": 0,
+     "max": 1
+    },
+    "eStop": {
+     "type": "StopType",
+     "min": 0,
+     "max": 1
+    },
+    "sectionNum": {
+     "type": "string",
+     "min": 0,
+     "max": "unbounded"
+    },
+    "validityDays": {
+     "type": "ServiceDays",
+     "min": 0,
+     "max": 1
+    }
+   },
+   "attributes": {
+    "sTime": {
+     "type": "string",
+     "required": false
+    },
+    "sDate": {
+     "type": "string",
+     "required": false
+    },
+    "eTime": {
+     "type": "string",
+     "required": false
+    },
+    "eDate": {
+     "type": "string",
+     "required": false
+    },
+    "sDaily": {
+     "type": "string",
+     "required": false
+    },
+    "eDaily": {
+     "type": "string",
+     "required": false
+    },
+    "current": {
+     "type": "boolean",
+     "required": false,
+     "default": "false"
+    },
+    "direction": {
+     "type": "int",
+     "required": false,
+     "default": "0"
+    }
+   }
+  },
+  "MessageRegionType": {
+   "base": null,
+   "elements": {
+    "name": {
+     "type": "string",
+     "min": 0,
+     "max": 1
+    },
+    "id": {
+     "type": "string",
+     "min": 0,
+     "max": 1
+    },
+    "polyline": {
+     "type": "Polyline",
+     "min": 0,
+     "max": "unbounded"
+    },
+    "polylineGroup": {
+     "type": "PolylineGroup",
+     "min": 0,
+     "max": 1
+    },
+    "iconCoordinate": {
+     "type": "Coordinate",
+     "min": 0,
+     "max": 1
+    },
+    "ring": {
+     "type": "Ring",
+     "min": 0,
+     "max": 1
+    },
+    "messageRef": {
+     "type": "int",
+     "min": 0,
+     "max": "unbounded"
+    }
+   },
+   "attributes": {}
+  },
+  "MessageTextType": {
+   "base": null,
+   "elements": {
+    "tag": {
+     "type": "string",
+     "min": 1,
+     "max": "unbounded"
+    },
+    "text": {
+     "type": "string",
+     "min": 1,
+     "max": "unbounded"
+    }
+   },
+   "attributes": {}
+  },
+  "Messages": {
+   "base": null,
+   "elements": {
+    "Message": {
+     "type": "Message",
+     "min": 1,
+     "max": "unbounded"
+    }
+   },
+   "attributes": {}
+  },
+  "MobilityServiceProviderInfoType": {
+   "base": null,
+   "elements": {},
+   "attributes": {
+    "id": {
+     "type": "string",
+     "required": false
+    },
+    "extId": {
+     "type": "string",
+     "required": false
+    },
+    "name": {
+     "type": "string",
+     "required": false
+    },
+    "nameS": {
+     "type": "string",
+     "required": false
+    },
+    "abbreviation": {
+     "type": "string",
+     "required": false
+    }
+   }
+  },
+  "MultiBoard": {
+   "base": null,
+   "elements": {
+    "ArrivalBoard": {
+     "type": "ArrivalBoard",
+     "min": 0,
+     "max": "unbounded"
+    },
+    "DepartureBoard": {
+     "type": "DepartureBoard",
+     "min": 0,
+     "max": "unbounded"
+    }
+   },
+   "attributes": {}
+  },
+  "Name": {
+   "base": null,
+   "elements": {
+    "Product": {
+     "type": "ProductType",
+     "min": 0,
+     "max": 1
+    }
+   },
+   "attributes": {
+    "name": {
+     "type": "string",
+     "required": true
+    },
+    "addName": {
+     "type": "string",
+     "required": false
+    },
+    "number": {
+     "type": "string",
+     "required": true
+    },
+    "category": {
+     "type": "string",
+     "required": false
+    },
+    "routeIdxFrom": {
+     "type": "int",
+     "required": false,
+     "default": "-1"
+    },
+    "routeIdxTo": {
+     "type": "int",
+     "required": false,
+     "default": "-1"
+    }
+   }
+  },
+  "Names": {
+   "base": null,
+   "elements": {
+    "Name": {
+     "type": "Name",
+     "min": 1,
+     "max": "unbounded"
+    }
+   },
+   "attributes": {}
+  },
+  "Note": {
+   "base": "string",
+   "elements": {},
+   "attributes": {
+    "key": {
+     "type": "string",
+     "required": false
+    },
+    "type": {
+     "type": "NoteType",
+     "required": false,
+     "default": "U"
+    },
+    "priority": {
+     "type": "int",
+     "required": false,
+     "default": "100"
+    },
+    "url": {
+     "type": "string",
+     "required": false
+    },
+    "routeIdxFrom": {
+     "type": "int",
+     "required": false
+    },
+    "routeIdxTo": {
+     "type": "int",
+     "required": false
+    },
+    "txtN": {
+     "type": "string",
+     "required": false
+    },
+    "txtL": {
+     "type": "string",
+     "required": false
+    },
+    "txtS": {
+     "type": "string",
+     "required": false
+    },
+    "rtActivated": {
+     "type": "boolean",
+     "required": false
+    },
+    "rtDeactivated": {
+     "type": "boolean",
+     "required": false
+    }
+   },
+   "text": true
+  },
+  "NoteInfo": {
+   "base": "CommonResponseType",
+   "elements": {
+    "LocalizedNotes": {
+     "type": "LocalizedNotesType",
+     "min": 0,
+     "max": "unbounded"
+    }
+   },
+   "attributes": {
+    "begin": {
+     "type": "string",
+     "required": false
+    },
+    "end": {
+     "type": "string",
+     "required": false
+    }
+   }
+  },
+  "Notes": {
+   "base": null,
+   "elements": {
+    "Note": {
+     "type": "Note",
+     "min": 1,
+     "max": "unbounded"
+    }
+   },
+   "attributes": {}
+  },
+  "OccupancyType": {
+   "base": null,
+   "elements": {},
+   "attributes": {
+    "name": {
+     "type": "string",
+     "required": false
+    },
+    "v": {
+     "type": "int",
+     "required": false,
+     "default": "0"
+    },
+    "vRt": {
+     "type": "int",
+     "required": false,
+     "default": "0"
+    },
+    "number": {
+     "type": "string",
+     "required": false
+    },
+    "raw": {
+     "type": "int",
+     "required": false
+    },
+    "rawRt": {
+     "type": "int",
+     "required": false
+    },
+    "s": {
+     "type": "OccupancyStatusType",
+     "required": false
+    },
+    "sRt": {
+     "type": "OccupancyStatusType",
+     "required": false
+    }
+   }
+  },
+  "OperatorType": {
+   "base": null,
+   "elements": {
+    "administration": {
+     "type": "string",
+     "min": 0,
+     "max": "unbounded"
+    },
+    "globalId": {
+     "type": "GlobalIdType",
+     "min": 0,
+     "max": "unbounded"
+    }
+   },
+   "attributes": {
+    "name": {
+     "type": "string",
+     "required": true
+    },
+    "nameS": {
+     "type": "string",
+     "required": false
+    },
+    "nameN": {
+     "type": "string",
+     "required": false
+    },
+    "nameL": {
+     "type": "string",
+     "required": false
+    },
+    "addName": {
+     "type": "string",
+     "required": false
+    },
+    "id": {
+     "type": "string",
+     "required": false
+    },
+    "url": {
+     "type": "string",
+     "required": false
+    }
+   }
+  },
+  "OriginDestType": {
+   "base": null,
+   "elements": {
+    "Notes": {
+     "type": "Notes",
+     "min": 0,
+     "max": 1
+    },
+    "mcpData": {
+     "type": "KVType",
+     "min": 0,
+     "max": "unbounded"
+    },
+    "mcpInformation": {
+     "type": "McpInformationType",
+     "min": 0,
+     "max": 1
+    },
+    "Message": {
+     "type": "Message",
+     "min": 0,
+     "max": "unbounded"
+    },
+    "altId": {
+     "type": "string",
+     "min": 0,
+     "max": "unbounded"
+    },
+    "mainMastAltId": {
+     "type": "string",
+     "min": 0,
+     "max": "unbounded"
+    },
+    "Occupancy": {
+     "type": "OccupancyType",
+     "min": 0,
+     "max": "unbounded"
+    },
+    "platform": {
+     "type": "PlatformType",
+     "min": 0,
+     "max": 1
+    },
+    "rtPlatform": {
+     "type": "PlatformType",
+     "min": 0,
+     "max": 1
+    },
+    "weatherInformation": {
+     "type": "WeatherInformationType",
+     "min": 0,
+     "max": "unbounded"
+    },
+    "mainMast": {
+     "type": "StopLocation",
+     "min": 0,
+     "max": 1
+    }
+   },
+   "attributes": {
+    "name": {
+     "type": "string",
+     "required": true
+    },
+    "description": {
+     "type": "string",
+     "required": false
+    },
+    "type": {
+     "type": "OriginDestType@type",
+     "required": true
+    },
+    "id": {
+     "type": "string",
+     "required": false
+    },
+    "extId": {
+     "type": "string",
+     "required": false
+    },
+    "lon": {
+     "type": "decimal",
+     "required": false
+    },
+    "lat": {
+     "type": "decimal",
+     "required": false
+    },
+    "alt": {
+     "type": "int",
+     "required": false
+    },
+    "routeIdx": {
+     "type": "int",
+     "required": false
+    },
+    "prognosisType": {
+     "type": "PrognosisType",
+     "required": false
+    },
+    "time": {
+     "type": "string",
+     "required": true
+    },
+    "date": {
+     "type": "string",
+     "required": true
+    },
+    "tz": {
+     "type": "int",
+     "required": false,
+     "default": "0"
+    },
+    "scheduledTimeChanged": {
+     "type": "boolean",
+     "required": false,
+     "default": "false"
+    },
+    "track": {
+     "type": "string",
+     "required": false
+    },
+    "trackHidden": {
+     "type": "boolean",
+     "required": false,
+     "default": "false"
+    },
+    "rtTime": {
+     "type": "string",
+     "required": false
+    },
+    "rtDate": {
+     "type": "string",
+     "required": false
+    },
+    "rtTz": {
+     "type": "int",
+     "required": false,
+     "default": "0"
+    },
+    "rtTrack": {
+     "type": "string",
+     "required": false
+    },
+    "rtTrackHidden": {
+     "type": "boolean",
+     "required": false,
+     "default": "false"
+    },
+    "isMainMast": {
+     "type": "boolean",
+     "required": false
+    },
+    "hasMainMast": {
+     "type": "boolean",
+     "required": false
+    },
+    "mainMastId": {
+     "type": "string",
+     "required": false
+    },
+    "mainMastExtId": {
+     "type": "string",
+     "required": false
+    },
+    "mainMastLon": {
+     "type": "decimal",
+     "required": false
+    },
+    "mainMastLat": {
+     "type": "decimal",
+     "required": false
+    },
+    "mainMastAlt": {
+     "type": "int",
+     "required": false
+    },
+    "alighting": {
+     "type": "boolean",
+     "required": false,
+     "default": "true"
+    },
+    "boarding": {
+     "type": "boolean",
+     "required": false,
+     "default": "true"
+    },
+    "rtAlighting": {
+     "type": "boolean",
+     "required": false
+    },
+    "rtBoarding": {
+     "type": "boolean",
+     "required": false
+    },
+    "cancelled": {
+     "type": "boolean",
+     "required": false,
+     "default": "false"
+    },
+    "cancelledDeparture": {
+     "type": "boolean",
+     "required": false,
+     "default": "false"
+    },
+    "cancelledArrival": {
+     "type": "boolean",
+     "required": false,
+     "default": "false"
+    },
+    "uncertainDelay": {
+     "type": "boolean",
+     "required": false,
+     "default": "false"
+    },
+    "additional": {
+     "type": "boolean",
+     "required": false,
+     "default": "false"
+    },
+    "isBorderStop": {
+     "type": "boolean",
+     "required": false,
+     "default": "false"
+    },
+    "isTurningPoint": {
+     "type": "boolean",
+     "required": false,
+     "default": "false"
+    },
+    "hide": {
+     "type": "boolean",
+     "required": false,
+     "default": "false"
+    },
+    "entry": {
+     "type": "boolean",
+     "required": false
+    },
+    "mcp": {
+     "type": "boolean",
+     "required": false,
+     "default": "false"
+    },
+    "trainCompositionMarker": {
+     "type": "int",
+     "required": false
+    },
+    "rtCnclDataSourceType": {
+     "type": "RealtimeDataSourceType",
+     "required": false
+    },
+    "psCtxArriveEarlier": {
+     "type": "string",
+     "required": false
+    },
+    "psCtxDepartLater": {
+     "type": "string",
+     "required": false
+    },
+    "minimumChangeDuration": {
+     "type": "duration",
+     "required": false
+    }
+   }
+  },
+  "OutputControlType": {
+   "base": null,
+   "elements": {},
+   "attributes": {
+    "poly": {
+     "type": "boolean",
+     "required": false,
+     "default": "false"
+    },
+    "polyEnc": {
+     "type": "PolylineEncodingType",
+     "required": false
+    },
+    "passlist": {
+     "type": "boolean",
+     "required": false,
+     "default": "false"
+    },
+    "showPassingPoints": {
+     "type": "boolean",
+     "required": false,
+     "default": "false"
+    },
+    "ivOnly": {
+     "type": "boolean",
+     "required": false,
+     "default": "false"
+    },
+    "ivInclude": {
+     "type": "boolean",
+     "required": false,
+     "default": "false"
+    },
+    "eco": {
+     "type": "boolean",
+     "required": false,
+     "default": "false"
+    },
+    "ecoCmp": {
+     "type": "boolean",
+     "required": false,
+     "default": "false"
+    },
+    "ecoParams": {
+     "type": "string",
+     "required": false
+    },
+    "baim": {
+     "type": "boolean",
+     "required": false,
+     "default": "false"
+    },
+    "withJourneyBoundaryPoints": {
+     "type": "boolean",
+     "required": false,
+     "default": "false"
+    }
+   }
+  },
+  "ParallelJourneyRefType": {
+   "base": null,
+   "elements": {
+    "fromLocation": {
+     "type": "StopType",
+     "min": 0,
+     "max": 1
+    },
+    "toLocation": {
+     "type": "StopType",
+     "min": 0,
+     "max": 1
+    }
+   },
+   "attributes": {
+    "journeyDetailRef": {
+     "type": "string",
+     "required": false
+    },
+    "type": {
+     "type": "ParallelJourneyType",
+     "required": false,
+     "default": "UNDEF"
+    },
+    "linkType": {
+     "type": "ParallelJourneyLinkTypeType",
+     "required": false
+    }
+   }
+  },
+  "PartialSearchReplacementType": {
+   "base": null,
+   "elements": {},
+   "attributes": {
+    "ctx": {
+     "type": "string",
+     "required": true
+    },
+    "supplChgTime": {
+     "type": "integer",
+     "required": false
+    }
+   }
+  },
+  "PartialSearchSegmentLocation": {
+   "base": "Location",
+   "elements": {},
+   "attributes": {
+    "date": {
+     "type": "string",
+     "required": false
+    },
+    "time": {
+     "type": "string",
+     "required": false
+    },
+    "supplChgTime": {
+     "type": "integer",
+     "required": false
+    }
+   }
+  },
+  "PartialSearchSegmentType": {
+   "base": null,
+   "elements": {
+    "beginLocation": {
+     "type": "PartialSearchSegmentLocation",
+     "min": 1,
+     "max": 1
+    },
+    "endLocation": {
+     "type": "PartialSearchSegmentLocation",
+     "min": 1,
+     "max": 1
+    }
+   },
+   "attributes": {}
+  },
+  "PartialTripSearchRequest": {
+   "base": null,
+   "elements": {
+    "ctx": {
+     "type": "string",
+     "min": 1,
+     "max": 1
+    },
+    "date": {
+     "type": "string",
+     "min": 1,
+     "max": 1
+    },
+    "psSettings": {
+     "type": "PartialTripSearchSettingsType",
+     "min": 1,
+     "max": 1
+    },
+    "via": {
+     "type": "ViaType",
+     "min": 0,
+     "max": "unbounded"
+    },
+    "avoid": {
+     "type": "AvoidType",
+     "min": 0,
+     "max": "unbounded"
+    },
+    "gisProfile": {
+     "type": "GisProfile",
+     "min": 0,
+     "max": "unbounded"
+    },
+    "filters": {
+     "type": "TripSearchFilterType",
+     "min": 1,
+     "max": 1
+    },
+    "searchOptions": {
+     "type": "SearchOptionsType",
+     "min": 1,
+     "max": 1
+    },
+    "outputControl": {
+     "type": "OutputControlType",
+     "min": 1,
+     "max": 1
+    },
+    "travellerProfile": {
+     "type": "TravellerProfileType",
+     "min": 0,
+     "max": 1
+    }
+   },
+   "attributes": {}
+  },
+  "PartialTripSearchSettingsType": {
+   "base": null,
+   "elements": {
+    "partialSearchReplacement": {
+     "type": "PartialSearchReplacementType",
+     "min": 0,
+     "max": 1
+    },
+    "partialSearchSegment": {
+     "type": "PartialSearchSegmentType",
+     "min": 0,
+     "max": 1
+    }
+   },
+   "attributes": {}
+  },
+  "PlatformType": {
+   "base": null,
+   "elements": {
+    "altId": {
+     "type": "string",
+     "min": 0,
+     "max": "unbounded"
+    }
+   },
+   "attributes": {
+    "type": {
+     "type": "PlatformTypeType",
+     "required": false,
+     "default": "U"
+    },
+    "text": {
+     "type": "string",
+     "required": false
+    },
+    "hidden": {
+     "type": "boolean",
+     "required": false,
+     "default": "false"
+    },
+    "lon": {
+     "type": "decimal",
+     "required": false
+    },
+    "lat": {
+     "type": "decimal",
+     "required": false
+    },
+    "alt": {
+     "type": "int",
+     "required": false
+    }
+   }
+  },
+  "Polyline": {
+   "base": null,
+   "elements": {
+    "crd": {
+     "type": "double",
+     "min": 0,
+     "max": "unbounded"
+    }
+   },
+   "attributes": {
+    "name": {
+     "type": "string",
+     "required": false
+    },
+    "delta": {
+     "type": "boolean",
+     "required": true
+    },
+    "dim": {
+     "type": "int",
+     "required": false,
+     "default": "2"
+    },
+    "type": {
+     "type": "CoordType",
+     "required": false,
+     "default": "WGS84"
+    },
+    "crdEncYX": {
+     "type": "string",
+     "required": false
+    },
+    "crdEncZ": {
+     "type": "string",
+     "required": false
+    },
+    "crdEncS": {
+     "type": "string",
+     "required": false
+    }
+   }
+  },
+  "PolylineDesc": {
+   "base": null,
+   "elements": {
+    "crd": {
+     "type": "double",
+     "min": 0,
+     "max": "unbounded"
+    }
+   },
+   "attributes": {
+    "name": {
+     "type": "string",
+     "required": false
+    },
+    "delta": {
+     "type": "boolean",
+     "required": true
+    },
+    "dim": {
+     "type": "int",
+     "required": false,
+     "default": "2"
+    },
+    "crdEncYX": {
+     "type": "string",
+     "required": false
+    },
+    "crdEncZ": {
+     "type": "string",
+     "required": false
+    },
+    "crdEncS": {
+     "type": "string",
+     "required": false
+    }
+   }
+  },
+  "PolylineGroup": {
+   "base": null,
+   "elements": {
+    "polylineDesc": {
+     "type": "PolylineDesc",
+     "min": 0,
+     "max": "unbounded"
+    }
+   },
+   "attributes": {
+    "name": {
+     "type": "string",
+     "required": false
+    },
+    "coordType": {
+     "type": "CoordType",
+     "required": false,
+     "default": "WGS84"
+    },
+    "layerName": {
+     "type": "string",
+     "required": false
+    }
+   }
+  },
+  "PreselectionEdgeType": {
+   "base": null,
+   "elements": {},
+   "attributes": {
+    "id": {
+     "type": "string",
+     "required": false
+    },
+    "duration": {
+     "type": "int",
+     "required": false
+    },
+    "dist": {
+     "type": "int",
+     "required": false
+    },
+    "value": {
+     "type": "int",
+     "required": false
+    },
+    "speed": {
+     "type": "int",
+     "required": false
+    },
+    "cost": {
+     "type": "int",
+     "required": false
+    },
+    "err": {
+     "type": "PreselectionEdgeType@err",
+     "required": false,
+     "default": "OK"
+    }
+   }
+  },
+  "PreselectionNodeType": {
+   "base": null,
+   "elements": {
+    "id": {
+     "type": "string",
+     "min": 0,
+     "max": 1
+    },
+    "location": {
+     "type": "Location",
+     "min": 1,
+     "max": 1
+    },
+    "PreselectionEdge": {
+     "type": "PreselectionEdgeType",
+     "min": 0,
+     "max": "unbounded"
+    }
+   },
+   "attributes": {}
+  },
+  "PreselectionType": {
+   "base": null,
+   "elements": {
+    "gisProfile": {
+     "type": "GisProfile",
+     "min": 1,
+     "max": 1
+    },
+    "node": {
+     "type": "PreselectionNodeType",
+     "min": 0,
+     "max": "unbounded"
+    }
+   },
+   "attributes": {}
+  },
+  "ProductCategoryType": {
+   "base": null,
+   "elements": {
+    "Product": {
+     "type": "ProductType",
+     "min": 0,
+     "max": "unbounded"
+    }
+   },
+   "attributes": {
+    "name": {
+     "type": "string",
+     "required": true
+    },
+    "cls": {
+     "type": "string",
+     "required": false
+    }
+   }
+  },
+  "ProductStatusType": {
+   "base": null,
+   "elements": {
+    "icon": {
+     "type": "IconType",
+     "min": 0,
+     "max": 1
+    },
+    "rtIcon": {
+     "type": "IconType",
+     "min": 0,
+     "max": 1
+    }
+   },
+   "attributes": {
+    "code": {
+     "type": "int",
+     "required": false
+    },
+    "txt": {
+     "type": "string",
+     "required": false
+    }
+   }
+  },
+  "ProductType": {
+   "base": null,
+   "elements": {
+    "icon": {
+     "type": "IconType",
+     "min": 0,
+     "max": 1
+    },
+    "status": {
+     "type": "ProductStatusType",
+     "min": 0,
+     "max": 1
+    },
+    "fromLocation": {
+     "type": "StopType",
+     "min": 0,
+     "max": 1
+    },
+    "toLocation": {
+     "type": "StopType",
+     "min": 0,
+     "max": 1
+    },
+    "operatorInfo": {
+     "type": "OperatorType",
+     "min": 0,
+     "max": 1
+    },
+    "Note": {
+     "type": "Note",
+     "min": 0,
+     "max": "unbounded"
+    },
+    "Message": {
+     "type": "Message",
+     "min": 0,
+     "max": "unbounded"
+    },
+    "LineInfo": {
+     "type": "LineType",
+     "min": 0,
+     "max": 1
+    }
+   },
+   "attributes": {
+    "name": {
+     "type": "string",
+     "required": false
+    },
+    "internalName": {
+     "type": "string",
+     "required": false
+    },
+    "addName": {
+     "type": "string",
+     "required": false
+    },
+    "displayNumber": {
+     "type": "string",
+     "required": false
+    },
+    "num": {
+     "type": "string",
+     "required": false
+    },
+    "line": {
+     "type": "string",
+     "required": false
+    },
+    "lineId": {
+     "type": "string",
+     "required": false
+    },
+    "lineHidden": {
+     "type": "boolean",
+     "required": false,
+     "default": "false"
+    },
+    "catOut": {
+     "type": "string",
+     "required": false
+    },
+    "catIn": {
+     "type": "string",
+     "required": false
+    },
+    "catCode": {
+     "type": "string",
+     "required": false
+    },
+    "cls": {
+     "type": "string",
+     "required": false
+    },
+    "catOutS": {
+     "type": "string",
+     "required": false
+    },
+    "catOutL": {
+     "type": "string",
+     "required": false
+    },
+    "operatorCode": {
+     "type": "string",
+     "required": false
+    },
+    "operator": {
+     "type": "string",
+     "required": false
+    },
+    "admin": {
+     "type": "string",
+     "required": false
+    },
+    "routeIdxFrom": {
+     "type": "int",
+     "required": false,
+     "default": "-1"
+    },
+    "routeIdxTo": {
+     "type": "int",
+     "required": false,
+     "default": "-1"
+    },
+    "matchId": {
+     "type": "string",
+     "required": false
+    },
+    "tarGr": {
+     "type": "string",
+     "required": false
+    },
+    "surcharge": {
+     "type": "string",
+     "required": false
+    },
+    "outCtrl": {
+     "type": "string",
+     "required": false
+    },
+    "locTraffic": {
+     "type": "string",
+     "required": false
+    },
+    "shipTraffic": {
+     "type": "string",
+     "required": false
+    }
+   }
+  },
+  "ProviderType": {
+   "base": null,
+   "elements": {
+    "externalContent": {
+     "type": "ExternalContentType",
+     "min": 0,
+     "max": 1
+    }
+   },
+   "attributes": {
+    "id": {
+     "type": "string",
+     "required": false
+    },
+    "name": {
+     "type": "string",
+     "required": false
+    },
+    "region": {
+     "type": "string",
+     "required": false
+    }
+   }
+  },
+  "QrCodeMatchResult": {
+   "base": "CommonResponseType",
+   "elements": {
+    "StopLocation": {
+     "type": "StopLocation",
+     "min": 0,
+     "max": 1
+    },
+    "CoordLocation": {
+     "type": "CoordLocation",
+     "min": 0,
+     "max": 1
+    }
+   },
+   "attributes": {
+    "type": {
+     "type": "QrCodeMatchResultType",
+     "required": false,
+     "default": "UNDEF"
+    }
+   }
+  },
+  "RGBAColorType": {
+   "base": null,
+   "elements": {},
+   "attributes": {
+    "r": {
+     "type": "int",
+     "required": false
+    },
+    "g": {
+     "type": "int",
+     "required": false
+    },
+    "b": {
+     "type": "int",
+     "required": false
+    },
+    "a": {
+     "type": "int",
+     "required": false
+    },
+    "hex": {
+     "type": "hexColorType",
+     "required": false
+    }
+   }
+  },
+  "ReconstructionConvertRequest": {
+   "base": null,
+   "elements": {
+    "ctx": {
+     "type": "string",
+     "min": 1,
+     "max": "unbounded"
+    }
+   },
+   "attributes": {
+    "mode": {
+     "type": "ReconstructionConversionModeType",
+     "required": false,
+     "default": "TO_CGI_LEGACY"
+    }
+   }
+  },
+  "ReconstructionConvertResponse": {
+   "base": "CommonResponseType",
+   "elements": {
+    "ctx": {
+     "type": "string",
+     "min": 1,
+     "max": "unbounded"
+    }
+   },
+   "attributes": {}
+  },
+  "ReconstructionMatchFilterType": {
+   "base": null,
+   "elements": {},
+   "attributes": {
+    "meta": {
+     "type": "string",
+     "required": false
+    }
+   }
+  },
+  "ReconstructionMatchRequest": {
+   "base": null,
+   "elements": {
+    "section": {
+     "type": "ReconstructionSectionDataType",
+     "min": 1,
+     "max": "unbounded"
+    },
+    "travellerProfile": {
+     "type": "TravellerProfileType",
+     "min": 0,
+     "max": 1
+    },
+    "filters": {
+     "type": "ReconstructionMatchFilterType",
+     "min": 0,
+     "max": 1
+    },
+    "outputControl": {
+     "type": "OutputControlType",
+     "min": 0,
+     "max": 1
+    }
+   },
+   "attributes": {
+    "useCombinedComparison": {
+     "type": "boolean",
+     "required": false
+    },
+    "acceptGaps": {
+     "type": "boolean",
+     "required": false
+    },
+    "flagAllNonReachable": {
+     "type": "boolean",
+     "required": false
+    },
+    "matchCatStrict": {
+     "type": "boolean",
+     "required": false
+    },
+    "matchIdNonBlank": {
+     "type": "boolean",
+     "required": false
+    },
+    "matchIdStrict": {
+     "type": "boolean",
+     "required": false
+    },
+    "matchNumStrict": {
+     "type": "boolean",
+     "required": false
+    },
+    "matchRtType": {
+     "type": "boolean",
+     "required": false
+    },
+    "allowDummySections": {
+     "type": "boolean",
+     "required": false
+    },
+    "enableRtFullSearch": {
+     "type": "boolean",
+     "required": false
+    },
+    "enableReplacements": {
+     "type": "boolean",
+     "required": false
+    },
+    "withJourneyBoundaryPoints": {
+     "type": "boolean",
+     "required": false,
+     "default": "false"
+    },
+    "filterFootpaths": {
+     "type": "boolean",
+     "required": false
+    },
+    "arrL": {
+     "type": "int",
+     "required": false
+    },
+    "arrU": {
+     "type": "int",
+     "required": false
+    },
+    "depL": {
+     "type": "int",
+     "required": false
+    },
+    "depU": {
+     "type": "int",
+     "required": false
+    }
+   }
+  },
+  "ReconstructionSectionDataType": {
+   "base": null,
+   "elements": {
+    "Departure": {
+     "type": "Location",
+     "min": 1,
+     "max": 1
+    },
+    "Arrival": {
+     "type": "Location",
+     "min": 1,
+     "max": 1
+    }
+   },
+   "attributes": {
+    "type": {
+     "type": "ReconstructionSectionType",
+     "required": true
+    },
+    "departureTime": {
+     "type": "dateTime",
+     "required": false
+    },
+    "departureTimeRt": {
+     "type": "dateTime",
+     "required": false
+    },
+    "arrivalTime": {
+     "type": "dateTime",
+     "required": false
+    },
+    "arrivalTimeRt": {
+     "type": "dateTime",
+     "required": false
+    },
+    "trainName": {
+     "type": "string",
+     "required": false
+    },
+    "trainNumber": {
+     "type": "string",
+     "required": false
+    },
+    "trainCategory": {
+     "type": "string",
+     "required": false
+    }
+   }
+  },
+  "Rect": {
+   "base": null,
+   "elements": {
+    "llCrd": {
+     "type": "Coordinate",
+     "min": 1,
+     "max": 1
+    },
+    "urCrd": {
+     "type": "Coordinate",
+     "min": 1,
+     "max": 1
+    }
+   },
+   "attributes": {}
+  },
+  "ReferencedJourneyType": {
+   "base": null,
+   "elements": {
+    "journey": {
+     "type": "JourneyType",
+     "min": 0,
+     "max": 1
+    }
+   },
+   "attributes": {
+    "type": {
+     "type": "ReferencedJourneyTypeType",
+     "required": true
+    },
+    "origFromIdx": {
+     "type": "int",
+     "required": false
+    },
+    "origToIdx": {
+     "type": "int",
+     "required": false
+    },
+    "refFromIdx": {
+     "type": "int",
+     "required": false
+    },
+    "refToIdx": {
+     "type": "int",
+     "required": false
+    }
+   }
+  },
+  "RegionType": {
+   "base": null,
+   "elements": {},
+   "attributes": {
+    "name": {
+     "type": "string",
+     "required": false
+    },
+    "extId": {
+     "type": "int",
+     "required": true
+    }
+   }
+  },
+  "ResourceLinkType": {
+   "base": null,
+   "elements": {},
+   "attributes": {
+    "rel": {
+     "type": "string",
+     "required": true
+    },
+    "href": {
+     "type": "anyURI",
+     "required": true
+    }
+   }
+  },
+  "ResourceLinks": {
+   "base": null,
+   "elements": {
+    "link": {
+     "type": "ResourceLinkType",
+     "min": 0,
+     "max": "unbounded"
+    }
+   },
+   "attributes": {}
+  },
+  "ResultStatusType": {
+   "base": null,
+   "elements": {},
+   "attributes": {
+    "timeDiffCritical": {
+     "type": "boolean",
+     "required": false,
+     "default": "false"
+    }
+   }
+  },
+  "Ring": {
+   "base": null,
+   "elements": {},
+   "attributes": {
+    "lon": {
+     "type": "decimal",
+     "required": true
+    },
+    "lat": {
+     "type": "decimal",
+     "required": true
+    },
+    "minRadius": {
+     "type": "int",
+     "required": false
+    },
+    "maxRadius": {
+     "type": "int",
+     "required": false
+    }
+   }
+  },
+  "RoutingPreselectionType": {
+   "base": null,
+   "elements": {
+    "GisProfile": {
+     "type": "GisProfile",
+     "min": 1,
+     "max": 1
+    },
+    "PreselectionNode": {
+     "type": "PreselectionNodeType",
+     "min": 0,
+     "max": "unbounded"
+    }
+   },
+   "attributes": {}
+  },
+  "SearchOptionsType": {
+   "base": null,
+   "elements": {
+    "blocking": {
+     "type": "string",
+     "min": 0,
+     "max": "unbounded"
+    }
+   },
+   "attributes": {
+    "numB": {
+     "type": "int",
+     "required": false,
+     "default": "0"
+    },
+    "numF": {
+     "type": "int",
+     "required": false,
+     "default": "5"
+    },
+    "context": {
+     "type": "string",
+     "required": false
+    },
+    "changeTimePercent": {
+     "type": "integer",
+     "required": false
+    },
+    "minChangeTime": {
+     "type": "integer",
+     "required": false
+    },
+    "maxChangeTime": {
+     "type": "integer",
+     "required": false
+    },
+    "addChangeTime": {
+     "type": "integer",
+     "required": false
+    },
+    "maxChanges": {
+     "type": "integer",
+     "required": false
+    },
+    "searchForArrival": {
+     "type": "boolean",
+     "required": false,
+     "default": "false"
+    },
+    "rtMode": {
+     "type": "RtModeType",
+     "required": false,
+     "default": "SERVER_DEFAULT"
+    },
+    "unsharp": {
+     "type": "boolean",
+     "required": false,
+     "default": "false"
+    },
+    "economic": {
+     "type": "boolean",
+     "required": false,
+     "default": "false"
+    },
+    "includeEarlier": {
+     "type": "boolean",
+     "required": false,
+     "default": "false"
+    },
+    "withICTAlternatives": {
+     "type": "boolean",
+     "required": false,
+     "default": "false"
+    }
+   }
+  },
+  "ServiceDays": {
+   "base": null,
+   "elements": {},
+   "attributes": {
+    "planningPeriodBegin": {
+     "type": "string",
+     "required": false
+    },
+    "planningPeriodEnd": {
+     "type": "string",
+     "required": false
+    },
+    "sDaysR": {
+     "type": "string",
+     "required": false
+    },
+    "sDaysI": {
+     "type": "string",
+     "required": false
+    },
+    "sDaysB": {
+     "type": "string",
+     "required": false
+    },
+    "routeIdxFrom": {
+     "type": "int",
+     "required": false
+    },
+    "routeIdxTo": {
+     "type": "int",
+     "required": false
+    }
+   }
+  },
+  "SortingGroupType": {
+   "base": null,
+   "elements": {
+    "tripId": {
+     "type": "string",
+     "min": 1,
+     "max": "unbounded"
+    }
+   },
+   "attributes": {
+    "type": {
+     "type": "SortingMode",
+     "required": false
+    },
+    "name": {
+     "type": "string",
+     "required": false
+    }
+   }
+  },
+  "SortingType": {
+   "base": null,
+   "elements": {
+    "SortingGroup": {
+     "type": "SortingGroupType",
+     "min": 0,
+     "max": "unbounded"
+    }
+   },
+   "attributes": {
+    "initialSortingType": {
+     "type": "SortingMode",
+     "required": false
+    },
+    "scrollable": {
+     "type": "boolean",
+     "required": false
+    }
+   }
+  },
+  "SotContextType": {
+   "base": null,
+   "elements": {
+    "calcDate": {
+     "type": "string",
+     "min": 0,
+     "max": 1
+    },
+    "calcTime": {
+     "type": "string",
+     "min": 0,
+     "max": 1
+    },
+    "journeyId": {
+     "type": "string",
+     "min": 0,
+     "max": 1
+    },
+    "trainName": {
+     "type": "string",
+     "min": 0,
+     "max": 1
+    },
+    "legIdx": {
+     "type": "int",
+     "min": 0,
+     "max": 1
+    },
+    "legIdxFootPathConnection": {
+     "type": "int",
+     "min": 0,
+     "max": 1
+    },
+    "legId": {
+     "type": "string",
+     "min": 0,
+     "max": 1
+    },
+    "legIdFootPathConnection": {
+     "type": "string",
+     "min": 0,
+     "max": 1
+    },
+    "prevLocRouteIdx": {
+     "type": "int",
+     "min": 0,
+     "max": 1
+    },
+    "curLocRouteIdx": {
+     "type": "int",
+     "min": 0,
+     "max": 1
+    },
+    "locRouteIdxFootPathConnection": {
+     "type": "int",
+     "min": 0,
+     "max": 1
+    },
+    "prevLoc": {
+     "type": "Location",
+     "min": 0,
+     "max": 1
+    },
+    "curLoc": {
+     "type": "Location",
+     "min": 0,
+     "max": 1
+    },
+    "locFootPathConnection": {
+     "type": "Location",
+     "min": 0,
+     "max": 1
+    },
+    "locMode": {
+     "type": "SotContextLocModeType",
+     "min": 1,
+     "max": 1
+    }
+   },
+   "attributes": {}
+  },
+  "StopLocation": {
+   "base": null,
+   "elements": {
+    "LocationNotes": {
+     "type": "LocationNotes",
+     "min": 0,
+     "max": 1
+    },
+    "Message": {
+     "type": "Message",
+     "min": 0,
+     "max": "unbounded"
+    },
+    "productAtStop": {
+     "type": "ProductType",
+     "min": 0,
+     "max": "unbounded"
+    },
+    "TariffResult": {
+     "type": "TariffResult",
+     "min": 0,
+     "max": 1
+    },
+    "links": {
+     "type": "ResourceLinks",
+     "min": 0,
+     "max": "unbounded"
+    },
+    "altId": {
+     "type": "string",
+     "min": 0,
+     "max": "unbounded"
+    },
+    "mainMastAltId": {
+     "type": "string",
+     "min": 0,
+     "max": "unbounded"
+    },
+    "timezoneOffset": {
+     "type": "int",
+     "min": 0,
+     "max": 1
+    },
+    "mainMast": {
+     "type": "StopLocation",
+     "min": 0,
+     "max": 1
+    },
+    "equivalentStopLocation": {
+     "type": "StopLocation",
+     "min": 0,
+     "max": "unbounded"
+    },
+    "entryPointLocation": {
+     "type": "StopLocation",
+     "min": 0,
+     "max": "unbounded"
+    },
+    "weatherInformation": {
+     "type": "WeatherInformationType",
+     "min": 0,
+     "max": "unbounded"
+    },
+    "assignedPois": {
+     "type": "CoordLocation",
+     "min": 0,
+     "max": "unbounded"
+    }
+   },
+   "attributes": {
+    "id": {
+     "type": "string",
+     "required": true
+    },
+    "extId": {
+     "type": "string",
+     "required": true
+    },
+    "isMainMast": {
+     "type": "boolean",
+     "required": false
+    },
+    "hasMainMast": {
+     "type": "boolean",
+     "required": false
+    },
+    "mainMastId": {
+     "type": "string",
+     "required": false
+    },
+    "mainMastExtId": {
+     "type": "string",
+     "required": false
+    },
+    "mainMastLon": {
+     "type": "decimal",
+     "required": false
+    },
+    "mainMastLat": {
+     "type": "decimal",
+     "required": false
+    },
+    "mainMastAlt": {
+     "type": "int",
+     "required": false
+    },
+    "name": {
+     "type": "string",
+     "required": true
+    },
+    "defName": {
+     "type": "string",
+     "required": false
+    },
+    "description": {
+     "type": "string",
+     "required": false
+    },
+    "lon": {
+     "type": "decimal",
+     "required": false
+    },
+    "lat": {
+     "type": "decimal",
+     "required": false
+    },
+    "alt": {
+     "type": "int",
+     "required": false
+    },
+    "track": {
+     "type": "string",
+     "required": false
+    },
+    "trackHidden": {
+     "type": "boolean",
+     "required": false,
+     "default": "false"
+    },
+    "weight": {
+     "type": "int",
+     "required": false
+    },
+    "dist": {
+     "type": "int",
+     "required": false
+    },
+    "products": {
+     "type": "int",
+     "required": false
+    },
+    "meta": {
+     "type": "boolean",
+     "required": false,
+     "default": "false"
+    },
+    "refinable": {
+     "type": "boolean",
+     "required": false,
+     "default": "false"
+    },
+    "matchValue": {
+     "type": "int",
+     "required": false
+    },
+    "entry": {
+     "type": "boolean",
+     "required": false
+    },
+    "minimumChangeDuration": {
+     "type": "duration",
+     "required": false
+    }
+   }
+  },
+  "StopType": {
+   "base": null,
+   "elements": {
+    "Notes": {
+     "type": "Notes",
+     "min": 0,
+     "max": 1
+    },
+    "altId": {
+     "type": "string",
+     "min": 0,
+     "max": "unbounded"
+    },
+    "mainMastAltId": {
+     "type": "string",
+     "min": 0,
+     "max": "unbounded"
+    },
+    "Occupancy": {
+     "type": "OccupancyType",
+     "min": 0,
+     "max": "unbounded"
+    },
+    "arrPlatform": {
+     "type": "PlatformType",
+     "min": 0,
+     "max": 1
+    },
+    "rtArrPlatform": {
+     "type": "PlatformType",
+     "min": 0,
+     "max": 1
+    },
+    "depPlatform": {
+     "type": "PlatformType",
+     "min": 0,
+     "max": 1
+    },
+    "rtDepPlatform": {
+     "type": "PlatformType",
+     "min": 0,
+     "max": 1
+    },
+    "weatherInformation": {
+     "type": "WeatherInformationType",
+     "min": 0,
+     "max": "unbounded"
+    },
+    "mainMast": {
+     "type": "StopLocation",
+     "min": 0,
+     "max": 1
+    }
+   },
+   "attributes": {
+    "name": {
+     "type": "string",
+     "required": true
+    },
+    "description": {
+     "type": "string",
+     "required": false
+    },
+    "id": {
+     "type": "string",
+     "required": true
+    },
+    "extId": {
+     "type": "string",
+     "required": true
+    },
+    "routeIdx": {
+     "type": "int",
+     "required": false
+    },
+    "lon": {
+     "type": "decimal",
+     "required": false
+    },
+    "lat": {
+     "type": "decimal",
+     "required": false
+    },
+    "alt": {
+     "type": "int",
+     "required": false
+    },
+    "arrPrognosisType": {
+     "type": "PrognosisType",
+     "required": false
+    },
+    "depPrognosisType": {
+     "type": "PrognosisType",
+     "required": false
+    },
+    "depTime": {
+     "type": "string",
+     "required": false
+    },
+    "depDate": {
+     "type": "string",
+     "required": false
+    },
+    "depTz": {
+     "type": "int",
+     "required": false,
+     "default": "0"
+    },
+    "scheduledDepTimeChanged": {
+     "type": "boolean",
+     "required": false,
+     "default": "false"
+    },
+    "arrTime": {
+     "type": "string",
+     "required": false
+    },
+    "arrDate": {
+     "type": "string",
+     "required": false
+    },
+    "arrTz": {
+     "type": "int",
+     "required": false,
+     "default": "0"
+    },
+    "scheduledArrTimeChanged": {
+     "type": "boolean",
+     "required": false,
+     "default": "false"
+    },
+    "passingTime": {
+     "type": "string",
+     "required": false
+    },
+    "passingDate": {
+     "type": "string",
+     "required": false
+    },
+    "passingTz": {
+     "type": "int",
+     "required": false,
+     "default": "0"
+    },
+    "arrTrack": {
+     "type": "string",
+     "required": false
+    },
+    "arrTrackHidden": {
+     "type": "boolean",
+     "required": false,
+     "default": "false"
+    },
+    "depTrack": {
+     "type": "string",
+     "required": false
+    },
+    "depTrackHidden": {
+     "type": "boolean",
+     "required": false,
+     "default": "false"
+    },
+    "rtDepTime": {
+     "type": "string",
+     "required": false
+    },
+    "rtDepDate": {
+     "type": "string",
+     "required": false
+    },
+    "rtDepTz": {
+     "type": "int",
+     "required": false,
+     "default": "0"
+    },
+    "rtArrTime": {
+     "type": "string",
+     "required": false
+    },
+    "rtArrDate": {
+     "type": "string",
+     "required": false
+    },
+    "rtArrTz": {
+     "type": "int",
+     "required": false,
+     "default": "0"
+    },
+    "rtArrTrack": {
+     "type": "string",
+     "required": false
+    },
+    "rtArrTrackHidden": {
+     "type": "boolean",
+     "required": false,
+     "default": "false"
+    },
+    "rtDepTrack": {
+     "type": "string",
+     "required": false
+    },
+    "rtDepTrackHidden": {
+     "type": "boolean",
+     "required": false,
+     "default": "false"
+    },
+    "rtPassingTime": {
+     "type": "string",
+     "required": false
+    },
+    "rtPassingDate": {
+     "type": "string",
+     "required": false
+    },
+    "rtPassingTz": {
+     "type": "int",
+     "required": false,
+     "default": "0"
+    },
+    "cancelled": {
+     "type": "boolean",
+     "required": false,
+     "default": "false"
+    },
+    "cancelledDeparture": {
+     "type": "boolean",
+     "required": false,
+     "default": "false"
+    },
+    "cancelledArrival": {
+     "type": "boolean",
+     "required": false,
+     "default": "false"
+    },
+    "isMainMast": {
+     "type": "boolean",
+     "required": false
+    },
+    "hasMainMast": {
+     "type": "boolean",
+     "required": false
+    },
+    "mainMastId": {
+     "type": "string",
+     "required": false
+    },
+    "mainMastExtId": {
+     "type": "string",
+     "required": false
+    },
+    "mainMastLon": {
+     "type": "decimal",
+     "required": false
+    },
+    "mainMastLat": {
+     "type": "decimal",
+     "required": false
+    },
+    "mainMastAlt": {
+     "type": "int",
+     "required": false
+    },
+    "alighting": {
+     "type": "boolean",
+     "required": false,
+     "default": "true"
+    },
+    "boarding": {
+     "type": "boolean",
+     "required": false,
+     "default": "true"
+    },
+    "rtAlighting": {
+     "type": "boolean",
+     "required": false
+    },
+    "rtBoarding": {
+     "type": "boolean",
+     "required": false
+    },
+    "additional": {
+     "type": "boolean",
+     "required": false,
+     "default": "false"
+    },
+    "isBorderStop": {
+     "type": "boolean",
+     "required": false,
+     "default": "false"
+    },
+    "isTurningPoint": {
+     "type": "boolean",
+     "required": false,
+     "default": "false"
+    },
+    "arrHide": {
+     "type": "boolean",
+     "required": false,
+     "default": "false"
+    },
+    "depHide": {
+     "type": "boolean",
+     "required": false,
+     "default": "false"
+    },
+    "depDir": {
+     "type": "string",
+     "required": false
+    },
+    "entry": {
+     "type": "boolean",
+     "required": false
+    },
+    "rtCnclDataSourceType": {
+     "type": "RealtimeDataSourceType",
+     "required": false
+    },
+    "arrUncertainDelay": {
+     "type": "boolean",
+     "required": false,
+     "default": "false"
+    },
+    "depUncertainDelay": {
+     "type": "boolean",
+     "required": false,
+     "default": "false"
+    },
+    "minimumChangeDuration": {
+     "type": "duration",
+     "required": false
+    }
+   }
+  },
+  "Stops": {
+   "base": null,
+   "elements": {
+    "Stop": {
+     "type": "StopType",
+     "min": 2,
+     "max": "unbounded"
+    }
+   },
+   "attributes": {}
+  },
+  "TagsType": {
+   "base": null,
+   "elements": {
+    "tag": {
+     "type": "string",
+     "min": 1,
+     "max": "unbounded"
+    }
+   },
+   "attributes": {}
+  },
+  "TariffResult": {
+   "base": null,
+   "elements": {
+    "fareSetItem": {
+     "type": "fareSetItem",
+     "min": 0,
+     "max": "unbounded"
+    },
+    "clickout": {
+     "type": "string",
+     "min": 0,
+     "max": 1
+    },
+    "externalContent": {
+     "type": "ExternalContentType",
+     "min": 0,
+     "max": 1
+    },
+    "param": {
+     "type": "KVType",
+     "min": 0,
+     "max": "unbounded"
+    }
+   },
+   "attributes": {}
+  },
+  "TariffValidation": {
+   "base": "CommonResponseType",
+   "elements": {},
+   "attributes": {
+    "valid": {
+     "type": "boolean",
+     "required": true
+    },
+    "reason": {
+     "type": "string",
+     "required": false
+    }
+   }
+  },
+  "TechnicalMessage": {
+   "base": "string",
+   "elements": {},
+   "attributes": {
+    "key": {
+     "type": "string",
+     "required": false
+    }
+   },
+   "text": true
+  },
+  "TechnicalMessages": {
+   "base": null,
+   "elements": {
+    "TechnicalMessage": {
+     "type": "TechnicalMessage",
+     "min": 0,
+     "max": "unbounded"
+    }
+   },
+   "attributes": {}
+  },
+  "TimetableInfoList": {
+   "base": "CommonResponseType",
+   "elements": {
+    "TimetableInfo": {
+     "type": "TimetableInfoType",
+     "min": 0,
+     "max": "unbounded"
+    }
+   },
+   "attributes": {
+    "begin": {
+     "type": "string",
+     "required": false
+    },
+    "end": {
+     "type": "string",
+     "required": false
+    }
+   }
+  },
+  "TimetableInfoType": {
+   "base": null,
+   "elements": {},
+   "attributes": {
+    "poolId": {
+     "type": "string",
+     "required": true
+    },
+    "date": {
+     "type": "string",
+     "required": false
+    },
+    "time": {
+     "type": "string",
+     "required": false
+    },
+    "ident": {
+     "type": "string",
+     "required": false
+    },
+    "comment": {
+     "type": "string",
+     "required": false
+    },
+    "type": {
+     "type": "TimetableInfoTypeType",
+     "required": false,
+     "default": "U"
+    },
+    "begin": {
+     "type": "string",
+     "required": false
+    },
+    "end": {
+     "type": "string",
+     "required": false
+    },
+    "licence": {
+     "type": "string",
+     "required": false
+    }
+   }
+  },
+  "TrackData": {
+   "base": null,
+   "elements": {
+    "TrackPoint": {
+     "type": "TrackPoint",
+     "min": 0,
+     "max": "unbounded"
+    },
+    "TrackSection": {
+     "type": "TrackSectionData",
+     "min": 0,
+     "max": "unbounded"
+    }
+   },
+   "attributes": {
+    "algorithm": {
+     "type": "string",
+     "required": false
+    },
+    "calcMatchQuality": {
+     "type": "boolean",
+     "required": false
+    }
+   }
+  },
+  "TrackMatchJourneyDetail": {
+   "base": null,
+   "elements": {
+    "JourneyDetail": {
+     "type": "JourneyDetail",
+     "min": 0,
+     "max": 1
+    }
+   },
+   "attributes": {
+    "matchTimeSpanBegin": {
+     "type": "dateTime",
+     "required": false
+    },
+    "matchTimeSpanEnd": {
+     "type": "dateTime",
+     "required": false
+    }
+   }
+  },
+  "TrackPoint": {
+   "base": null,
+   "elements": {
+    "Location": {
+     "type": "Location",
+     "min": 0,
+     "max": 1
+    },
+    "Probability": {
+     "type": "KVType",
+     "min": 0,
+     "max": "unbounded"
+    }
+   },
+   "attributes": {
+    "timestamp": {
+     "type": "dateTime",
+     "required": false
+    },
+    "seId": {
+     "type": "string",
+     "required": false
+    },
+    "source": {
+     "type": "TrackPoinSourceType",
+     "required": false
+    },
+    "accuracy": {
+     "type": "int",
+     "required": false
+    },
+    "speed": {
+     "type": "int",
+     "required": false
+    },
+    "direction": {
+     "type": "int",
+     "required": false
+    },
+    "trainName": {
+     "type": "string",
+     "required": false
+    },
+    "lineName": {
+     "type": "string",
+     "required": false
+    },
+    "product": {
+     "type": "int",
+     "required": false
+    }
+   }
+  },
+  "TrackSectionData": {
+   "base": null,
+   "elements": {
+    "Departure": {
+     "type": "Location",
+     "min": 1,
+     "max": 1
+    },
+    "Arrival": {
+     "type": "Location",
+     "min": 1,
+     "max": 1
+    }
+   },
+   "attributes": {
+    "type": {
+     "type": "ReconstructionSectionType",
+     "required": true
+    },
+    "matchTimeSpanBegin": {
+     "type": "dateTime",
+     "required": false
+    },
+    "matchTimeSpanEnd": {
+     "type": "dateTime",
+     "required": false
+    },
+    "departureTime": {
+     "type": "dateTime",
+     "required": false
+    },
+    "departureTimeRt": {
+     "type": "dateTime",
+     "required": false
+    },
+    "arrivalTime": {
+     "type": "dateTime",
+     "required": false
+    },
+    "arrivalTimeRt": {
+     "type": "dateTime",
+     "required": false
+    },
+    "trainName": {
+     "type": "string",
+     "required": false
+    },
+    "trainNumber": {
+     "type": "string",
+     "required": false
+    },
+    "trainCategory": {
+     "type": "string",
+     "required": false
+    }
+   }
+  },
+  "TrafficMessageType": {
+   "base": null,
+   "elements": {
+    "icon": {
+     "type": "IconType",
+     "min": 0,
+     "max": 1
+    },
+    "location": {
+     "type": "StopLocation",
+     "min": 0,
+     "max": 1
+    },
+    "PolylineGroup": {
+     "type": "PolylineGroup",
+     "min": 0,
+     "max": 1
+    }
+   },
+   "attributes": {
+    "id": {
+     "type": "string",
+     "required": false
+    },
+    "extId": {
+     "type": "string",
+     "required": false
+    },
+    "type": {
+     "type": "TrafficMessageTypeType",
+     "required": false
+    },
+    "name": {
+     "type": "string",
+     "required": false
+    },
+    "desc": {
+     "type": "string",
+     "required": false
+    }
+   }
+  },
+  "TravellerProfileType": {
+   "base": null,
+   "elements": {
+    "data": {
+     "type": "string",
+     "min": 0,
+     "max": 1
+    }
+   },
+   "attributes": {}
+  },
+  "TripList": {
+   "base": "CommonResponseType",
+   "elements": {
+    "Trip": {
+     "type": "TripType",
+     "min": 0,
+     "max": "unbounded"
+    },
+    "Pricing": {
+     "type": "pricingType",
+     "min": 0,
+     "max": "unbounded"
+    },
+    "SotContext": {
+     "type": "SotContextType",
+     "min": 0,
+     "max": 1
+    },
+    "ResultStatus": {
+     "type": "ResultStatusType",
+     "min": 0,
+     "max": 1
+    },
+    "Sorting": {
+     "type": "SortingType",
+     "min": 0,
+     "max": 1
+    }
+   },
+   "attributes": {
+    "scrB": {
+     "type": "string",
+     "required": false
+    },
+    "scrF": {
+     "type": "string",
+     "required": false
+    },
+    "scrReturnB": {
+     "type": "string",
+     "required": false
+    },
+    "scrReturnF": {
+     "type": "string",
+     "required": false
+    }
+   }
+  },
+  "TripSearchFilterType": {
+   "base": null,
+   "elements": {},
+   "attributes": {
+    "products": {
+     "type": "integer",
+     "required": false
+    },
+    "gisProducts": {
+     "type": "string",
+     "required": false
+    },
+    "operators": {
+     "type": "string",
+     "required": false
+    },
+    "categories": {
+     "type": "string",
+     "required": false
+    },
+    "categoryFlags": {
+     "type": "string",
+     "required": false
+    },
+    "attributes": {
+     "type": "string",
+     "required": false
+    },
+    "sattributes": {
+     "type": "string",
+     "required": false
+    },
+    "lines": {
+     "type": "string",
+     "required": false
+    },
+    "lineIds": {
+     "type": "string",
+     "required": false
+    },
+    "avoidPaths": {
+     "type": "string",
+     "required": false
+    },
+    "mobilityProfile": {
+     "type": "string",
+     "required": false
+    },
+    "trainFilter": {
+     "type": "string",
+     "required": false
+    },
+    "groupFilter": {
+     "type": "string",
+     "required": false
+    },
+    "bikeCarriage": {
+     "type": "boolean",
+     "required": false,
+     "default": "false"
+    },
+    "bikeCarriageType": {
+     "type": "TripSearchFilterType@bikeCarriageType",
+     "required": false
+    },
+    "sleepingCar": {
+     "type": "boolean",
+     "required": false,
+     "default": "false"
+    },
+    "couchetteCoach": {
+     "type": "boolean",
+     "required": false,
+     "default": "false"
+    }
+   }
+  },
+  "TripStatusType": {
+   "base": null,
+   "elements": {},
+   "attributes": {
+    "detour": {
+     "type": "boolean",
+     "required": false,
+     "default": "false"
+    },
+    "daily": {
+     "type": "boolean",
+     "required": false,
+     "default": "false"
+    },
+    "direct": {
+     "type": "boolean",
+     "required": false,
+     "default": "false"
+    },
+    "subOptimalDirect": {
+     "type": "boolean",
+     "required": false,
+     "default": "false"
+    },
+    "slowDirect": {
+     "type": "boolean",
+     "required": false,
+     "default": "false"
+    },
+    "economic": {
+     "type": "boolean",
+     "required": false,
+     "default": "false"
+    },
+    "convenient": {
+     "type": "boolean",
+     "required": false,
+     "default": "false"
+    },
+    "specialtrain": {
+     "type": "boolean",
+     "required": false,
+     "default": "false"
+    },
+    "ukNationalRouteingGuideFailure": {
+     "type": "boolean",
+     "required": false,
+     "default": "false"
+    },
+    "hint": {
+     "type": "string",
+     "required": false
+    },
+    "hintCode": {
+     "type": "int",
+     "required": false
+    },
+    "unsharp": {
+     "type": "boolean",
+     "required": false,
+     "default": "false"
+    },
+    "timeDiffCritical": {
+     "type": "boolean",
+     "required": false,
+     "default": "false"
+    }
+   }
+  },
+  "TripType": {
+   "base": null,
+   "elements": {
+    "Origin": {
+     "type": "OriginDestType",
+     "min": 0,
+     "max": 1
+    },
+    "Destination": {
+     "type": "OriginDestType",
+     "min": 0,
+     "max": 1
+    },
+    "Messages": {
+     "type": "Messages",
+     "min": 0,
+     "max": 1
+    },
+    "Notes": {
+     "type": "Notes",
+     "min": 0,
+     "max": 1
+    },
+    "Eco": {
+     "type": "EcoType",
+     "min": 0,
+     "max": 1
+    },
+    "EcoCmp": {
+     "type": "EcoType",
+     "min": 0,
+     "max": "unbounded"
+    },
+    "ServiceDays": {
+     "type": "ServiceDays",
+     "min": 0,
+     "max": "unbounded"
+    },
+    "Freq": {
+     "type": "FreqType",
+     "min": 0,
+     "max": 1
+    },
+    "LegList": {
+     "type": "LegList",
+     "min": 0,
+     "max": 1
+    },
+    "TariffResult": {
+     "type": "TariffResult",
+     "min": 0,
+     "max": 1
+    },
+    "calculation": {
+     "type": "CalculationType",
+     "min": 0,
+     "max": 1
+    },
+    "Occupancy": {
+     "type": "OccupancyType",
+     "min": 0,
+     "max": "unbounded"
+    },
+    "reliability": {
+     "type": "ConnectionReliabilityType",
+     "min": 0,
+     "max": 1
+    },
+    "TripStatus": {
+     "type": "TripStatusType",
+     "min": 0,
+     "max": 1
+    },
+    "via": {
+     "type": "StopType",
+     "min": 0,
+     "max": "unbounded"
+    }
+   },
+   "attributes": {
+    "alternative": {
+     "type": "boolean",
+     "required": false,
+     "default": "false"
+    },
+    "hasAlternative": {
+     "type": "boolean",
+     "required": false,
+     "default": "false"
+    },
+    "individualChangeTimes": {
+     "type": "boolean",
+     "required": false,
+     "default": "false"
+    },
+    "valid": {
+     "type": "boolean",
+     "required": false,
+     "default": "true"
+    },
+    "hasDelayInfo": {
+     "type": "boolean",
+     "required": false,
+     "default": "false"
+    },
+    "idx": {
+     "type": "int",
+     "required": false
+    },
+    "tripId": {
+     "type": "string",
+     "required": false
+    },
+    "ctxRecon": {
+     "type": "string",
+     "required": false
+    },
+    "duration": {
+     "type": "duration",
+     "required": false
+    },
+    "dist": {
+     "type": "int",
+     "required": false
+    },
+    "rtDuration": {
+     "type": "duration",
+     "required": false
+    },
+    "return": {
+     "type": "boolean",
+     "required": false,
+     "default": "false"
+    },
+    "ecoUrl": {
+     "type": "string",
+     "required": false
+    },
+    "checksum": {
+     "type": "string",
+     "required": false
+    },
+    "checksumDti": {
+     "type": "string",
+     "required": false
+    },
+    "checksumSave": {
+     "type": "string",
+     "required": false
+    },
+    "transferCount": {
+     "type": "int",
+     "required": false,
+     "default": "0"
+    },
+    "combinedCount": {
+     "type": "int",
+     "required": false
+    },
+    "combinedMinDuration": {
+     "type": "duration",
+     "required": false
+    },
+    "calBurned": {
+     "type": "int",
+     "required": false
+    }
+   }
+  },
+  "UrlLinkType": {
+   "base": null,
+   "elements": {},
+   "attributes": {
+    "name": {
+     "type": "string",
+     "required": false
+    },
+    "url": {
+     "type": "anyURI",
+     "required": true
+    }
+   }
+  },
+  "ViaType": {
+   "base": null,
+   "elements": {
+    "location": {
+     "type": "Location",
+     "min": 1,
+     "max": 1
+    }
+   },
+   "attributes": {
+    "waitTime": {
+     "type": "integer",
+     "required": false
+    },
+    "status": {
+     "type": "ViaStatusType",
+     "required": false
+    },
+    "products": {
+     "type": "integer",
+     "required": false
+    },
+    "attributes": {
+     "type": "string",
+     "required": false
+    },
+    "direct": {
+     "type": "boolean",
+     "required": false,
+     "default": "false"
+    },
+    "sleepingCar": {
+     "type": "boolean",
+     "required": false,
+     "default": "false"
+    },
+    "couchetteCoach": {
+     "type": "boolean",
+     "required": false,
+     "default": "false"
+    }
+   }
+  },
+  "WalkingLinkType": {
+   "base": null,
+   "elements": {
+    "from": {
+     "type": "Location",
+     "min": 0,
+     "max": 1
+    },
+    "to": {
+     "type": "Location",
+     "min": 0,
+     "max": 1
+    },
+    "Note": {
+     "type": "Note",
+     "min": 0,
+     "max": "unbounded"
+    },
+    "Message": {
+     "type": "Message",
+     "min": 0,
+     "max": "unbounded"
+    },
+    "PolylineGroup": {
+     "type": "PolylineGroup",
+     "min": 0,
+     "max": 1
+    }
+   },
+   "attributes": {
+    "extId": {
+     "type": "int",
+     "required": true
+    }
+   }
+  },
+  "WalkingLinks": {
+   "base": "CommonResponseType",
+   "elements": {
+    "WalkingLink": {
+     "type": "WalkingLinkType",
+     "min": 0,
+     "max": "unbounded"
+    }
+   },
+   "attributes": {}
+  },
+  "Warning": {
+   "base": null,
+   "elements": {},
+   "attributes": {
+    "key": {
+     "type": "string",
+     "required": false
+    },
+    "message": {
+     "type": "string",
+     "required": false
+    }
+   }
+  },
+  "Warnings": {
+   "base": null,
+   "elements": {
+    "Warning": {
+     "type": "Warning",
+     "min": 0,
+     "max": "unbounded"
+    }
+   },
+   "attributes": {}
+  },
+  "WeatherInformationType": {
+   "base": null,
+   "elements": {
+    "icon": {
+     "type": "IconType",
+     "min": 0,
+     "max": 1
+    }
+   },
+   "attributes": {
+    "type": {
+     "type": "WeatherType",
+     "required": true
+    },
+    "date": {
+     "type": "string",
+     "required": true
+    },
+    "time": {
+     "type": "string",
+     "required": false
+    },
+    "temp": {
+     "type": "string",
+     "required": false
+    },
+    "text": {
+     "type": "string",
+     "required": false
+    },
+    "summary": {
+     "type": "string",
+     "required": false
+    }
+   }
+  },
+  "fareItem": {
+   "base": null,
+   "elements": {
+    "ticket": {
+     "type": "ticket",
+     "min": 0,
+     "max": "unbounded"
+    },
+    "param": {
+     "type": "KVType",
+     "min": 0,
+     "max": "unbounded"
+    },
+    "externalContent": {
+     "type": "ExternalContentType",
+     "min": 0,
+     "max": 1
+    }
+   },
+   "attributes": {
+    "name": {
+     "type": "string",
+     "required": false
+    },
+    "desc": {
+     "type": "string",
+     "required": false
+    },
+    "price": {
+     "type": "int",
+     "required": false
+    },
+    "cur": {
+     "type": "string",
+     "required": false
+    },
+    "shpCtx": {
+     "type": "string",
+     "required": false
+    },
+    "fromLeg": {
+     "type": "int",
+     "required": false
+    },
+    "toLeg": {
+     "type": "int",
+     "required": false
+    },
+    "fromLegId": {
+     "type": "string",
+     "required": false
+    },
+    "toLegId": {
+     "type": "string",
+     "required": false
+    }
+   }
+  },
+  "fareSetItem": {
+   "base": null,
+   "elements": {
+    "fareItem": {
+     "type": "fareItem",
+     "min": 0,
+     "max": "unbounded"
+    },
+    "param": {
+     "type": "KVType",
+     "min": 0,
+     "max": "unbounded"
+    }
+   },
+   "attributes": {
+    "name": {
+     "type": "string",
+     "required": false
+    },
+    "desc": {
+     "type": "string",
+     "required": false
+    },
+    "fromLeg": {
+     "type": "int",
+     "required": false
+    },
+    "toLeg": {
+     "type": "int",
+     "required": false
+    },
+    "fromLegId": {
+     "type": "string",
+     "required": false
+    },
+    "toLegId": {
+     "type": "string",
+     "required": false
+    }
+   }
+  },
+  "pricingType": {
+   "base": null,
+   "elements": {},
+   "attributes": {
+    "idx": {
+     "type": "int",
+     "required": true
+    }
+   },
+   "any": true
+  },
+  "ticket": {
+   "base": null,
+   "elements": {
+    "param": {
+     "type": "KVType",
+     "min": 0,
+     "max": "unbounded"
+    },
+    "externalContent": {
+     "type": "ExternalContentType",
+     "min": 0,
+     "max": 1
+    }
+   },
+   "attributes": {
+    "name": {
+     "type": "string",
+     "required": false
+    },
+    "desc": {
+     "type": "string",
+     "required": false
+    },
+    "price": {
+     "type": "int",
+     "required": false
+    },
+    "cur": {
+     "type": "string",
+     "required": false
+    },
+    "shpCtx": {
+     "type": "string",
+     "required": false
+    },
+    "fromLeg": {
+     "type": "int",
+     "required": false
+    },
+    "toLeg": {
+     "type": "int",
+     "required": false
+    },
+    "fromLegId": {
+     "type": "string",
+     "required": false
+    },
+    "toLegId": {
+     "type": "string",
+     "required": false
+    }
+   }
+  }
+ },
+ "enums": {
+  "ApplyToType": [
+   "F",
+   "B",
+   "FB",
+   "T",
+   "FBT"
+  ],
+  "Arrival@type": [
+   "ST",
+   "ADR",
+   "POI",
+   "CRD",
+   "MCP",
+   "HL"
+  ],
+  "AvoidStatusType": [
+   "NCAVM",
+   "NCAVO",
+   "NPAVM",
+   "NPAVO"
+  ],
+  "CalculationType": [
+   "INITIAL",
+   "RETRY_SHARP",
+   "RETRY_UNSHARP",
+   "RETRY_DOUBLE_RADIUS",
+   "RETRY_UNSHARP_NEW_RADIUS",
+   "RETRY_PRESELECTION_NEW_RADIUS"
+  ],
+  "ConnectionReliabilityValueType": [
+   "GUARANTEED",
+   "HIGH",
+   "LOW",
+   "ABORTIVE",
+   "UNDEF"
+  ],
+  "CoordLocation@type": [
+   "ADR",
+   "POI",
+   "CRD",
+   "MCP",
+   "HL"
+  ],
+  "CoordType": [
+   "WGS84",
+   "PLANAR",
+   "HAFASGEO"
+  ],
+  "Departure@type": [
+   "ST",
+   "ADR",
+   "POI",
+   "CRD",
+   "MCP",
+   "HL"
+  ],
+  "EcoTypeType": [
+   "PUT",
+   "PFT",
+   "PRT",
+   "BEE",
+   "PTM",
+   "IMT"
+  ],
+  "GeoDataTypeType": [
+   "GeoJSON"
+  ],
+  "GeoFeatureTypeType": [
+   "TRAFFIC",
+   "SERVICE_AREA",
+   "BICYCLE_PATH",
+   "STATION_AREA",
+   "PARKING_ZONE",
+   "GEO_REGION"
+  ],
+  "GisProfileType": [
+   "F",
+   "B",
+   "P",
+   "K",
+   "T",
+   "TE"
+  ],
+  "GisRouteManoeuvre": [
+   "NO",
+   "FR",
+   "TO",
+   "ON",
+   "LE",
+   "RI",
+   "KL",
+   "KR",
+   "HL",
+   "HR",
+   "KHL",
+   "KHR",
+   "SL",
+   "SR",
+   "KSL",
+   "KSR",
+   "ST",
+   "UT",
+   "EN",
+   "LV",
+   "ER",
+   "SIR",
+   "LR",
+   "EF",
+   "LF",
+   "CH",
+   "CIF",
+   "COF",
+   "STA",
+   "STD",
+   "STU",
+   "EL",
+   "ELD",
+   "ELU",
+   "ES",
+   "ESD",
+   "ESU",
+   "FOC",
+   "FOL",
+   "FOR",
+   "RP",
+   "RR",
+   "RL",
+   "TLR",
+   "TRL",
+   "TRR",
+   "TLL"
+  ],
+  "GisRouteOrientation": [
+   "U",
+   "N",
+   "S",
+   "E",
+   "W",
+   "NE",
+   "SE",
+   "NW",
+   "SW"
+  ],
+  "GisRouteRoadType": [
+   "U",
+   "M",
+   "H",
+   "T",
+   "T4L",
+   "T2L",
+   "TR",
+   "NT",
+   "CT",
+   "R",
+   "B",
+   "CW",
+   "C",
+   "W",
+   "F"
+  ],
+  "IconShapeType": [
+   "U",
+   "R",
+   "C",
+   "RES",
+   "B",
+   "H"
+  ],
+  "IconStyleType": [
+   "U",
+   "N",
+   "B",
+   "I",
+   "BI"
+  ],
+  "IntervalBoundaryType": [
+   "INCLUSIVE",
+   "EXCLUSIVE"
+  ],
+  "JourneyPathItemStateType": [
+   "U",
+   "B",
+   "O",
+   "A"
+  ],
+  "JourneyStatus": [
+   "P",
+   "R",
+   "A",
+   "S"
+  ],
+  "JourneyStatusType": [
+   "P",
+   "R",
+   "A",
+   "S"
+  ],
+  "Location@type": [
+   "ADR",
+   "POI",
+   "CRD",
+   "MCP",
+   "HL"
+  ],
+  "LocationPreselectionModeType": [
+   "ESTIMATE",
+   "ROUTE"
+  ],
+  "LocationPreselectionStrategyType": [
+   "ONE_TO_N_SELECTION",
+   "N_TO_ONE_SELECTION"
+  ],
+  "MapLayerType@projection": [
+   "U",
+   "Z",
+   "E",
+   "B",
+   "S"
+  ],
+  "MatchAlgorithmType": [
+   "AUTO",
+   "RTCM",
+   "INVERSE",
+   "BOTH"
+  ],
+  "McpOccupancyType": [
+   "N",
+   "U",
+   "A",
+   "E"
+  ],
+  "McpPhysicalAccessTypeType": [
+   "UNDEF",
+   "ENTRY_ONLY",
+   "EXIT_ONLY",
+   "ENTRY_AND_EXIT"
+  ],
+  "McpPlaceType": [
+   "UNDEF",
+   "FIX",
+   "FLEX",
+   "FREE",
+   "RIDE",
+   "CHARGE",
+   "RETURN"
+  ],
+  "McpTransportModeType": [
+   "UNDEF",
+   "WALK",
+   "BIKE",
+   "CAR"
+  ],
+  "McpTypeType": [
+   "U",
+   "V",
+   "A",
+   "P",
+   "H",
+   "PA"
+  ],
+  "McpUsageType": [
+   "U",
+   "S",
+   "R",
+   "P",
+   "T",
+   "O"
+  ],
+  "MessageBaseType": [
+   "UNDEF",
+   "GLOBAL",
+   "INFRASTRUCTURE"
+  ],
+  "NoteType": [
+   "U",
+   "A",
+   "I",
+   "R",
+   "H",
+   "M",
+   "C",
+   "D",
+   "B",
+   "Q",
+   "L",
+   "N",
+   "O",
+   "P",
+   "S",
+   "V",
+   "X",
+   "Z",
+   "Y",
+   "K",
+   "G",
+   "W",
+   "ED",
+   "TAR",
+   "FN",
+   "TLN",
+   "LNC"
+  ],
+  "OccupancyStatusType": [
+   "U",
+   "NA",
+   "L",
+   "M",
+   "H"
+  ],
+  "OriginDestType@type": [
+   "ST",
+   "ADR",
+   "POI",
+   "CRD",
+   "MCP",
+   "HL"
+  ],
+  "ParallelJourneyLinkTypeType": [
+   "UNDEF",
+   "PLANNED",
+   "LINKED_RT",
+   "UNLINKED_RT"
+  ],
+  "ParallelJourneyType": [
+   "UNDEF",
+   "UNION",
+   "THROUGHCOACH",
+   "TIETHROUGH"
+  ],
+  "PlatformTypeType": [
+   "U",
+   "PL",
+   "ST",
+   "GA",
+   "PI",
+   "SL",
+   "FL",
+   "CI",
+   "CO",
+   "X",
+   "H"
+  ],
+  "PolylineEncodingType": [
+   "N",
+   "DLT",
+   "GPA"
+  ],
+  "PreselectionEdgeType@err": [
+   "OK",
+   "NO_RESULT"
+  ],
+  "PrognosisType": [
+   "PROGNOSED",
+   "MANUAL",
+   "REPORTED",
+   "CORRECTED",
+   "CALCULATED"
+  ],
+  "QrCodeMatchResultType": [
+   "UNDEF",
+   "STATION",
+   "POI",
+   "BOOKEE",
+   "PLACE",
+   "HUB"
+  ],
+  "RealtimeDataSourceType": [
+   "DEFAULT",
+   "VDV",
+   "HIM",
+   "HRC",
+   "SIRI",
+   "UIC",
+   "HRX",
+   "GTFS",
+   "FIS",
+   "DDS",
+   "PAISA",
+   "FE",
+   "BLACKLIST",
+   "ARAMIS",
+   "RTABO2"
+  ],
+  "ReconstructionConversionModeType": [
+   "TO_CGI_LEGACY"
+  ],
+  "ReconstructionSectionType": [
+   "JNY",
+   "WALK",
+   "TRSF",
+   "DEVI",
+   "GIS_FOOT",
+   "GIS_BIKE",
+   "GIS_PARK",
+   "GIS_KISS",
+   "GIS_TAXI"
+  ],
+  "ReconstructionStateType": [
+   "U",
+   "C",
+   "P",
+   "N",
+   "O"
+  ],
+  "ReferencedJourneyTypeType": [
+   "UNDEF",
+   "DEFAULT",
+   "IST_ERSATZFAHRT",
+   "IST_VERSTAERKERFAHRT",
+   "IST_FORTFUEHRUNG",
+   "IST_TRENNUNG",
+   "IST_FORTFUEHRUNG_VON_TRENNUNG",
+   "IST_ZUSAMMENFUEHRUNG",
+   "IST_FORTFUEHRUNG_DURCH_ZUSAMMENFUEHRUNG",
+   "IST_ENTLASTUNG",
+   "DEFAULT_R",
+   "HAT_ERSATZFAHRT",
+   "HAT_VERSTAERKERFAHRT",
+   "HAT_FORTFUEHRUNG",
+   "HAT_TRENNUNG",
+   "HAT_FORTFUEHRUNG_VON_TRENNUNG",
+   "HAT_ZUSAMMENFUEHRUNG",
+   "HAT_FORTFUEHRUNG_DURCH_ZUSAMMENFUEHRUNG",
+   "HAT_ENTLASTUNG"
+  ],
+  "RtModeType": [
+   "SERVER_DEFAULT",
+   "OFF",
+   "INFOS",
+   "FULL",
+   "REALTIME"
+  ],
+  "SortingMode": [
+   "TI",
+   "CO",
+   "CF",
+   "UT",
+   "DT",
+   "AT",
+   "PT",
+   "CO2",
+   "OC",
+   "CAL"
+  ],
+  "SotContextLocModeType": [
+   "UNKNOWN",
+   "FROM_START",
+   "IN_TRAIN",
+   "AT_PASSED_STOP",
+   "AT_CHANGE_STOP",
+   "BEFORE_TRAVEL",
+   "AT_DESTINATION",
+   "ERROR",
+   "ERROR_SEARCH_FROM_TRAIN_BEFORE_START",
+   "ERROR_IN_RECONSTRUCTION",
+   "TO_BE_DEFINED_IN_SERVER",
+   "ERROR_TRAIN_CANCELLED",
+   "CHECK_COMPLETE_TRAIN",
+   "AT_LAST_USABLE_STOP",
+   "ERROR_ALL_TRAINS_FILTERED",
+   "ERROR_STAY_IN_CURRENT_CONNECTION"
+  ],
+  "TimeIntervalLimitationType": [
+   "NONE",
+   "PUBLIC_HOLIDAYS",
+   "SCHOOL_HOLIDAYS"
+  ],
+  "TimetableInfoTypeType": [
+   "U",
+   "ST",
+   "ADR",
+   "POI"
+  ],
+  "TrackPoinSourceType": [
+   "BEACON",
+   "GPS",
+   "MOBILE"
+  ],
+  "TrafficMessageTypeType": [
+   "U",
+   "RCLM",
+   "AC",
+   "RW",
+   "AT",
+   "CO",
+   "TRAFFIC_JAM",
+   "DELAY",
+   "ROAD_CLOSED",
+   "JUNCTION_CLOSED",
+   "LANE_CLOSED",
+   "BURNING_VEHICLE",
+   "ACCIDENT",
+   "DANGER",
+   "OBSTRUCTION",
+   "RAIL_ROAD_CROSSING",
+   "TRAFFIC_LIGHTS_DEFECT",
+   "WEATHER",
+   "WEATHER_ICE",
+   "WEATHER_SNOW",
+   "WEATHER_POOR_VISIBILITY",
+   "WEATHER_HAIL",
+   "WEATHER_WIND",
+   "CONSTRUCTION_SITE",
+   "REROUTING",
+   "GENERIC",
+   "ACCESS_RESTRICTION"
+  ],
+  "TripSearchFilterType@bikeCarriageType": [
+   "SINGLEBIKES",
+   "SMALLGROUPS",
+   "LARGEGROUPS"
+  ],
+  "ViaStatusType": [
+   "EXR",
+   "NER",
+   "NEXR",
+   "NXR"
+  ],
+  "WaitingStateType": [
+   "WAIT",
+   "NOWAIT",
+   "UNDEF"
+  ],
+  "WeatherType": [
+   "UNDEF",
+   "CLEAR",
+   "PARTIALLY_CLOUDY",
+   "CLOUDY",
+   "RAIN",
+   "HEAVY_RAIN",
+   "SNOW",
+   "HEAVY_SNOW",
+   "HAIL",
+   "HEAVY_HAIL",
+   "FOG",
+   "THUNDERSTORM",
+   "STORM",
+   "SLIGHTLY_CLOUDY",
+   "SLEET",
+   "RAIN_SHOWER",
+   "SNOW_SHOWER",
+   "SLEET_SHOWER",
+   "HEAVY_FOG",
+   "SLIPPERY_ROAD",
+   "DRIZZLE",
+   "WET_AND_COLD",
+   "DRY",
+   "SANDSTORM",
+   "HEAVY_SANDSTORM",
+   "THUNDER_SANDSTORM",
+   "LIGHT_RAIN"
+  ]
+ },
+ "services": {
+  "arrivalBoard": {
+   "params": {
+    "accessId": {
+     "type": "string",
+     "required": true
+    },
+    "aid": {
+     "type": "string",
+     "required": false
+    },
+    "requestId": {
+     "type": "string",
+     "required": false
+    },
+    "format": {
+     "type": "string",
+     "required": false,
+     "options": [
+      "xml",
+      "json"
+     ]
+    },
+    "lang": {
+     "type": "string",
+     "required": false,
+     "default": "de"
+    },
+    "id": {
+     "type": "string",
+     "required": false
+    },
+    "extId": {
+     "type": "string",
+     "required": false
+    },
+    "direction": {
+     "type": "string",
+     "required": false
+    },
+    "date": {
+     "type": "string",
+     "required": false
+    },
+    "time": {
+     "type": "string",
+     "required": false
+    },
+    "dur": {
+     "type": "int",
+     "required": false
+    },
+    "duration": {
+     "type": "int",
+     "required": false,
+     "default": "60"
+    },
+    "maxJourneys": {
+     "type": "int",
+     "required": false,
+     "default": "-1"
+    },
+    "products": {
+     "type": "int",
+     "required": false
+    },
+    "operators": {
+     "type": "string",
+     "required": false
+    },
+    "categories": {
+     "type": "string",
+     "required": false
+    },
+    "lines": {
+     "type": "string",
+     "required": false
+    },
+    "globallineids": {
+     "type": "string",
+     "required": false
+    },
+    "attributes": {
+     "type": "string",
+     "required": false
+    },
+    "platforms": {
+     "type": "string",
+     "required": false
+    },
+    "passlist": {
+     "type": "int",
+     "required": false,
+     "default": "false"
+    },
+    "passlistMaxStops": {
+     "type": "int",
+     "required": false
+    },
+    "minDur": {
+     "type": "int",
+     "required": false
+    },
+    "baim": {
+     "type": "int",
+     "required": false,
+     "default": "false"
+    },
+    "rtMode": {
+     "type": "string",
+     "required": false,
+     "default": "SERVER_DEFAULT",
+     "options": [
+      "OFF",
+      "SERVER_DEFAULT"
+     ]
+    },
+    "type": {
+     "type": "string",
+     "required": true,
+     "default": "ARR",
+     "options": [
+      "ARR",
+      "ARR_EQUIVS",
+      "ARR_MAST",
+      "ARR_STATION"
+     ]
+    }
+   },
+   "responses": [
+    "ArrivalBoard"
+   ]
+  },
+  "departureBoard": {
+   "params": {
+    "accessId": {
+     "type": "string",
+     "required": true
+    },
+    "aid": {
+     "type": "string",
+     "required": false
+    },
+    "requestId": {
+     "type": "string",
+     "required": false
+    },
+    "format": {
+     "type": "string",
+     "required": false,
+     "options": [
+      "xml",
+      "json"
+     ]
+    },
+    "lang": {
+     "type": "string",
+     "required": false,
+     "default": "de"
+    },
+    "id": {
+     "type": "string",
+     "required": false
+    },
+    "extId": {
+     "type": "string",
+     "required": false
+    },
+    "direction": {
+     "type": "string",
+     "required": false
+    },
+    "date": {
+     "type": "string",
+     "required": false
+    },
+    "time": {
+     "type": "string",
+     "required": false
+    },
+    "dur": {
+     "type": "int",
+     "required": false
+    },
+    "duration": {
+     "type": "int",
+     "required": false,
+     "default": "60"
+    },
+    "maxJourneys": {
+     "type": "int",
+     "required": false,
+     "default": "-1"
+    },
+    "products": {
+     "type": "int",
+     "required": false
+    },
+    "operators": {
+     "type": "string",
+     "required": false
+    },
+    "categories": {
+     "type": "string",
+     "required": false
+    },
+    "lines": {
+     "type": "string",
+     "required": false
+    },
+    "globallineids": {
+     "type": "string",
+     "required": false
+    },
+    "attributes": {
+     "type": "string",
+     "required": false
+    },
+    "platforms": {
+     "type": "string",
+     "required": false
+    },
+    "passlist": {
+     "type": "int",
+     "required": false,
+     "default": "false"
+    },
+    "passlistMaxStops": {
+     "type": "int",
+     "required": false
+    },
+    "minDur": {
+     "type": "int",
+     "required": false
+    },
+    "baim": {
+     "type": "int",
+     "required": false,
+     "default": "false"
+    },
+    "rtMode": {
+     "type": "string",
+     "required": false,
+     "default": "SERVER_DEFAULT",
+     "options": [
+      "OFF",
+      "SERVER_DEFAULT"
+     ]
+    },
+    "type": {
+     "type": "string",
+     "required": true,
+     "default": "DEP",
+     "options": [
+      "DEP",
+      "DEP_EQUIVS",
+      "DEP_MAST",
+      "DEP_STATION"
+     ]
+    }
+   },
+   "responses": [
+    "DepartureBoard"
+   ]
+  },
+  "journeyDetail": {
+   "params": {
+    "accessId": {
+     "type": "string",
+     "required": true
+    },
+    "aid": {
+     "type": "string",
+     "required": false
+    },
+    "requestId": {
+     "type": "string",
+     "required": false
+    },
+    "format": {
+     "type": "string",
+     "required": false,
+     "options": [
+      "xml",
+      "json"
+     ]
+    },
+    "lang": {
+     "type": "string",
+     "required": false,
+     "default": "de"
+    },
+    "id": {
+     "type": "string",
+     "required": true
+    },
+    "date": {
+     "type": "string",
+     "required": false
+    },
+    "poly": {
+     "type": "int",
+     "required": false,
+     "default": "false"
+    },
+    "polyEnc": {
+     "type": "string",
+     "required": false,
+     "default": "N"
+    },
+    "showPassingPoints": {
+     "type": "int",
+     "required": false,
+     "default": "false"
+    },
+    "rtMode": {
+     "type": "string",
+     "required": false,
+     "options": [
+      "FULL",
+      "INFOS",
+      "OFF",
+      "REALTIME",
+      "SERVER_DEFAULT"
+     ]
+    },
+    "fromId": {
+     "type": "string",
+     "required": false
+    },
+    "fromIdx": {
+     "type": "int",
+     "required": false
+    },
+    "toId": {
+     "type": "string",
+     "required": false
+    },
+    "toIdx": {
+     "type": "int",
+     "required": false
+    },
+    "baim": {
+     "type": "int",
+     "required": false,
+     "default": "false"
+    }
+   },
+   "responses": [
+    "JourneyDetail"
+   ]
+  },
+  "location.name": {
+   "params": {
+    "accessId": {
+     "type": "string",
+     "required": true
+    },
+    "aid": {
+     "type": "string",
+     "required": false
+    },
+    "requestId": {
+     "type": "string",
+     "required": false
+    },
+    "format": {
+     "type": "string",
+     "required": false,
+     "options": [
+      "xml",
+      "json"
+     ]
+    },
+    "lang": {
+     "type": "string",
+     "required": false,
+     "default": "de"
+    },
+    "input": {
+     "type": "string",
+     "required": true
+    },
+    "maxNo": {
+     "type": "int",
+     "required": false,
+     "default": "10"
+    },
+    "type": {
+     "type": "string",
+     "required": false,
+     "default": "ALL",
+     "options": [
+      "A",
+      "ALL",
+      "AP",
+      "P",
+      "S",
+      "SA",
+      "SP"
+     ]
+    },
+    "locationSelectionMode": {
+     "type": "string",
+     "required": false,
+     "options": [
+      "SLCT_A",
+      "SLCT_N"
+     ]
+    },
+    "withEquivalentLocations": {
+     "type": "int",
+     "required": false,
+     "default": "false"
+    },
+    "restrictSelection": {
+     "type": "string",
+     "required": false,
+     "default": "S",
+     "options": [
+      "D",
+      "I",
+      "S",
+      "V"
+     ]
+    },
+    "products": {
+     "type": "int",
+     "required": false
+    },
+    "withProducts": {
+     "type": "int",
+     "required": false,
+     "default": "true"
+    },
+    "productRepresentatives": {
+     "type": "int",
+     "required": false
+    },
+    "coordLat": {
+     "type": "double",
+     "required": false
+    },
+    "coordLong": {
+     "type": "double",
+     "required": false
+    },
+    "r": {
+     "type": "int",
+     "required": false,
+     "default": "1000"
+    },
+    "refineId": {
+     "type": "string",
+     "required": false
+    },
+    "meta": {
+     "type": "string",
+     "required": false
+    },
+    "stations": {
+     "type": "string",
+     "required": false
+    },
+    "operators": {
+     "type": "string",
+     "required": false
+    },
+    "sattributes": {
+     "type": "string",
+     "required": false
+    },
+    "sinfotexts": {
+     "type": "string",
+     "required": false
+    },
+    "filterMode": {
+     "type": "string",
+     "required": false,
+     "default": "DIST_PERI",
+     "options": [
+      "DIST_PERI",
+      "EXCL_PERI",
+      "SLCT_PERI"
+     ]
+    },
+    "poolId": {
+     "type": "string",
+     "required": false
+    }
+   },
+   "responses": [
+    "LocationList"
+   ]
+  },
+  "location.nearbystops": {
+   "params": {
+    "accessId": {
+     "type": "string",
+     "required": true
+    },
+    "aid": {
+     "type": "string",
+     "required": false
+    },
+    "requestId": {
+     "type": "string",
+     "required": false
+    },
+    "format": {
+     "type": "string",
+     "required": false,
+     "options": [
+      "xml",
+      "json"
+     ]
+    },
+    "lang": {
+     "type": "string",
+     "required": false,
+     "default": "de"
+    },
+    "originCoordLat": {
+     "type": "double",
+     "required": true
+    },
+    "originCoordLong": {
+     "type": "double",
+     "required": true
+    },
+    "r": {
+     "type": "int",
+     "required": false,
+     "default": "1000"
+    },
+    "maxNo": {
+     "type": "int",
+     "required": false,
+     "default": "10"
+    },
+    "type": {
+     "type": "string",
+     "required": false,
+     "default": "S"
+    },
+    "locationSelectionMode": {
+     "type": "string",
+     "required": false,
+     "options": [
+      "SLCT_A",
+      "SLCT_N"
+     ]
+    },
+    "products": {
+     "type": "int",
+     "required": false
+    },
+    "meta": {
+     "type": "string",
+     "required": false
+    },
+    "sattributes": {
+     "type": "string",
+     "required": false
+    },
+    "sinfotexts": {
+     "type": "string",
+     "required": false
+    },
+    "poolId": {
+     "type": "string",
+     "required": false
+    },
+    "date": {
+     "type": "string",
+     "required": false
+    },
+    "time": {
+     "type": "string",
+     "required": false
+    },
+    "duration": {
+     "type": "int",
+     "required": false,
+     "default": "40320"
+    },
+    "zoom": {
+     "type": "int",
+     "required": false
+    },
+    "poiCategories": {
+     "type": "string",
+     "required": false
+    }
+   },
+   "responses": [
+    "LocationList"
+   ]
+  },
+  "recon": {
+   "params": {
+    "accessId": {
+     "type": "string",
+     "required": true
+    },
+    "aid": {
+     "type": "string",
+     "required": false
+    },
+    "requestId": {
+     "type": "string",
+     "required": false
+    },
+    "format": {
+     "type": "string",
+     "required": false,
+     "options": [
+      "xml",
+      "json"
+     ]
+    },
+    "lang": {
+     "type": "string",
+     "required": false,
+     "default": "de"
+    },
+    "ctx": {
+     "type": "string",
+     "required": true
+    },
+    "poly": {
+     "type": "int",
+     "required": false,
+     "default": "false"
+    },
+    "polyEnc": {
+     "type": "string",
+     "required": false,
+     "default": "N"
+    },
+    "date": {
+     "type": "string",
+     "required": false
+    },
+    "useCombinedComparison": {
+     "type": "int",
+     "required": false
+    },
+    "acceptGaps": {
+     "type": "int",
+     "required": false
+    },
+    "allowDummySections": {
+     "type": "int",
+     "required": false
+    },
+    "flagAllNonReachable": {
+     "type": "int",
+     "required": false
+    },
+    "matchCatStrict": {
+     "type": "int",
+     "required": false
+    },
+    "matchIdNonBlank": {
+     "type": "int",
+     "required": false
+    },
+    "matchIdStrict": {
+     "type": "int",
+     "required": false
+    },
+    "matchNumStrict": {
+     "type": "int",
+     "required": false
+    },
+    "matchRtType": {
+     "type": "int",
+     "required": false
+    },
+    "enableRtFullSearch": {
+     "type": "int",
+     "required": false
+    },
+    "enableReplacements": {
+     "type": "int",
+     "required": false
+    },
+    "arrL": {
+     "type": "int",
+     "required": false
+    },
+    "arrU": {
+     "type": "int",
+     "required": false
+    },
+    "depL": {
+     "type": "int",
+     "required": false
+    },
+    "depU": {
+     "type": "int",
+     "required": false
+    },
+    "passlist": {
+     "type": "int",
+     "required": false,
+     "default": "false"
+    },
+    "showPassingPoints": {
+     "type": "int",
+     "required": false,
+     "default": "false"
+    },
+    "rtMode": {
+     "type": "string",
+     "required": false,
+     "options": [
+      "FULL",
+      "INFOS",
+      "OFF",
+      "REALTIME",
+      "SERVER_DEFAULT"
+     ]
+    },
+    "baim": {
+     "type": "int",
+     "required": false,
+     "default": "false"
+    },
+    "eco": {
+     "type": "int",
+     "required": false,
+     "default": "false"
+    },
+    "ecoCmp": {
+     "type": "int",
+     "required": false,
+     "default": "false"
+    },
+    "ecoParams": {
+     "type": "string",
+     "required": false
+    },
+    "tariff": {
+     "type": "int",
+     "required": false
+    },
+    "trafficMessages": {
+     "type": "int",
+     "required": false
+    },
+    "travellerProfileData": {
+     "type": "string",
+     "required": false
+    },
+    "withJourneyBoundaryPoints": {
+     "type": "int",
+     "required": false,
+     "default": "false"
+    },
+    "freq": {
+     "type": "int",
+     "required": false
+    },
+    "meta": {
+     "type": "string",
+     "required": false
+    }
+   },
+   "responses": [
+    "TripList"
+   ]
+  },
+  "trip": {
+   "params": {
+    "accessId": {
+     "type": "string",
+     "required": true
+    },
+    "aid": {
+     "type": "string",
+     "required": false
+    },
+    "requestId": {
+     "type": "string",
+     "required": false
+    },
+    "format": {
+     "type": "string",
+     "required": false,
+     "options": [
+      "xml",
+      "json"
+     ]
+    },
+    "lang": {
+     "type": "string",
+     "required": false,
+     "default": "de"
+    },
+    "originId": {
+     "type": "string",
+     "required": false
+    },
+    "originExtId": {
+     "type": "string",
+     "required": false
+    },
+    "originCoordLat": {
+     "type": "double",
+     "required": false
+    },
+    "originCoordLong": {
+     "type": "double",
+     "required": false
+    },
+    "originCoordName": {
+     "type": "string",
+     "required": false
+    },
+    "originCoordType": {
+     "type": "string",
+     "required": false,
+     "options": [
+      "A",
+      "ALL",
+      "C",
+      "P",
+      "S"
+     ]
+    },
+    "destId": {
+     "type": "string",
+     "required": false
+    },
+    "destExtId": {
+     "type": "string",
+     "required": false
+    },
+    "destCoordLat": {
+     "type": "double",
+     "required": false
+    },
+    "destCoordLong": {
+     "type": "double",
+     "required": false
+    },
+    "destCoordName": {
+     "type": "string",
+     "required": false
+    },
+    "destCoordType": {
+     "type": "string",
+     "required": false,
+     "options": [
+      "A",
+      "ALL",
+      "C",
+      "P",
+      "S"
+     ]
+    },
+    "via": {
+     "type": "string",
+     "required": false
+    },
+    "viaId": {
+     "type": "string",
+     "required": false
+    },
+    "viaWaitTime": {
+     "type": "int",
+     "required": false,
+     "default": "0"
+    },
+    "avoid": {
+     "type": "string",
+     "required": false
+    },
+    "avoidId": {
+     "type": "string",
+     "required": false
+    },
+    "viaGis": {
+     "type": "string",
+     "required": false
+    },
+    "changeTimePercent": {
+     "type": "int",
+     "required": false,
+     "default": "100"
+    },
+    "minChangeTime": {
+     "type": "int",
+     "required": false
+    },
+    "maxChangeTime": {
+     "type": "int",
+     "required": false
+    },
+    "addChangeTime": {
+     "type": "int",
+     "required": false
+    },
+    "maxChange": {
+     "type": "int",
+     "required": false
+    },
+    "date": {
+     "type": "string",
+     "required": false
+    },
+    "time": {
+     "type": "string",
+     "required": false
+    },
+    "searchForArrival": {
+     "type": "int",
+     "required": false,
+     "default": "false"
+    },
+    "numF": {
+     "type": "int",
+     "required": false,
+     "default": "5"
+    },
+    "numB": {
+     "type": "int",
+     "required": false,
+     "default": "0"
+    },
+    "context": {
+     "type": "string",
+     "required": false
+    },
+    "poly": {
+     "type": "int",
+     "required": false,
+     "default": "false"
+    },
+    "polyEnc": {
+     "type": "string",
+     "required": false,
+     "default": "N"
+    },
+    "passlist": {
+     "type": "int",
+     "required": false,
+     "default": "false"
+    },
+    "products": {
+     "type": "int",
+     "required": false
+    },
+    "operators": {
+     "type": "string",
+     "required": false
+    },
+    "categories": {
+     "type": "string",
+     "required": false
+    },
+    "categoryFlags": {
+     "type": "string",
+     "required": false
+    },
+    "attributes": {
+     "type": "string",
+     "required": false
+    },
+    "sattributes": {
+     "type": "string",
+     "required": false
+    },
+    "fattributes": {
+     "type": "string",
+     "required": false
+    },
+    "lines": {
+     "type": "string",
+     "required": false
+    },
+    "lineids": {
+     "type": "string",
+     "required": false
+    },
+    "globallineids": {
+     "type": "string",
+     "required": false
+    },
+    "avoidPaths": {
+     "type": "string",
+     "required": false
+    },
+    "originWalk": {
+     "type": "string",
+     "required": false
+    },
+    "originBike": {
+     "type": "string",
+     "required": false
+    },
+    "originCar": {
+     "type": "string",
+     "required": false
+    },
+    "originTaxi": {
+     "type": "string",
+     "required": false
+    },
+    "originPark": {
+     "type": "string",
+     "required": false
+    },
+    "originMeta": {
+     "type": "string",
+     "required": false
+    },
+    "destWalk": {
+     "type": "string",
+     "required": false
+    },
+    "destBike": {
+     "type": "string",
+     "required": false
+    },
+    "destCar": {
+     "type": "string",
+     "required": false
+    },
+    "destTaxi": {
+     "type": "string",
+     "required": false
+    },
+    "destPark": {
+     "type": "string",
+     "required": false
+    },
+    "destMeta": {
+     "type": "string",
+     "required": false
+    },
+    "totalWalk": {
+     "type": "string",
+     "required": false
+    },
+    "totalBike": {
+     "type": "string",
+     "required": false
+    },
+    "totalCar": {
+     "type": "string",
+     "required": false
+    },
+    "totalTaxi": {
+     "type": "string",
+     "required": false
+    },
+    "totalMeta": {
+     "type": "string",
+     "required": false
+    },
+    "gisProducts": {
+     "type": "string",
+     "required": false
+    },
+    "includeIv": {
+     "type": "int",
+     "required": false,
+     "default": "false"
+    },
+    "ivOnly": {
+     "type": "int",
+     "required": false,
+     "default": "false"
+    },
+    "includeDrt": {
+     "type": "int",
+     "required": false,
+     "default": "true"
+    },
+    "mobilityProfile": {
+     "type": "string",
+     "required": false
+    },
+    "bikeCarriage": {
+     "type": "int",
+     "required": false,
+     "default": "false"
+    },
+    "bikeCarriageType": {
+     "type": "string",
+     "required": false
+    },
+    "sleepingCar": {
+     "type": "int",
+     "required": false,
+     "default": "false"
+    },
+    "couchetteCoach": {
+     "type": "int",
+     "required": false,
+     "default": "false"
+    },
+    "showPassingPoints": {
+     "type": "int",
+     "required": false,
+     "default": "false"
+    },
+    "baim": {
+     "type": "int",
+     "required": false,
+     "default": "false"
+    },
+    "eco": {
+     "type": "int",
+     "required": false,
+     "default": "false"
+    },
+    "ecoCmp": {
+     "type": "int",
+     "required": false,
+     "default": "false"
+    },
+    "ecoParams": {
+     "type": "string",
+     "required": false
+    },
+    "rtMode": {
+     "type": "string",
+     "required": false,
+     "options": [
+      "FULL",
+      "INFOS",
+      "OFF",
+      "REALTIME",
+      "SERVER_DEFAULT"
+     ]
+    },
+    "unsharp": {
+     "type": "int",
+     "required": false,
+     "default": "false"
+    },
+    "trainFilter": {
+     "type": "string",
+     "required": false
+    },
+    "economic": {
+     "type": "int",
+     "required": false,
+     "default": "false"
+    },
+    "allowFootpathEquivalences": {
+     "type": "int",
+     "required": false,
+     "default": "true"
+    },
+    "groupFilter": {
+     "type": "string",
+     "required": false
+    },
+    "blockingList": {
+     "type": "string",
+     "required": false
+    },
+    "blockedEdges": {
+     "type": "string",
+     "required": false
+    },
+    "trainComposition": {
+     "type": "int",
+     "required": false,
+     "default": "false"
+    },
+    "includeEarlier": {
+     "type": "int",
+     "required": false,
+     "default": "false"
+    },
+    "withICTAlternatives": {
+     "type": "int",
+     "required": false,
+     "default": "false"
+    },
+    "tariff": {
+     "type": "int",
+     "required": false
+    },
+    "trafficMessages": {
+     "type": "int",
+     "required": false
+    },
+    "travellerProfileData": {
+     "type": "string",
+     "required": false
+    },
+    "withFreq": {
+     "type": "int",
+     "required": false,
+     "default": "true"
+    },
+    "withJourneyBoundaryPoints": {
+     "type": "int",
+     "required": false,
+     "default": "false"
+    }
+   },
+   "responses": [
+    "TripList"
+   ]
+  }
+ }
+}

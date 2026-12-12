@@ -1,0 +1,606 @@
+---
+name: Test
+
+# All tests run against recorded fixtures and the simulator. Only the job live,
+# a small smoke test, talks to the real RMV API and has the access key.
+#
+# The boarding-gate job queues the runs of pull requests and main, pull requests
+# first, and rebases branches that are behind main. A workflow-wide concurrency
+# group is not used for this because GitHub keeps only one pending run per group
+# and cancels the others.
+#
+# Pull requests from forks get no secrets. They skip the wait and run the jobs
+# right away.
+
+on:
+  pull_request:
+    branches:
+      - main
+  push:
+    branches:
+      - main
+
+permissions: {}
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  # Every job waits for its turn, so the waiting runs of all open pull requests
+  # don't take the runners at once; most of them are tested again after a
+  # rebase anyway. A skipped job fails the required job, so the jobs run even
+  # if boarding-gate failed and fail in their first step.
+  boarding-gate:
+    name: Queue
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    permissions:
+      actions: read
+      contents: write # lock refs under refs/boarding-gate/
+      pull-requests: read # labels for label-weights
+      statuses: write # queue position as commit status
+    # Queue order, the concurrency group that cancels outdated waiting runs and
+    # the rebase of branches that are behind main: see
+    # https://github.com/udondan/boarding-gate#reusable-workflow
+    # The rebase needs OVERRIDE_TOKEN: pushes with github.token don't start new runs.
+    uses: udondan/boarding-gate/.github/workflows/boarding-gate.yml@v1
+    secrets:
+      update-token: ${{ secrets.OVERRIDE_TOKEN }}
+
+  # Pull requests run the build and the workflow checks only if
+  # files changed that they use. Pushes to main skip this job and always run
+  # everything. The tests only read files under crates/. qlty always runs: it
+  # lints every file, the docs as well.
+  changes:
+    needs: boarding-gate
+    if: ${{ !cancelled() && github.event_name == 'pull_request' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pull-requests: read # paths-filter lists the files of the pull request via the API
+    outputs:
+      codeql-actions: ${{ steps.filter.outputs.codeql-actions }}
+      codeql-python: ${{ steps.filter.outputs.codeql-python }}
+      codeql-rust: ${{ steps.filter.outputs.codeql-rust }}
+      code: ${{ steps.filter.outputs.code }}
+      actions: ${{ steps.filter.outputs.actions }}
+      docker: ${{ steps.filter.outputs.docker }}
+      tools: ${{ steps.filter.outputs.tools }}
+      live: ${{ steps.filter.outputs.live }}
+    steps:
+      - name: Check turn
+        if: needs.boarding-gate.result == 'failure' || needs.boarding-gate.result == 'cancelled'
+        run: exit 1
+
+      - uses: dorny/paths-filter@ceb8a2b8f2d89434be7ff52d3de7ec3738c5cc9d # v4.0.3
+        id: filter
+        with:
+          filters: |
+            codeql-actions:
+              - .github/workflows/**
+              - .github/actions/**
+              - '**/action.yml'
+              - '**/action.yaml'
+              - .github/workflows/codeql.yml
+              - .github/scripts/check-codeql-results.sh
+            codeql-python:
+              - '**/*.py'
+              - .github/workflows/codeql.yml
+              - .github/scripts/check-codeql-results.sh
+            codeql-rust:
+              - '**/*.rs'
+              - '**/Cargo.toml'
+              - Cargo.lock
+              - '**/build.rs'
+              - .cargo/**
+              - .github/workflows/codeql.yml
+              - .github/scripts/check-codeql-results.sh
+            code:
+              - crates/**
+              - Cargo.toml
+              - Cargo.lock
+              - clippy.toml
+              - codecov.yml
+              - .github/workflows/test.yml
+            actions:
+              - .github/**
+              - mise.toml
+              - scripts/relay.sh
+            docker:
+              - crates/**
+              - Cargo.toml
+              - Cargo.lock
+              - Dockerfile
+              - .dockerignore
+              - docker-mcp.yml
+              - mise.toml
+              - .github/workflows/test.yml
+            tools:
+              - crates/rmv/tests/data/mcp-tools.json
+              - mise.toml
+              - .github/workflows/test.yml
+            live:
+              - crates/hafas/src/**
+              - crates/rmv-core/src/**
+              - crates/rmv/src/**
+              - crates/*/Cargo.toml
+              - Cargo.toml
+              - Cargo.lock
+              - scripts/live-smoke.sh
+              - scripts/net-check.sh
+              - scripts/net-wait.sh
+              - scripts/relay.sh
+              - .github/workflows/test.yml
+
+  build:
+    needs: [boarding-gate, changes]
+    # Skipped if no code changed. The wait is skipped for forks.
+    if: ${{ !cancelled() && (needs.changes.result == 'skipped' || (needs.changes.result == 'success' && needs.changes.outputs.code == 'true')) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      id-token: write # Codecov upload via OIDC
+    steps:
+      - name: Check turn
+        if: needs.boarding-gate.result == 'failure' || needs.boarding-gate.result == 'cancelled'
+        run: exit 1
+
+      - name: Checkout code
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Install stable toolchain
+        run: |
+          rustup update stable
+          rustup default stable
+          rustup component add clippy rustfmt llvm-tools-preview
+
+      - name: Install cargo-llvm-cov
+        uses: taiki-e/install-action@9f78f439ff4ba5688fff80825994fe9316579347 # v2.90.17
+        with:
+          tool: cargo-llvm-cov
+
+      - name: Toolchain info
+        run: |
+          cargo --version --verbose
+          rustc --version
+          cargo clippy --version
+
+      - name: Rust dependency cache
+        uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          # Only main writes the cache. Pull requests restore it but don't add
+          # their own entries, which keeps the cache storage small.
+          save-if: ${{ github.ref == 'refs/heads/main' }}
+
+      # Lints the default features and all features.
+      - name: Lint
+        run: |
+          cargo fmt --all -- --check
+          cargo clippy --locked --workspace --all-targets -- -D warnings
+          cargo clippy --locked --workspace --all-targets --all-features -- -D warnings
+
+      - name: Test
+        run: cargo llvm-cov --locked --workspace --all-features --lcov --output-path lcov.info
+
+      # Coverage of main is uploaded by the Coverage workflow, without waiting
+      # in the queue.
+      - name: Upload coverage to Codecov
+        if: github.event_name == 'pull_request'
+        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
+        with:
+          use_oidc: true
+          fail_ci_if_error: false
+          files: lcov.info
+
+  # Codecov reports its checks asynchronously. This job waits for them, so the
+  # required job can depend on the coverage result.
+  coverage:
+    name: Coverage
+    runs-on: ubuntu-latest
+    needs: build
+    if: ${{ !cancelled() && github.event_name == 'pull_request' && needs.build.result == 'success' }}
+    timeout-minutes: 10
+    permissions:
+      checks: read
+    steps:
+      - name: Wait for Codecov
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          for _ in $(seq 30); do
+            checks=$(gh api --paginate --slurp "repos/$REPO/commits/$SHA/check-runs?per_page=100" | jq -c '
+              [.[].check_runs[] | select(.app.slug == "codecov" and (.name == "codecov/project" or .name == "codecov/patch"))]
+              | group_by(.name) | map(max_by(.id))')
+            if [[ $(jq '[.[] | select(.status == "completed")] | length' <<<"$checks") == 2 ]]; then
+              jq -r '.[] | "\(.name): \(.conclusion) (\(.output.title))"' <<<"$checks"
+              failed=$(jq -r '.[] | select(.conclusion != "success" and .conclusion != "neutral") | .name' <<<"$checks")
+              if [[ -n "$failed" ]]; then
+                echo "::error::Coverage check failed: ${failed//$'\n'/, }. Details are linked in the checks of this pull request."
+                exit 1
+              fi
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "::warning::Codecov didn't report within 5 minutes, coverage is not checked."
+
+  qlty:
+    needs: boarding-gate
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - name: Check turn
+        if: needs.boarding-gate.result == 'failure' || needs.boarding-gate.result == 'cancelled'
+        run: exit 1
+
+      - name: Checkout code
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+
+      - name: Install qlty
+        uses: qltysh/qlty-action/install@56bee2d751c94b7bd8de22f64c9b5f398048e13f # v2.8.1
+
+      - name: Lint via qlty plugins
+        run: qlty check --all
+
+      - name: Report code smells
+        if: github.event_name != 'pull_request'
+        run: qlty smells --all --no-snippets
+
+      - name: Report new code smells
+        if: github.event_name == 'pull_request'
+        run: qlty smells --upstream origin/main --no-snippets
+
+      - name: Fail on new code smells
+        if: github.event_name == 'pull_request'
+        run: |
+          count=$(qlty smells --upstream origin/main --json --quiet 2>/dev/null | jq length)
+          if [ "$count" -gt 0 ]; then
+            echo "::error::qlty found $count new code smell(s) compared to main"
+            exit 1
+          fi
+
+  actions:
+    needs: [boarding-gate, changes]
+    # Skipped if no workflow or tool version changed.
+    if: ${{ !cancelled() && (needs.changes.result == 'skipped' || (needs.changes.result == 'success' && needs.changes.outputs.actions == 'true')) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - name: Check turn
+        if: needs.boarding-gate.result == 'failure' || needs.boarding-gate.result == 'cancelled'
+        run: exit 1
+
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
+        with:
+          install_args: actionlint shellcheck zizmor
+
+      # Also runs shellcheck over every `run:` block.
+      - name: actionlint
+        run: actionlint
+
+      - name: zizmor
+        run: zizmor .
+        env:
+          GH_TOKEN: ${{ github.token }} # zizmor checks the actions online
+
+      # Renovate updates the version of cloudflared in scripts/relay.sh but
+      # not its checksum. The live job only uses it when www.rmv.de doesn't
+      # answer, so check it here.
+      - name: cloudflared checksum
+        run: scripts/relay.sh --check
+
+  # Scores the MCP tool definitions that clients see, from the golden file
+  # that the MCP tests keep up to date. Warnings fail the job.
+  tdqs:
+    name: Tool definitions
+    needs: [boarding-gate, changes]
+    # Skipped if neither the tools nor the tool version changed.
+    if: ${{ !cancelled() && (needs.changes.result == 'skipped' || (needs.changes.result == 'success' && needs.changes.outputs.tools == 'true')) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - name: Check turn
+        if: needs.boarding-gate.result == 'failure' || needs.boarding-gate.result == 'cancelled'
+        run: exit 1
+
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
+        with:
+          install_args: node npm:mcp-tdqs
+
+      - name: tdqs
+        run: |
+          status=0
+          tdqs lint --file crates/rmv/tests/data/mcp-tools.json --server-name rmv \
+            --fail-on warning --format markdown --output tdqs.md || status=$?
+          cat tdqs.md >> "$GITHUB_STEP_SUMMARY"
+          cat tdqs.md
+          exit "$status"
+
+  # Builds the image and runs it the way the Docker MCP Toolkit does, through
+  # a profile and the gateway. Needs no network and no access key: listing the
+  # tools sends no request.
+  docker:
+    name: Docker
+    needs: [boarding-gate, changes]
+    # Skipped if nothing changed that goes into the image.
+    if: ${{ !cancelled() && (needs.changes.result == 'skipped' || (needs.changes.result == 'success' && needs.changes.outputs.docker == 'true')) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    steps:
+      - name: Check turn
+        if: needs.boarding-gate.result == 'failure' || needs.boarding-gate.result == 'cancelled'
+        run: exit 1
+
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
+        with:
+          install_args: github:docker/mcp-gateway
+
+      - name: Install docker mcp plugin
+        run: |
+          mkdir -p ~/.docker/cli-plugins
+          ln -s "$(mise which docker-mcp)" ~/.docker/cli-plugins/docker-mcp
+          docker mcp version
+
+      # The image of a release is built from its binaries in publish.yml. This
+      # job only checks that the image starts and lists its tools, so an
+      # unoptimized musl build on the runner is enough. Built here and not in
+      # the Docker build, the dependencies come from the cache. aws-lc-rs needs
+      # musl-gcc.
+      - name: Install the toolchain
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y --no-install-recommends musl-tools
+          rustup update stable
+          rustup default stable
+          rustup target add x86_64-unknown-linux-musl
+
+      - name: Rust dependency cache
+        uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          key: docker-musl
+          # Only main writes the cache, as in the build job.
+          save-if: ${{ github.ref == 'refs/heads/main' }}
+
+      - name: Build the binary
+        run: |
+          cargo build --locked -p rmv --target x86_64-unknown-linux-musl
+          mkdir -p dist/amd64
+          cp target/x86_64-unknown-linux-musl/debug/rmv dist/amd64/rmv
+
+      - name: Build the image
+        run: docker build --build-arg BINARY=prebuilt -t udondan/rmv .
+
+      - name: Run the CLI in the image
+        run: |
+          docker run --rm udondan/rmv --version
+          docker run --rm udondan/rmv --help
+
+      - run: mise run docker-register ci
+
+      # The gateway only verifies signatures of images under mcp/, and finds
+      # the locally built image without pulling it.
+      - name: List tools through the gateway
+        run: |
+          docker mcp gateway run --profile ci --dry-run --verbose 2>&1 | tee gateway.log
+          grep -E "rmv: \(5 tools\)" gateway.log
+
+  # A smoke test against the real RMV API, production and latest/: six requests
+  # each (scripts/live-smoke.sh). It shows when the API changes under rmv, also
+  # for updates of dependencies. Every run costs requests of the quota of the
+  # access key, so it waits in the queue like the other jobs, runs only when
+  # the shipped code, the dependencies or the script changed, and not when the
+  # build failed. It is not part of required: the API can be down without a
+  # fault of rmv.
+  #
+  # The access key is the secret RMV_ACCESS_ID of the environment rmv-live. Only
+  # the smoke step gets it, never the build. Pull requests from forks get no
+  # secrets and are skipped. The runner may only reach the RMV API, the relay
+  # and what the checkout and the build need. The log only shows the checks and
+  # counts, no data of the API, and the script fails if an output holds the key.
+  #
+  # The relay (scripts/relay.sh) is a fallback for when the runner can't reach
+  # www.rmv.de. Its address and token are secrets of rmv-live, and Harden-Runner
+  # sends no telemetry for this job, so they don't show up anywhere.
+  live:
+    name: Smoke (${{ matrix.api }})
+    needs: [boarding-gate, changes, build]
+    if: >-
+      ${{ !cancelled()
+      && github.repository == 'udondan/rmv'
+      && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
+      && needs.build.result != 'failure'
+      && (needs.changes.result == 'skipped' || (needs.changes.result == 'success' && needs.changes.outputs.live == 'true')) }}
+    runs-on: ubuntu-latest
+    # Up to 60 minutes of them for the queue of a rerun.
+    timeout-minutes: 80
+    environment: rmv-live
+    permissions:
+      actions: read # the queue of a rerun reads the active runs
+      contents: write # the queue of a rerun takes a lock ref under refs/boarding-gate/
+      pull-requests: read # the queue of a rerun reads the labels for label-weights
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - api: production
+            base_url: https://www.rmv.de/hapi/
+          - api: latest
+            base_url: https://www.rmv.de/hapi/latest/
+    steps:
+      - name: Check turn
+        if: needs.boarding-gate.result == 'failure' || needs.boarding-gate.result == 'cancelled'
+        run: exit 1
+
+      - name: Harden the runner
+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
+        with:
+          egress-policy: block
+          disable-telemetry: true
+          allowed-endpoints: >
+            api.github.com:443
+            github.com:443
+            index.crates.io:443
+            static.crates.io:443
+            release-assets.githubusercontent.com:443
+            www.rmv.de:443
+            ${{ secrets.RELAY_HOST }}:443
+
+      # A rerun of failed jobs ("Re-run failed jobs") doesn't run the job Queue
+      # again, it keeps its result from the first attempt. Meanwhile another
+      # run can hold the turn, so a rerun waits for its turn here. Weights as
+      # in the reusable workflow, so all runs agree on the order.
+      - name: Queue the rerun
+        if: github.run_attempt > 1
+        uses: udondan/boarding-gate@v1
+        with:
+          workflow: test.yml
+          label-weights: |
+            urgent=10
+            autorelease: pending=-10
+            renovate=-5
+            dependencies=-5
+          no-pull-request-weight: -100
+          timeout-minutes: 60
+
+      - name: Checkout code
+        id: checkout
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Build
+        run: cargo build --locked -p rmv
+
+      # www.rmv.de sometimes accepts no connections from GitHub runners, for a
+      # minute up to many hours. These steps show the connection and wait about
+      # a minute until it answers (four attempts of at most 10 seconds, 30
+      # seconds of pauses), all without the key. If it doesn't, the job goes
+      # through the relay.
+      - name: Check the connection
+        run: scripts/net-check.sh
+
+      - name: Wait for www.rmv.de
+        id: direct
+        continue-on-error: true
+        env:
+          NET_WAIT_DELAYS: 0 10 20
+          NET_WAIT_TIMEOUT: 10
+        run: scripts/net-wait.sh
+
+      - name: Use the relay
+        if: steps.direct.outcome == 'failure'
+        env:
+          RELAY_HOST: ${{ secrets.RELAY_HOST }}
+          RELAY_ID: ${{ secrets.RELAY_ID }}
+          RELAY_SECRET: ${{ secrets.RELAY_SECRET }}
+        run: scripts/relay.sh
+
+      - name: Smoke test
+        env:
+          RMV_ACCESS_ID: ${{ secrets.RMV_ACCESS_ID }}
+          BASE_URL: ${{ matrix.base_url }}
+        run: scripts/live-smoke.sh target/debug/rmv "$BASE_URL"
+
+      # Needs the script from the checkout: a job that failed before it, for
+      # example in the queue of a rerun, has nothing to check.
+      - name: Check the connection again
+        if: failure() && steps.checkout.outcome == 'success'
+        run: scripts/net-check.sh
+
+  # Each analysis only runs if its files changed. Skipped if boarding-gate or changes failed or was
+  # cancelled; the required job fails on those anyway.
+  codeql:
+    needs: [boarding-gate, changes]
+    if: >-
+      ${{ !cancelled()
+      && needs.boarding-gate.result != 'failure' && needs.boarding-gate.result != 'cancelled'
+      && needs.changes.result != 'failure' && needs.changes.result != 'cancelled' }}
+    uses: $/.github/workflows/codeql.yml
+    with:
+      actions: ${{ needs.changes.result == 'skipped' || needs.changes.outputs.codeql-actions == 'true' }}
+      python: ${{ needs.changes.result == 'skipped' || needs.changes.outputs.codeql-python == 'true' }}
+      rust: ${{ needs.changes.result == 'skipped' || needs.changes.outputs.codeql-rust == 'true' }}
+    permissions:
+      contents: read
+      security-events: write # upload the results
+
+  # The only required status check. Every job must have run and succeeded: a
+  # skipped job must never let a PR become mergeable, least of all through
+  # automerge. Only these may be skipped:
+  # - coverage: on main and when build didn't succeed, which fails this job
+  #   anyway, or when build was skipped for lack of changes;
+  # - boarding-gate: for pull requests from forks;
+  # - changes: outside of pull requests;
+  # - build, actions, docker and tdqs: when changes found nothing they use.
+  # - codeql: only when boarding-gate or changes failed, which fails this job
+  #   anyway; its analyses skip themselves when their files didn't change.
+  required:
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    needs:
+      - actions
+      - boarding-gate
+      - build
+      - changes
+      - coverage
+      - docker
+      - qlty
+      - tdqs
+      - codeql
+    steps:
+      - name: Check that all jobs succeeded
+        env:
+          RESULTS: ${{ toJSON(needs) }}
+          FORK: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository }}
+          PULL_REQUEST: ${{ github.event_name == 'pull_request' }}
+        run: |
+          failed=$(echo "$RESULTS" | jq -r --argjson fork "$FORK" --argjson pr "$PULL_REQUEST" '
+            (.changes.outputs // {}) as $changed
+            | def may_skip:
+                .key == "coverage"
+                or .key == "codeql"
+                or (.key == "boarding-gate" and $fork)
+                or (.key == "changes" and ($pr | not))
+                or (.key == "build" and $pr and $changed.code == "false")
+                or (.key == "actions" and $pr and $changed.actions == "false")
+                or (.key == "docker" and $pr and $changed.docker == "false")
+                or (.key == "tdqs" and $pr and $changed.tools == "false");
+              to_entries[]
+              | select(.value.result != "success" and (.value.result != "skipped" or (may_skip | not)))
+              | "\(.key): \(.value.result)"')
+          if [ -n "$failed" ]; then
+            echo "::error::Not all jobs succeeded:"
+            echo "$failed"
+            exit 1
+          fi
+          echo 'Success'

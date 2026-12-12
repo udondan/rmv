@@ -1,0 +1,22 @@
+{
+  "extends": ["github>udondan/renovate-config"],
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": "Pin of the release-please-dedupe-changelog checkout in the Release Please workflow",
+      "managerFilePatterns": ["/^\\.github/workflows/release-please\\.yml$/"],
+      "matchStrings": [
+        "repository: (?<depName>udondan/release-please-dedupe-changelog)\\s+ref: (?<currentDigest>[0-9a-f]{40}) # (?<currentValue>v\\S+)"
+      ],
+      "datasourceTemplate": "github-tags"
+    },
+    {
+      "customType": "regex",
+      "description": "cloudflared in the relay script; the SHA256 next to it must be updated by hand (CI checks it)",
+      "managerFilePatterns": ["/^scripts/relay\\.sh$/"],
+      "matchStrings": ["\\nversion=(?<currentValue>\\d+\\.\\d+\\.\\d+)\\n"],
+      "depNameTemplate": "cloudflare/cloudflared",
+      "datasourceTemplate": "github-releases"
+    }
+  ]
+}

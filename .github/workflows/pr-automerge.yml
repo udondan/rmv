@@ -1,0 +1,27 @@
+---
+name: Automerge
+
+on:
+  # Doesn't check out or run code from the pull request, only turns on GitHub's auto-merge.
+  pull_request_target: # zizmor: ignore[dangerous-triggers]
+    types: [labeled]
+
+permissions: {}
+
+jobs:
+  automerge:
+    name: Enable auto-merge
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    # GitHub merges the pull request once every check the ruleset of main requires has
+    # passed, including "Codex review (main)", which arrives minutes after the tests.
+    # Waiting in a job would only burn runner minutes.
+    if: |
+      github.actor == 'udondan' &&
+      github.event.label.name == 'automerge'
+    steps:
+      - name: Enable auto-merge
+        env:
+          GH_TOKEN: ${{ secrets.OVERRIDE_TOKEN }}
+          PR: ${{ github.event.pull_request.number }}
+        run: gh pr merge "$PR" --auto --squash --delete-branch --repo "${GITHUB_REPOSITORY}"

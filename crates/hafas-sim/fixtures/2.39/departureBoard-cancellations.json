@@ -1,0 +1,1025 @@
+{
+ "Departure": [
+  {
+   "JourneyDetailRef": {
+    "ref": "2|#VN#1#ST#1795783910#PI#0#ZI#179619#TA#3#DA#281126#1S#3006101#1T#803#LS#3004647#LT#912#PU#80#RT#1#CA#S42#ZE#S2#ZB#      S2#PC#3#FR#3006101#FT#803#TO#3004647#TT#912#"
+   },
+   "JourneyStatus": "P",
+   "ProductAtStop": {
+    "icon": {
+     "foregroundColor": {
+      "r": 255,
+      "g": 255,
+      "b": 255,
+      "hex": "#FFFFFF"
+     },
+     "backgroundColor": {
+      "r": 0,
+      "g": 151,
+      "b": 87,
+      "hex": "#009757"
+     },
+     "res": "prod_comm_t"
+    },
+    "operatorInfo": {
+     "name": "DB Regio AG S-Bahn Rhein-Main",
+     "nameS": "DBR",
+     "nameN": "DBRSBRM",
+     "nameL": "DB Regio AG S-Bahn Rhein-Main",
+     "id": "2251"
+    },
+    "name": "S2",
+    "internalName": "      S2",
+    "displayNumber": "S2",
+    "num": "745",
+    "line": "S2",
+    "lineId": "de:rmv:00001315:",
+    "catOut": "S",
+    "catIn": "S42",
+    "catCode": "3",
+    "cls": "8",
+    "catOutS": "S42",
+    "catOutL": "S-Bahn",
+    "operatorCode": "DBR",
+    "operator": "DB Regio AG S-Bahn Rhein-Main",
+    "admin": "800528",
+    "matchId": "35221"
+   },
+   "Product": [
+    {
+     "icon": {
+      "foregroundColor": {
+       "r": 255,
+       "g": 255,
+       "b": 255,
+       "hex": "#FFFFFF"
+      },
+      "backgroundColor": {
+       "r": 0,
+       "g": 151,
+       "b": 87,
+       "hex": "#009757"
+      },
+      "res": "prod_comm_t"
+     },
+     "operatorInfo": {
+      "name": "DB Regio AG S-Bahn Rhein-Main",
+      "nameS": "DBR",
+      "nameN": "DBRSBRM",
+      "nameL": "DB Regio AG S-Bahn Rhein-Main",
+      "id": "2251"
+     },
+     "name": "S2",
+     "internalName": "      S2",
+     "displayNumber": "S2",
+     "num": "745",
+     "line": "S2",
+     "lineId": "de:rmv:00001315:",
+     "catOut": "S",
+     "catIn": "S42",
+     "catCode": "3",
+     "cls": "8",
+     "catOutS": "S42",
+     "catOutL": "S-Bahn",
+     "operatorCode": "DBR",
+     "operator": "DB Regio AG S-Bahn Rhein-Main",
+     "admin": "800528",
+     "routeIdxFrom": 11,
+     "routeIdxTo": 25,
+     "matchId": "35221"
+    }
+   ],
+   "Notes": {
+    "Note": [
+     {
+      "value": "Fahrzeuggebundene Einstiegshilfe vorhanden",
+      "key": "EH",
+      "type": "A",
+      "priority": 560,
+      "routeIdxFrom": 11,
+      "routeIdxTo": 25,
+      "txtN": "Fahrzeuggebundene Einstiegshilfe vorhanden"
+     },
+     {
+      "value": "Klimaanlage",
+      "key": "KL",
+      "type": "A",
+      "priority": 610,
+      "routeIdxFrom": 11,
+      "routeIdxTo": 25,
+      "txtN": "Klimaanlage"
+     },
+     {
+      "value": "Geringe Belegung",
+      "key": "text.occup.loc.max.11",
+      "type": "A",
+      "txtN": "Geringe Belegung"
+     }
+    ]
+   },
+   "Messages": {
+    "Message": [
+     {
+      "affectedStops": {
+       "StopLocation": [
+        {
+         "LocationNotes": {
+          "LocationNote": [
+           {
+            "value": "",
+            "key": "WS",
+            "type": "A",
+            "txtN": ""
+           },
+           {
+            "value": "",
+            "key": "IS",
+            "type": "A",
+            "txtN": ""
+           },
+           {
+            "value": "06439011",
+            "key": "GK",
+            "type": "I",
+            "txtN": "06439011"
+           }
+          ]
+         },
+         "altId": [
+          "de:06439:6101"
+         ],
+         "id": "A=1@O=Niedernhausen Bahnhof@X=8312316@Y=50159997@U=80@L=3006101@",
+         "extId": "3006101",
+         "name": "Niedernhausen Bahnhof",
+         "lon": 8.312316,
+         "lat": 50.159997,
+         "products": 204
+        },
+        {
+         "LocationNotes": {
+          "LocationNote": [
+           {
+            "value": "",
+            "key": "WS",
+            "type": "A",
+            "txtN": ""
+           },
+           {
+            "value": "",
+            "key": "IS",
+            "type": "A",
+            "txtN": ""
+           },
+           {
+            "value": "06438001",
+            "key": "GK",
+            "type": "I",
+            "txtN": "06438001"
+           }
+          ]
+         },
+         "altId": [
+          "de:06438:4647"
+         ],
+         "id": "A=1@O=Dietzenbach Bahnhof@X=8785059@Y=50008043@U=80@L=3004647@",
+         "extId": "3004647",
+         "name": "Dietzenbach Bahnhof",
+         "lon": 8.785059,
+         "lat": 50.008043,
+         "products": 72
+        }
+       ]
+      },
+      "validFromStop": {
+       "altId": [
+        "de:06439:6101"
+       ],
+       "name": "Niedernhausen Bahnhof",
+       "id": "A=1@O=Niedernhausen Bahnhof@X=8312316@Y=50159997@U=80@L=3006101@",
+       "extId": "3006101",
+       "routeIdx": 0,
+       "lon": 8.312316,
+       "lat": 50.159997
+      },
+      "validToStop": {
+       "altId": [
+        "de:06438:4647"
+       ],
+       "name": "Dietzenbach Bahnhof",
+       "id": "A=1@O=Dietzenbach Bahnhof@X=8785059@Y=50008043@U=80@L=3004647@",
+       "extId": "3004647",
+       "routeIdx": 25,
+       "lon": 8.785059,
+       "lat": 50.008043
+      },
+      "channel": [
+       {
+        "name": "TIMETABLE",
+        "validFromTime": "10:42:00",
+        "validFromDate": "2026-11-27",
+        "validToTime": "23:59:00",
+        "validToDate": "2026-12-13"
+       },
+       {
+        "name": "RSS",
+        "validFromTime": "10:42:00",
+        "validFromDate": "2026-11-27",
+        "validToTime": "23:59:00",
+        "validToDate": "2026-12-13"
+       },
+       {
+        "name": "MAP_CUSTOMER",
+        "validFromTime": "10:42:00",
+        "validFromDate": "2026-11-27",
+        "validToTime": "23:59:00",
+        "validToDate": "2026-12-13"
+       }
+      ],
+      "messageCategory": [
+       {
+        "id": 1,
+        "name": "Baumaßnahme"
+       }
+      ],
+      "id": "2165758",
+      "act": true,
+      "head": "S1, S2: Halt entfällt und Teilausfälle bis 13.12.",
+      "lead": "S1, S2: Halt entfällt und Teilausfälle bis 13.12.",
+      "text": "<b>Haltausfälle:</b><ul><li> S1, S2: Die Haupttakte halten in \"Frankfurt Griesheim Bahnhof\" nur stadtauswärts.</li><li> S1: Die Zwischentakte halten in \"Frankfurt Griesheim Bahnhof\" in beiden Richtungen (stadteinwärts an Gleis 3).</li></ul><b>Teilausfälle:</b><ul><li> S2: Die Zwischentakte verkehren nur zwischen \"Frankfurt-Höchst Bahnhof\" und \"Hofheim\".</li></ul><b>Grund:</b><ul><li> Bauarbeiten und Sperrung von Gleis 1 in Frankfurt-Griesheim.</li></ul>",
+      "company": "RMVU",
+      "category": "1",
+      "priority": 80,
+      "products": 8,
+      "icon": "him_gen_constr",
+      "routeIdxFrom": 0,
+      "routeIdxTo": 25,
+      "sTime": "10:30:00",
+      "sDate": "2026-11-27",
+      "eTime": "23:59:00",
+      "eDate": "2026-12-13",
+      "modTime": "10:42:58",
+      "modDate": "2026-11-27",
+      "dailyStartingAt": "00:00:00",
+      "dailyDuration": "PT23H59M0S"
+     }
+    ]
+   },
+   "altId": [
+    "de:06412:7010"
+   ],
+   "Occupancy": [
+    {
+     "name": "SECOND",
+     "raw": 11
+    }
+   ],
+   "platform": {
+    "type": "PL",
+    "text": "102"
+   },
+   "rtPlatform": {
+    "type": "PL",
+    "text": "102"
+   },
+   "name": "S2",
+   "type": "ST",
+   "stop": "Frankfurt (Main) Hauptbahnhof tief",
+   "stopid": "A=1@O=Frankfurt (Main) Hauptbahnhof tief@X=8662509@Y=50107167@U=80@L=3007010@",
+   "stopExtId": "3007010",
+   "lon": 8.662383,
+   "lat": 50.107275,
+   "prognosisType": "PROGNOSED",
+   "time": "08:40:00",
+   "date": "2026-11-28",
+   "track": "102",
+   "rtTime": "08:55:00",
+   "rtDate": "2026-11-28",
+   "rtTrack": "102",
+   "reachable": true,
+   "direction": "Dietzenbach Bahnhof",
+   "directionFlag": "1"
+  },
+  {
+   "JourneyDetailRef": {
+    "ref": "2|#VN#1#ST#1795783910#PI#0#ZI#36459#TA#0#DA#281126#1S#3001937#1T#830#LS#3001979#LT#859#PU#80#RT#1#CA#BTS#ZE#17#ZB#Tram 17 #PC#5#FR#3001937#FT#830#TO#3001979#TT#859#"
+   },
+   "JourneyStatus": "P",
+   "ProductAtStop": {
+    "icon": {
+     "foregroundColor": {
+      "r": 255,
+      "g": 255,
+      "b": 255,
+      "hex": "#FFFFFF"
+     },
+     "backgroundColor": {
+      "r": 224,
+      "g": 116,
+      "b": 0,
+      "hex": "#E07400"
+     },
+     "res": "prod_tram"
+    },
+    "operatorInfo": {
+     "name": "Stadtwerke Verkehrsgesellschaft Frankfurt",
+     "nameS": "VGF",
+     "nameN": "VGF",
+     "nameL": "Stadtwerke Verkehrsgesellschaft Frankfurt",
+     "id": "112"
+    },
+    "name": "Tram 17",
+    "internalName": "Tram 17 ",
+    "displayNumber": "17",
+    "num": "3868",
+    "line": "17",
+    "lineId": "de:rmv:00000820:",
+    "catOut": "Tram",
+    "catIn": "BTS",
+    "catCode": "5",
+    "cls": "32",
+    "catOutS": "BTS",
+    "catOutL": "Niederflurstraßenbahn",
+    "operatorCode": "VGF",
+    "operator": "Stadtwerke Verkehrsgesellschaft Frankfurt",
+    "admin": "TRAFBT",
+    "matchId": "170004"
+   },
+   "Product": [
+    {
+     "icon": {
+      "foregroundColor": {
+       "r": 255,
+       "g": 255,
+       "b": 255,
+       "hex": "#FFFFFF"
+      },
+      "backgroundColor": {
+       "r": 224,
+       "g": 116,
+       "b": 0,
+       "hex": "#E07400"
+      },
+      "res": "prod_tram"
+     },
+     "operatorInfo": {
+      "name": "Stadtwerke Verkehrsgesellschaft Frankfurt",
+      "nameS": "VGF",
+      "nameN": "VGF",
+      "nameL": "Stadtwerke Verkehrsgesellschaft Frankfurt",
+      "id": "112"
+     },
+     "name": "Tram 17",
+     "internalName": "Tram 17 ",
+     "displayNumber": "17",
+     "num": "3868",
+     "line": "17",
+     "lineId": "de:rmv:00000820:",
+     "catOut": "Tram",
+     "catIn": "BTS",
+     "catCode": "5",
+     "cls": "32",
+     "catOutS": "BTS",
+     "catOutL": "Niederflurstraßenbahn",
+     "operatorCode": "VGF",
+     "operator": "Stadtwerke Verkehrsgesellschaft Frankfurt",
+     "admin": "TRAFBT",
+     "routeIdxFrom": 7,
+     "routeIdxTo": 17,
+     "matchId": "170004"
+    }
+   ],
+   "Notes": {
+    "Note": [
+     {
+      "value": "Türen mit Mehrzweckfläche sind mit gelbem Balken über der Tür gekennzeichnet",
+      "key": "ql",
+      "type": "A",
+      "priority": 350,
+      "routeIdxFrom": 7,
+      "routeIdxTo": 17,
+      "txtN": "Türen mit Mehrzweckfläche sind mit gelbem Balken über der Tür gekennzeichnet"
+     },
+     {
+      "value": "170004",
+      "key": "FD",
+      "type": "I",
+      "routeIdxFrom": 7,
+      "routeIdxTo": 17,
+      "txtN": "170004"
+     },
+     {
+      "value": "Geringe Belegung",
+      "key": "text.occup.loc.max.11",
+      "type": "A",
+      "txtN": "Geringe Belegung"
+     }
+    ]
+   },
+   "altId": [
+    "de:06412:10"
+   ],
+   "Occupancy": [
+    {
+     "name": "SECOND",
+     "raw": 11
+    }
+   ],
+   "name": "Tram 17",
+   "type": "ST",
+   "stop": "Frankfurt (Main) Hauptbahnhof",
+   "stopid": "A=1@O=Frankfurt (Main) Hauptbahnhof@X=8663767@Y=50107158@U=80@L=3000010@",
+   "stopExtId": "3000010",
+   "lon": 8.663767,
+   "lat": 50.107158,
+   "prognosisType": "PROGNOSED",
+   "time": "08:44:00",
+   "date": "2026-11-28",
+   "rtTime": "08:46:00",
+   "rtDate": "2026-11-28",
+   "reachable": true,
+   "direction": "Frankfurt (Main) Rebstockbad",
+   "directionFlag": "2"
+  },
+  {
+   "JourneyDetailRef": {
+    "ref": "2|#VN#1#ST#1795783910#PI#0#ZI#37687#TA#2#DA#281126#1S#3001806#1T#840#LS#3000116#LT#920#PU#80#RT#1#CA#BTS#ZE#21#ZB#Tram 21 #PC#5#FR#3001806#FT#840#TO#3000116#TT#920#"
+   },
+   "JourneyStatus": "P",
+   "ProductAtStop": {
+    "icon": {
+     "foregroundColor": {
+      "r": 255,
+      "g": 255,
+      "b": 255,
+      "hex": "#FFFFFF"
+     },
+     "backgroundColor": {
+      "r": 224,
+      "g": 116,
+      "b": 0,
+      "hex": "#E07400"
+     },
+     "res": "prod_tram"
+    },
+    "operatorInfo": {
+     "name": "Stadtwerke Verkehrsgesellschaft Frankfurt",
+     "nameS": "VGF",
+     "nameN": "VGF",
+     "nameL": "Stadtwerke Verkehrsgesellschaft Frankfurt",
+     "id": "112"
+    },
+    "name": "Tram 21",
+    "internalName": "Tram 21 ",
+    "displayNumber": "21",
+    "num": "3238",
+    "line": "21",
+    "lineId": "de:rmv:00000824:",
+    "catOut": "Tram",
+    "catIn": "BTS",
+    "catCode": "5",
+    "cls": "32",
+    "catOutS": "BTS",
+    "catOutL": "Niederflurstraßenbahn",
+    "operatorCode": "VGF",
+    "operator": "Stadtwerke Verkehrsgesellschaft Frankfurt",
+    "admin": "TRAFBT",
+    "matchId": "210008"
+   },
+   "Product": [
+    {
+     "icon": {
+      "foregroundColor": {
+       "r": 255,
+       "g": 255,
+       "b": 255,
+       "hex": "#FFFFFF"
+      },
+      "backgroundColor": {
+       "r": 224,
+       "g": 116,
+       "b": 0,
+       "hex": "#E07400"
+      },
+      "res": "prod_tram"
+     },
+     "operatorInfo": {
+      "name": "Stadtwerke Verkehrsgesellschaft Frankfurt",
+      "nameS": "VGF",
+      "nameN": "VGF",
+      "nameL": "Stadtwerke Verkehrsgesellschaft Frankfurt",
+      "id": "112"
+     },
+     "name": "Tram 21",
+     "internalName": "Tram 21 ",
+     "displayNumber": "21",
+     "num": "3238",
+     "line": "21",
+     "lineId": "de:rmv:00000824:",
+     "catOut": "Tram",
+     "catIn": "BTS",
+     "catCode": "5",
+     "cls": "32",
+     "catOutS": "BTS",
+     "catOutL": "Niederflurstraßenbahn",
+     "operatorCode": "VGF",
+     "operator": "Stadtwerke Verkehrsgesellschaft Frankfurt",
+     "admin": "TRAFBT",
+     "routeIdxFrom": 10,
+     "routeIdxTo": 24,
+     "matchId": "210008"
+    }
+   ],
+   "Notes": {
+    "Note": [
+     {
+      "value": "Türen mit Mehrzweckfläche sind mit gelbem Balken über der Tür gekennzeichnet",
+      "key": "ql",
+      "type": "A",
+      "priority": 350,
+      "routeIdxFrom": 10,
+      "routeIdxTo": 24,
+      "txtN": "Türen mit Mehrzweckfläche sind mit gelbem Balken über der Tür gekennzeichnet"
+     },
+     {
+      "value": "210008",
+      "key": "FD",
+      "type": "I",
+      "routeIdxFrom": 10,
+      "routeIdxTo": 24,
+      "txtN": "210008"
+     },
+     {
+      "value": "Geringe Belegung",
+      "key": "text.occup.loc.max.11",
+      "type": "A",
+      "txtN": "Geringe Belegung"
+     }
+    ]
+   },
+   "altId": [
+    "de:06412:10"
+   ],
+   "Occupancy": [
+    {
+     "name": "SECOND",
+     "raw": 11
+    }
+   ],
+   "name": "Tram 21",
+   "type": "ST",
+   "stop": "Frankfurt (Main) Hauptbahnhof",
+   "stopid": "A=1@O=Frankfurt (Main) Hauptbahnhof@X=8663767@Y=50107158@U=80@L=3000010@",
+   "stopExtId": "3000010",
+   "lon": 8.663767,
+   "lat": 50.107158,
+   "time": "08:58:00",
+   "date": "2026-11-28",
+   "cancelled": true,
+   "reachable": false,
+   "direction": "Frankfurt (Main) Nied Kirche",
+   "directionFlag": "2",
+   "rtCnclDataSourceType": "VDV"
+  },
+  {
+   "JourneyDetailRef": {
+    "ref": "2|#VN#1#ST#1795783910#PI#0#ZI#36464#TA#0#DA#281126#1S#3001937#1T#910#LS#3001979#LT#939#PU#80#RT#1#CA#BTH#ZE#17#ZB#Tram 17 #PC#5#FR#3001937#FT#910#TO#3001979#TT#939#"
+   },
+   "JourneyStatus": "P",
+   "ProductAtStop": {
+    "icon": {
+     "foregroundColor": {
+      "r": 255,
+      "g": 255,
+      "b": 255,
+      "hex": "#FFFFFF"
+     },
+     "backgroundColor": {
+      "r": 224,
+      "g": 116,
+      "b": 0,
+      "hex": "#E07400"
+     },
+     "res": "prod_tram"
+    },
+    "operatorInfo": {
+     "name": "Stadtwerke Verkehrsgesellschaft Frankfurt",
+     "nameS": "VGF",
+     "nameN": "VGF",
+     "nameL": "Stadtwerke Verkehrsgesellschaft Frankfurt",
+     "id": "112"
+    },
+    "name": "Tram 17",
+    "internalName": "Tram 17 ",
+    "displayNumber": "17",
+    "num": "3864",
+    "line": "17",
+    "lineId": "de:rmv:00000820:",
+    "catOut": "Tram",
+    "catIn": "BTH",
+    "catCode": "5",
+    "cls": "32",
+    "catOutS": "BTH",
+    "catOutL": "Hochflurstraßenbahn",
+    "operatorCode": "VGF",
+    "operator": "Stadtwerke Verkehrsgesellschaft Frankfurt",
+    "admin": "TRAFBT",
+    "matchId": "170008"
+   },
+   "Product": [
+    {
+     "icon": {
+      "foregroundColor": {
+       "r": 255,
+       "g": 255,
+       "b": 255,
+       "hex": "#FFFFFF"
+      },
+      "backgroundColor": {
+       "r": 224,
+       "g": 116,
+       "b": 0,
+       "hex": "#E07400"
+      },
+      "res": "prod_tram"
+     },
+     "operatorInfo": {
+      "name": "Stadtwerke Verkehrsgesellschaft Frankfurt",
+      "nameS": "VGF",
+      "nameN": "VGF",
+      "nameL": "Stadtwerke Verkehrsgesellschaft Frankfurt",
+      "id": "112"
+     },
+     "name": "Tram 17",
+     "internalName": "Tram 17 ",
+     "displayNumber": "17",
+     "num": "3864",
+     "line": "17",
+     "lineId": "de:rmv:00000820:",
+     "catOut": "Tram",
+     "catIn": "BTH",
+     "catCode": "5",
+     "cls": "32",
+     "catOutS": "BTH",
+     "catOutL": "Hochflurstraßenbahn",
+     "operatorCode": "VGF",
+     "operator": "Stadtwerke Verkehrsgesellschaft Frankfurt",
+     "admin": "TRAFBT",
+     "routeIdxFrom": 7,
+     "routeIdxTo": 17,
+     "matchId": "170008"
+    }
+   ],
+   "Notes": {
+    "Note": [
+     {
+      "value": "Hochflurstraßenbahn",
+      "key": "qn",
+      "type": "A",
+      "priority": 0,
+      "routeIdxFrom": 7,
+      "routeIdxTo": 17,
+      "txtN": "Hochflurstraßenbahn"
+     },
+     {
+      "value": "170008",
+      "key": "FD",
+      "type": "I",
+      "routeIdxFrom": 7,
+      "routeIdxTo": 17,
+      "txtN": "170008"
+     },
+     {
+      "value": "Geringe Belegung",
+      "key": "text.occup.loc.max.11",
+      "type": "A",
+      "txtN": "Geringe Belegung"
+     }
+    ]
+   },
+   "altId": [
+    "de:06412:10"
+   ],
+   "Occupancy": [
+    {
+     "name": "SECOND",
+     "raw": 11
+    }
+   ],
+   "name": "Tram 17",
+   "type": "ST",
+   "stop": "Frankfurt (Main) Hauptbahnhof",
+   "stopid": "A=1@O=Frankfurt (Main) Hauptbahnhof@X=8663767@Y=50107158@U=80@L=3000010@",
+   "stopExtId": "3000010",
+   "lon": 8.663767,
+   "lat": 50.107158,
+   "time": "09:24:00",
+   "date": "2026-11-28",
+   "cancelled": true,
+   "reachable": false,
+   "direction": "Frankfurt (Main) Rebstockbad",
+   "directionFlag": "2",
+   "rtCnclDataSourceType": "VDV"
+  },
+  {
+   "JourneyDetailRef": {
+    "ref": "2|#VN#1#ST#1795783910#PI#0#ZI#462436#TA#1#DA#281126#1S#3001545#1T#935#LS#3001201#LT#948#PU#80#RT#1#CA#BU5#ZE#U4#ZB#      U4#PC#4#FR#3001545#FT#935#TO#3001201#TT#948#"
+   },
+   "JourneyStatus": "P",
+   "ProductAtStop": {
+    "icon": {
+     "foregroundColor": {
+      "r": 255,
+      "g": 255,
+      "b": 255,
+      "hex": "#FFFFFF"
+     },
+     "backgroundColor": {
+      "r": 0,
+      "g": 101,
+      "b": 174,
+      "hex": "#0065AE"
+     },
+     "res": "prod_sub_t"
+    },
+    "operatorInfo": {
+     "name": "Stadtwerke Verkehrsgesellschaft Frankfurt",
+     "nameS": "VGF",
+     "nameN": "VGF",
+     "nameL": "Stadtwerke Verkehrsgesellschaft Frankfurt",
+     "id": "112"
+    },
+    "name": "U4",
+    "internalName": "      U4",
+    "displayNumber": "U4",
+    "num": "7002",
+    "line": "U4",
+    "lineId": "de:rmv:00000899:",
+    "catOut": "U-Bahn",
+    "catIn": "BU5",
+    "catCode": "4",
+    "cls": "16",
+    "catOutS": "BU5",
+    "catOutL": "U-Bahn",
+    "operatorCode": "VGF",
+    "operator": "Stadtwerke Verkehrsgesellschaft Frankfurt",
+    "admin": "TRAFBU",
+    "matchId": "40005"
+   },
+   "Product": [
+    {
+     "icon": {
+      "foregroundColor": {
+       "r": 255,
+       "g": 255,
+       "b": 255,
+       "hex": "#FFFFFF"
+      },
+      "backgroundColor": {
+       "r": 0,
+       "g": 101,
+       "b": 174,
+       "hex": "#0065AE"
+      },
+      "res": "prod_sub_t"
+     },
+     "operatorInfo": {
+      "name": "Stadtwerke Verkehrsgesellschaft Frankfurt",
+      "nameS": "VGF",
+      "nameN": "VGF",
+      "nameL": "Stadtwerke Verkehrsgesellschaft Frankfurt",
+      "id": "112"
+     },
+     "name": "U4",
+     "internalName": "      U4",
+     "displayNumber": "U4",
+     "num": "7002",
+     "line": "U4",
+     "lineId": "de:rmv:00000899:",
+     "catOut": "U-Bahn",
+     "catIn": "BU5",
+     "catCode": "4",
+     "cls": "16",
+     "catOutS": "BU5",
+     "catOutL": "U-Bahn",
+     "operatorCode": "VGF",
+     "operator": "Stadtwerke Verkehrsgesellschaft Frankfurt",
+     "admin": "TRAFBU",
+     "routeIdxFrom": 7,
+     "routeIdxTo": 9,
+     "matchId": "40005"
+    }
+   ],
+   "Notes": {
+    "Note": [
+     {
+      "value": "40005",
+      "key": "FD",
+      "type": "I",
+      "routeIdxFrom": 7,
+      "routeIdxTo": 9,
+      "txtN": "40005"
+     },
+     {
+      "value": "2. Klasse: Geringe Belegung",
+      "key": "text.occup.jny.2nd.11",
+      "type": "A",
+      "txtN": "2. Klasse: Geringe Belegung"
+     },
+     {
+      "value": "Geringe Belegung",
+      "key": "text.occup.loc.max.11",
+      "type": "A",
+      "txtN": "Geringe Belegung"
+     }
+    ]
+   },
+   "Messages": {
+    "Message": [
+     {
+      "affectedStops": {
+       "StopLocation": [
+        {
+         "LocationNotes": {
+          "LocationNote": [
+           {
+            "value": "",
+            "key": "WS",
+            "type": "A",
+            "txtN": ""
+           },
+           {
+            "value": "",
+            "key": "V0",
+            "type": "A",
+            "txtN": ""
+           },
+           {
+            "value": "06412000",
+            "key": "GK",
+            "type": "I",
+            "txtN": "06412000"
+           }
+          ]
+         },
+         "altId": [
+          "de:06412:1545"
+         ],
+         "id": "A=1@O=Frankfurt (Main) Seckbacher Landstraße@X=8711887@Y=50134513@U=80@L=3001545@",
+         "extId": "3001545",
+         "name": "Frankfurt (Main) Seckbacher Landstraße",
+         "lon": 8.711887,
+         "lat": 50.134513,
+         "products": 80
+        },
+        {
+         "LocationNotes": {
+          "LocationNote": [
+           {
+            "value": "",
+            "key": "WS",
+            "type": "A",
+            "txtN": ""
+           },
+           {
+            "value": "",
+            "key": "V0",
+            "type": "A",
+            "txtN": ""
+           },
+           {
+            "value": "06412000",
+            "key": "GK",
+            "type": "I",
+            "txtN": "06412000"
+           }
+          ]
+         },
+         "altId": [
+          "de:06412:1201"
+         ],
+         "id": "A=1@O=Frankfurt (Main) Bockenheimer Warte@X=8653924@Y=50119950@U=80@L=3001201@",
+         "extId": "3001201",
+         "name": "Frankfurt (Main) Bockenheimer Warte",
+         "lon": 8.653924,
+         "lat": 50.11995,
+         "products": 112
+        }
+       ]
+      },
+      "validFromStop": {
+       "altId": [
+        "de:06412:1545"
+       ],
+       "name": "Frankfurt (Main) Seckbacher Landstraße",
+       "id": "A=1@O=Frankfurt (Main) Seckbacher Landstraße@X=8711887@Y=50134513@U=80@L=3001545@",
+       "extId": "3001545",
+       "routeIdx": 0,
+       "lon": 8.711887,
+       "lat": 50.134513
+      },
+      "validToStop": {
+       "altId": [
+        "de:06412:1201"
+       ],
+       "name": "Frankfurt (Main) Bockenheimer Warte",
+       "id": "A=1@O=Frankfurt (Main) Bockenheimer Warte@X=8653924@Y=50119950@U=80@L=3001201@",
+       "extId": "3001201",
+       "routeIdx": 9,
+       "lon": 8.653924,
+       "lat": 50.11995
+      },
+      "channel": [
+       {
+        "name": "TIMETABLE",
+        "validFromTime": "16:54:00",
+        "validFromDate": "2026-11-20",
+        "validToTime": "23:59:00",
+        "validToDate": "2026-12-22"
+       },
+       {
+        "name": "RSS",
+        "validFromTime": "16:54:00",
+        "validFromDate": "2026-11-20",
+        "validToTime": "23:59:00",
+        "validToDate": "2026-12-22"
+       },
+       {
+        "name": "MAP_CUSTOMER",
+        "validFromTime": "16:54:00",
+        "validFromDate": "2026-11-20",
+        "validToTime": "23:59:00",
+        "validToDate": "2026-12-22"
+       }
+      ],
+      "messageCategory": [
+       {
+        "id": 0,
+        "name": "Information"
+       }
+      ],
+      "id": "2165642",
+      "act": true,
+      "head": "Frankfurt: U3, U4, U6, U8 - Zusatzfahrten, längere Züge",
+      "lead": "Frankfurt: U3, U4, U6, U8 - Zusatzfahrten, längere Züge",
+      "text": "<b>Zusatzfahrten:</b><br><ul><li>U4 - 13.12. und 20.12., jeweils ca. 11:00 bis 21:00 Uhr - 5-Minuten-Takt zwischen \"Bockenheimer Warte\" und \"Seckbacher Landstraße\"</li></ul><b>Längere Züge:</b><br><ul><li>U3 - am 28.11., 05.12. und 12.12., jeweils von circa 09:00 bis 21:00 Uhr</li><li>U4 - am 28.11., 05.12. und 12.12., jeweils von Betriebsbeginn bis circa 01:00 Uhr des Folgetages, sowie am 29.11. und 06.12. ganztägig</li><li>U6 - am 28.11., 05.12. und 12.12., jeweils von Betriebsbeginn bis circa 21:00 Uhr</li><li>U8 - am 28.11., 05.12. und 12.12., jeweils von circa 09:00 bis 21:00 Uhr</li></ul><b>Grund:</b><ul><li>Frankfurter Weihnachtsmarkt</li></ul><br>",
+      "company": "RMVU",
+      "category": "0",
+      "priority": 90,
+      "products": 16,
+      "icon": "him_gen_info",
+      "routeIdxFrom": 0,
+      "routeIdxTo": 9,
+      "sTime": "04:00:00",
+      "sDate": "2026-11-23",
+      "eTime": "23:59:00",
+      "eDate": "2026-12-22",
+      "modTime": "17:07:53",
+      "modDate": "2026-11-20",
+      "dailyStartingAt": "00:00:00",
+      "dailyDuration": "PT23H59M0S"
+     }
+    ]
+   },
+   "altId": [
+    "de:06412:10"
+   ],
+   "Occupancy": [
+    {
+     "name": "SECOND",
+     "raw": 11
+    }
+   ],
+   "name": "U4",
+   "type": "ST",
+   "stop": "Frankfurt (Main) Hauptbahnhof",
+   "stopid": "A=1@O=Frankfurt (Main) Hauptbahnhof@X=8663767@Y=50107158@U=80@L=3000010@",
+   "stopExtId": "3000010",
+   "lon": 8.663767,
+   "lat": 50.107158,
+   "prognosisType": "PROGNOSED",
+   "time": "09:45:00",
+   "date": "2026-11-28",
+   "rtTime": "09:45:00",
+   "rtDate": "2026-11-28",
+   "reachable": true,
+   "direction": "Frankfurt (Main) Bockenheimer Warte",
+   "directionFlag": "2"
+  }
+ ],
+ "TechnicalMessages": {
+  "TechnicalMessage": [
+   {
+    "value": "2026-11-28 08:45:28",
+    "key": "requestTime"
+   },
+   {
+    "value": "ttp=17044#17421 pplanid0=1795783910 plancode0=zf50o pplanid1=1716290195 pplanid2=1795789432 pplanid3=1794462841 planid=1795783910 planid0=1795783910 planid_adr=1716290195 plancode_adr=n4b9x planid_poi=1795789432 plancode_poi=zf992 planid_lmk=1794462841 plancode_lmk=ynuob srvv=5.45.RMV.X.I.JPL.7.2.1.00 (customer/hcurmv/release/26.3.0.0) [2026-08-13] tlibv=TRFVER: rel/hessen/4.00.2 2026-08-13 11:01:35 +0200 RMV/NVV_TARIF | RMV-TRK: 4.5.1 + NVV_TARIF v2 + Relay_EnrichmentProxy v1 tdatv=45|46 tdatsv=4502-20260424_1556|4601-20261111_1707 tarttp0=16785#17148 tarttp1=17149#17512 jno=1",
+    "key": "backendInfo"
+   }
+  ]
+ },
+ "serverVersion": "2.39.1",
+ "dialectVersion": "2.39",
+ "planRtTs": "2026-11-28T08:45:04.000+01:00",
+ "requestId": "xn66dqw84wwg8k4k"
+}

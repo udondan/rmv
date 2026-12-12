@@ -1,0 +1,78 @@
+---
+name: Schema
+
+# Fetches the XSD and the WADLs of the RMV API once a week, production and
+# latest/, and opens a pull request if their extract in crates/hafas/schema/
+# changed. The drift test of that pull request shows whether the client still
+# matches. The schema is public: this needs no access key. The job only uses
+# the environment rmv-live for the secrets of the relay (scripts/relay.sh).
+
+on:
+  schedule:
+    - cron: "17 5 * * 1"
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: schema
+  cancel-in-progress: false
+
+jobs:
+  update:
+    if: github.repository == 'udondan/rmv'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: rmv-live
+    permissions:
+      contents: read # the pull request is created with OVERRIDE_TOKEN
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      # www.rmv.de sometimes accepts no connections from GitHub runners. Wait
+      # about a minute for it as the smoke test does. If it doesn't answer, or
+      # stops answering during the download, fetch the schema through the relay.
+      - name: Wait for www.rmv.de
+        id: direct
+        continue-on-error: true
+        env:
+          NET_WAIT_DELAYS: 0 10 20
+          NET_WAIT_TIMEOUT: 10
+        run: scripts/net-wait.sh
+
+      - name: Fetch the schema
+        id: fetch
+        if: steps.direct.outcome == 'success'
+        continue-on-error: true
+        run: scripts/schema-update.sh
+
+      - name: Use the relay
+        id: relay
+        if: steps.direct.outcome == 'failure' || steps.fetch.outcome == 'failure'
+        env:
+          RELAY_HOST: ${{ secrets.RELAY_HOST }}
+          RELAY_ID: ${{ secrets.RELAY_ID }}
+          RELAY_SECRET: ${{ secrets.RELAY_SECRET }}
+        run: scripts/relay.sh
+
+      - name: Fetch the schema through the relay
+        if: steps.relay.outcome == 'success'
+        run: scripts/schema-update.sh
+
+      # With github.token the pull request would not start the tests.
+      - name: Open a pull request
+        uses: peter-evans/create-pull-request@3ffccacd46053766916f087ce41d627c0b8cf2d1 # v8.1.3
+        with:
+          token: ${{ secrets.OVERRIDE_TOKEN }}
+          branch: chore/schema-update
+          delete-branch: true
+          add-paths: crates/hafas/schema/
+          commit-message: "chore(hafas): update the API schema"
+          title: "chore(hafas): update the API schema"
+          body: |
+            The XSD or a WADL of the RMV API changed. This updates the extract in
+            `crates/hafas/schema/`. If the drift test fails, the client reads a
+            field, an enum value or a parameter that the schema no longer has.
