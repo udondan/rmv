@@ -18,7 +18,7 @@
 set -euo pipefail
 
 version=2026.12.1
-sha256=55a73f40dfac9bee4a3bde83d8e8ff9364ba35816c4921adca949dc4fb9ba3ef
+sha256=0b11d07d65a43a66da5f9a883a8defe8aa5da0d69b4cfcf461601cd32cbf7657
 
 dir=$(mktemp -d)
 bin="$dir/cloudflared"
