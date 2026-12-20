@@ -17,7 +17,7 @@
 # runs --check, so its pull request fails until the checksum matches.
 set -euo pipefail
 
-version=2026.12.1
+version=2026.12.2
 sha256=0b11d07d65a43a66da5f9a883a8defe8aa5da0d69b4cfcf461601cd32cbf7657
 
 dir=$(mktemp -d)
