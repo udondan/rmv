@@ -14,7 +14,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     # GitHub merges the pull request once every check the ruleset of main requires has
-    # passed, including "Codex review (main)", which arrives minutes after the tests.
+    # passed, including "review-loop/ready (main)", which arrives minutes after the tests.
     # Waiting in a job would only burn runner minutes.
     if: |
       github.actor == 'udondan' &&
