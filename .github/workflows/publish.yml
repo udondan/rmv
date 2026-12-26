@@ -247,7 +247,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           ARCHIVE: ${{ steps.pack.outputs.archive }}
         run: |
-          if [[ $(gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json isDraft --jq .isDraft) != true ]]; then
+          draft=$(gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json isDraft --jq .isDraft)
+          if [[ $draft == false ]]; then
             echo "::notice::Release $TAG is published already, its assets stay as they are."
             exit 0
           fi
@@ -292,7 +293,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if [[ $(gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json isDraft --jq .isDraft) != true ]]; then
+          draft=$(gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json isDraft --jq .isDraft)
+          if [[ $draft == false ]]; then
             echo "::notice::Release $TAG is published already, its assets stay as they are."
             exit 0
           fi
@@ -426,9 +428,10 @@ jobs:
     permissions:
       contents: read
     steps:
+      # The page of the workflow's revision: a tag from before DOCKERHUB.md
+      # has none.
       - uses: actions/checkout@v7
         with:
-          ref: ${{ inputs.tag }}
           persist-credentials: false
 
       - uses: peter-evans/dockerhub-description@1b9a80c056b620d92cedb9d9b5a223409c68ddfa # v5.0.0
@@ -466,7 +469,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           LATEST: ${{ startsWith(inputs.tag || github.ref_name, 'rmv-v') }}
         run: |
-          if [[ $(gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json isDraft --jq .isDraft) != true ]]; then
+          draft=$(gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json isDraft --jq .isDraft)
+          if [[ $draft == false ]]; then
             echo "::notice::Release $TAG is published already."
             exit 0
           fi
