@@ -8,7 +8,16 @@ name: Publish
 #
 # - Every tag publishes the crates whose versions are not on crates.io yet.
 # - rmv-v* also builds the binaries, signs their checksums, pushes the Docker
-#   image, updates the Homebrew formula and the entry in the MCP Registry.
+#   image and its Docker Hub description, updates the Homebrew formula and the
+#   entry in the MCP Registry.
+#
+# A run can be started by hand for an existing tag (input "tag"), with the
+# workflow of main: a run of a tag uses the workflow of that tag, so this is
+# how a fix of the workflow finishes a release whose run failed. Every step
+# skips what is published already: crates on crates.io, the image on Docker
+# Hub, assets of a published release, an unchanged Homebrew formula and the
+# version in the MCP Registry. A run for a release that is fully published
+# only sets the Docker Hub description again.
 #
 # Pull requests that change the release build everything without uploading,
 # publishing or signing anything.
@@ -32,13 +41,19 @@ on:
       - .dockerignore
       - crates/rmv/server.json
       - release-please-config.json
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Tag of the release to finish, e.g. rmv-v1.2.3
+        required: true
+        type: string
 
 permissions: {}
 
 env:
   CARGO_TERM_COLOR: always
   # Empty for pull requests: nothing is uploaded or published then.
-  TAG: ${{ github.ref_type == 'tag' && github.ref_name || '' }}
+  TAG: ${{ github.event_name != 'pull_request' && (inputs.tag || github.ref_name) || '' }}
   MCP_PUBLISHER_VERSION: v1.8.21
 
 defaults:
@@ -46,11 +61,32 @@ defaults:
     shell: bash
 
 jobs:
+  # A tag given by hand must be a release tag that exists. Every job depends
+  # on this one.
+  tag:
+    name: Tag
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - name: Check the tag
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [[ ! $TAG =~ ^(hafas|hafas-sim|rmv|rmv-core)-v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "::error::$TAG is not a release tag."
+            exit 1
+          fi
+          gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$TAG" --silent
+
   # crates.io accepts the crates from this workflow in the environment
   # crates-io (Trusted Publishing), so no token is stored in the repository.
   crates:
     name: crates.io
-    if: github.ref_type == 'tag'
+    needs: tag
+    if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     environment:
@@ -62,6 +98,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
+          ref: ${{ inputs.tag }}
           persist-credentials: false
 
       - run: rustup update stable && rustup default stable
@@ -76,6 +113,7 @@ jobs:
   # Checks on pull requests that all crates can be packaged together.
   crates-check:
     name: crates.io (check)
+    needs: tag
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
     timeout-minutes: 30
@@ -84,6 +122,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
+          ref: ${{ inputs.tag }}
           persist-credentials: false
 
       - run: rustup update stable && rustup default stable
@@ -92,7 +131,8 @@ jobs:
 
   binaries:
     name: Binary ${{ matrix.target }}
-    if: github.event_name == 'pull_request' || startsWith(github.ref_name, 'rmv-v')
+    needs: tag
+    if: github.event_name == 'pull_request' || startsWith(inputs.tag || github.ref_name, 'rmv-v')
     strategy:
       fail-fast: false
       matrix:
@@ -126,6 +166,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
+          ref: ${{ inputs.tag }}
           persist-credentials: false
 
       - name: Install the toolchain
@@ -199,6 +240,7 @@ jobs:
           path: ${{ steps.pack.outputs.archive }}
           if-no-files-found: error
 
+      # A published release is immutable and keeps the assets it has.
       - name: Attach to the draft release
         if: env.TAG != ''
         env:
@@ -206,8 +248,8 @@ jobs:
           ARCHIVE: ${{ steps.pack.outputs.archive }}
         run: |
           if [[ $(gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json isDraft --jq .isDraft) != true ]]; then
-            echo "::error::Release $TAG is published already; immutable releases take no more assets."
-            exit 1
+            echo "::notice::Release $TAG is published already, its assets stay as they are."
+            exit 0
           fi
           gh release upload "$TAG" "$ARCHIVE" --clobber --repo "$GITHUB_REPOSITORY"
 
@@ -249,16 +291,22 @@ jobs:
         if: env.TAG != ''
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release upload "$TAG" dist/SHA256SUMS.txt dist/SHA256SUMS.txt.asc --clobber --repo "$GITHUB_REPOSITORY"
+        run: |
+          if [[ $(gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json isDraft --jq .isDraft) != true ]]; then
+            echo "::notice::Release $TAG is published already, its assets stay as they are."
+            exit 0
+          fi
+          gh release upload "$TAG" dist/SHA256SUMS.txt dist/SHA256SUMS.txt.asc --clobber --repo "$GITHUB_REPOSITORY"
 
   # The image copies the musl binaries built above, so no Rust is compiled
   # under emulation. Docker Hub has no OIDC for personal accounts, so the push
   # uses an access token. It lives in the environment docker-hub, which only
-  # rmv-v* tags may use; pull requests build without it.
+  # rmv-v* tags and main (runs started by hand) may use; pull requests build
+  # without it.
   docker:
     name: Docker
     needs: binaries
-    environment: ${{ github.ref_type == 'tag' && 'docker-hub' || '' }}
+    environment: ${{ github.event_name != 'pull_request' && 'docker-hub' || '' }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     permissions:
@@ -267,6 +315,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
+          ref: ${{ inputs.tag }}
           persist-credentials: false
 
       - uses: actions/download-artifact@v8
@@ -294,25 +343,55 @@ jobs:
           username: ${{ vars.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
 
-      # Tag rmv-v1.2.3 → 1.2.3, 1.2, 1 and latest.
+      # Tag rmv-v1.2.3 → 1.2.3, 1.2, 1 and latest, from the tag name, so that
+      # runs started by hand get them too.
+      - name: Version of the image
+        id: version
+        if: env.TAG != ''
+        run: |
+          version=${TAG#rmv-v}
+          {
+            echo "version=$version"
+            echo "minor=${version%.*}"
+            echo "major=${version%%.*}"
+          } >>"$GITHUB_OUTPUT"
+
+      # Version tags on Docker Hub are immutable. When a run is repeated after
+      # the push, the image is taken as it is and only signed and run again.
+      - name: Look for the image on Docker Hub
+        id: existing
+        if: env.TAG != ''
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          if manifest=$(docker buildx imagetools inspect "udondan/rmv:$VERSION" --format '{{json .Manifest}}' 2>/dev/null); then
+            digest=$(jq -r .digest <<<"$manifest")
+            echo "::notice::udondan/rmv:$VERSION exists already ($digest), the push is skipped."
+            echo "digest=$digest" >>"$GITHUB_OUTPUT"
+          fi
+
       - id: meta
+        if: steps.existing.outputs.digest == ''
         uses: docker/metadata-action@dc802804100637a589fabce1cb79ff13a1411302 # v6.2.0
         with:
+          # Labels from the checkout, which is the tag when started by hand.
+          context: git
           images: udondan/rmv
           flavor: latest=false
           tags: |
-            type=match,pattern=rmv-v(\d+\.\d+\.\d+),group=1
-            type=match,pattern=rmv-v(\d+\.\d+)\.\d+,group=1
-            type=match,pattern=rmv-v(\d+)\.\d+\.\d+,group=1
-            type=raw,value=latest,enable=${{ github.ref_type == 'tag' }}
+            type=raw,value=${{ steps.version.outputs.version }},enable=${{ env.TAG != '' }}
+            type=raw,value=${{ steps.version.outputs.minor }},enable=${{ env.TAG != '' }}
+            type=raw,value=${{ steps.version.outputs.major }},enable=${{ env.TAG != '' }}
+            type=raw,value=latest,enable=${{ env.TAG != '' }}
 
       - id: push
+        if: steps.existing.outputs.digest == ''
         uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
         with:
           context: .
           build-args: BINARY=prebuilt
           platforms: linux/amd64,linux/arm64
-          push: ${{ github.ref_type == 'tag' }}
+          push: ${{ env.TAG != '' }}
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
           provenance: mode=max
@@ -323,32 +402,60 @@ jobs:
       - name: Sign the image
         if: env.TAG != ''
         env:
-          DIGEST: ${{ steps.push.outputs.digest }}
+          DIGEST: ${{ steps.existing.outputs.digest || steps.push.outputs.digest }}
         run: cosign sign --yes "udondan/rmv@${DIGEST}"
 
       - name: Run the image on both platforms
         if: env.TAG != ''
         env:
-          DIGEST: ${{ steps.push.outputs.digest }}
+          DIGEST: ${{ steps.existing.outputs.digest || steps.push.outputs.digest }}
         run: |
           for platform in linux/amd64 linux/arm64; do
             docker run --rm --platform "$platform" "udondan/rmv@${DIGEST}" --version
           done
 
+  # The README is larger than the 25,000 bytes Docker Hub allows, so the page
+  # has its own file. Needs a token with the Read, Write, Delete scope.
+  docker-description:
+    name: Docker Hub description
+    needs: docker
+    if: github.event_name != 'pull_request'
+    environment: docker-hub
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ inputs.tag }}
+          persist-credentials: false
+
+      - uses: peter-evans/dockerhub-description@1b9a80c056b620d92cedb9d9b5a223409c68ddfa # v5.0.0
+        with:
+          username: ${{ vars.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+          repository: udondan/rmv
+          short-description: "Unofficial CLI and MCP server for RMV public transport: departures, connections, cancellations"
+          readme-filepath: ./DOCKERHUB.md
+
   # Publishes the draft release once everything is attached. Only rmv
-  # releases become the latest release of the repository.
+  # releases become the latest release of the repository. A release that is
+  # published already stays as it is.
   release:
     name: Release
     needs:
       - crates
       - checksums
       - docker
+      - docker-description
     if: >-
-      !cancelled() && github.ref_type == 'tag'
+      !cancelled() && github.event_name != 'pull_request'
       && needs.crates.result == 'success'
-      && (startsWith(github.ref_name, 'rmv-v')
+      && (startsWith(inputs.tag || github.ref_name, 'rmv-v')
           && needs.checksums.result == 'success' && needs.docker.result == 'success'
-        || !startsWith(github.ref_name, 'rmv-v'))
+          && needs.docker-description.result == 'success'
+        || !startsWith(inputs.tag || github.ref_name, 'rmv-v'))
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
@@ -357,11 +464,18 @@ jobs:
       - name: Publish the release
         env:
           GH_TOKEN: ${{ github.token }}
-          LATEST: ${{ startsWith(github.ref_name, 'rmv-v') }}
-        run: gh release edit "$TAG" --draft=false --latest="$LATEST" --repo "$GITHUB_REPOSITORY"
+          LATEST: ${{ startsWith(inputs.tag || github.ref_name, 'rmv-v') }}
+        run: |
+          if [[ $(gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json isDraft --jq .isDraft) != true ]]; then
+            echo "::notice::Release $TAG is published already."
+            exit 0
+          fi
+          gh release edit "$TAG" --draft=false --latest="$LATEST" --repo "$GITHUB_REPOSITORY"
 
-  # The formula points to the archives of the published release. Pull
-  # requests print the formula without pushing it.
+  # The formula points to the archives of the published release, so releases
+  # take their checksums from the release assets, not from the binaries of
+  # this run. An unchanged formula, or one of a newer release in the tap, is
+  # not pushed. Pull requests print the formula without pushing it.
   homebrew:
     name: Homebrew
     needs:
@@ -372,11 +486,13 @@ jobs:
       && (github.event_name == 'pull_request' || needs.release.result == 'success')
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    permissions: {}
+    permissions:
+      contents: read # download the assets of the release
     steps:
       # The rmv scripts, from this commit.
       - uses: actions/checkout@v7
         with:
+          ref: ${{ inputs.tag }}
           persist-credentials: false
           path: rmv
 
@@ -385,24 +501,41 @@ jobs:
       - uses: actions/checkout@v7
         with: # zizmor: ignore[artipacked] pushes the formula to the tap repository
           repository: udondan/homebrew-software
-          token: ${{ github.ref_type == 'tag' && secrets.OVERRIDE_TOKEN || github.token }}
+          token: ${{ github.event_name != 'pull_request' && secrets.OVERRIDE_TOKEN || github.token }}
           path: tap
 
       - uses: actions/download-artifact@v8
+        if: env.TAG == ''
         with:
           pattern: binary-*
           path: dist
           merge-multiple: true
 
+      - name: Download the archives of the release
+        if: env.TAG != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --pattern 'rmv-*' --dir dist
+
       - name: Update the formula
         run: |
           version=${TAG#rmv-v}
-          bash rmv/.github/scripts/homebrew-formula.sh "${version:-0.0.0}" dist >tap/rmv.rb
+          version=${version:-0.0.0}
+          current=$(sed -n 's/^  version "\(.*\)"$/\1/p' tap/rmv.rb)
+          if [[ -n $TAG && $current != "$version" && $(printf '%s\n' "$current" "$version" | sort -V | tail -n1) == "$current" ]]; then
+            echo "::notice::The tap has rmv $current, newer than $version; the formula stays as it is."
+            exit 0
+          fi
+          bash rmv/.github/scripts/homebrew-formula.sh "$version" dist >tap/rmv.rb
           cat tap/rmv.rb
           cd tap
           git add rmv.rb
+          if git diff --cached --quiet; then
+            echo "::notice::The formula of rmv $version is up to date."
+            exit 0
+          fi
           git -c user.name=udondan -c user.email=6443408+udondan@users.noreply.github.com \
-            commit -m "rmv ${version:-0.0.0}"
+            commit -m "rmv $version"
           if [[ -n $TAG ]]; then
             git push
           fi
@@ -427,6 +560,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
+          ref: ${{ inputs.tag }}
           persist-credentials: false
 
       - uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
@@ -461,8 +595,16 @@ jobs:
       - name: Validate
         run: ./mcp-publisher validate server.json
 
+      # A version in the registry can't be published again.
       - name: Publish
         if: env.TAG != ''
         run: |
+          version=$(jq -r .version server.json)
+          status=$(curl -sS -o /dev/null -w '%{http_code}' \
+            "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.udondan%2Frmv/versions/$version")
+          if [[ $status == 200 ]]; then
+            echo "::notice::io.github.udondan/rmv $version is in the MCP Registry already."
+            exit 0
+          fi
           ./mcp-publisher login github-oidc
           ./mcp-publisher publish server.json
