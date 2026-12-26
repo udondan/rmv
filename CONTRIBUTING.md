@@ -135,8 +135,11 @@ with each release.
 release archive, where relative links break, so every link in it is
 absolute. The status rules are in [docs/status.md](docs/status.md), the join
 keys for merging in [docs/merging.md](docs/merging.md), and the skill for
-agents that use the CLI in [skills/rmv/SKILL.md](skills/rmv/SKILL.md). Keep
-them in line with the code when it changes.
+agents that use the CLI in [skills/rmv/SKILL.md](skills/rmv/SKILL.md).
+[DOCKERHUB.md](DOCKERHUB.md) is the page of the image on Docker Hub, which
+the Publish workflow sets on every release; it takes at most 25,000 bytes,
+and every link in it is absolute too. Keep them all in line with the code
+when it changes, in the same pull request.
 
 ## CI
 
@@ -182,12 +185,18 @@ tags and draft releases. The tags start the Publish workflow:
   without a token);
 - `rmv-v*` also: the binaries for Linux (static, x86_64 and aarch64), macOS
   and Windows, `SHA256SUMS.txt` with a GPG signature, the Docker image
-  `udondan/rmv` signed with cosign, the Homebrew formula in
-  `udondan/homebrew-software` and the entry `io.github.udondan/rmv` in the
-  MCP Registry.
+  `udondan/rmv` signed with cosign and its description from `DOCKERHUB.md`,
+  the Homebrew formula in `udondan/homebrew-software` and the entry
+  `io.github.udondan/rmv` in the MCP Registry.
 
 The release is published once everything is attached. Pull requests that
 change the release build everything without publishing.
+
+A run of a tag uses the workflow of that tag. To finish a release whose run
+failed, after a fix on main, start the workflow by hand with the tag:
+`gh workflow run publish.yml --ref main -f tag=rmv-v1.2.3`. It skips what is
+published already, so for a fully published release it only sets the Docker
+Hub description again.
 
 `mise run docker` builds the image and adds it to a Docker MCP Toolkit
 profile.
