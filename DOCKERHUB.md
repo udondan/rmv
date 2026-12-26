@@ -134,9 +134,10 @@ others access through your key.
 
 A key may make 600 requests per hour and 5000 per day, shared by everything that uses it. `rmv`
 keeps no cache and no state, so the image needs no volume. A command costs one request, plus
-one for every stop given by name instead of ID. `recheck` is the cheapest way to poll a fixed
-trip: one request each time. Never run it in a loop without a pause: the terms of use forbid
-crawling and bulk downloads.
+one for every stop given by name instead of ID, one for an earlier page when `trip --arrive`
+finds too few connections, and up to `retries` (2 by default) after a transient error.
+`recheck` is the cheapest way to poll a fixed trip: one request each time, apart from retries.
+Never run it in a loop without a pause: the terms of use forbid crawling and bulk downloads.
 
 ## MCP Registry and Docker MCP Toolkit
 
